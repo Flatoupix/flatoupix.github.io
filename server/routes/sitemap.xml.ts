@@ -1,6 +1,6 @@
 import { queryCollection } from '@nuxt/content/server'
 
-const STATIC_ROUTES = ['/', '/projets', '/engineering', '/agentic', '/game-lab', '/product-lab', '/parcours', '/lab', '/contact', '/games/crazy-popping-catz']
+const STATIC_ROUTES = ['/', '/projets', '/engineering', '/agentic', '/game-lab', '/product-lab', '/parcours', '/lab', '/contact', '/cv', '/games/crazy-popping-catz']
 
 /** Sitemap généré au build (prérendu). */
 export default defineEventHandler(async (event) => {

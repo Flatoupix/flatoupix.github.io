@@ -81,3 +81,25 @@ test.describe('projets', () => {
     await expect(facts).toContainText('aucune ligne de code')
   })
 })
+
+test.describe('CV', () => {
+  test('la page CV n\'expose ni e-mail ni ville', async ({ page }) => {
+    await page.goto('/cv')
+    await expect(page.locator('h1')).toHaveText('Pierre Nowak')
+    await expect(page.getByText('Maisons du Monde').first()).toBeVisible()
+    const text = await page.locator('body').innerText()
+    expect(text).not.toMatch(/@gmail|Sainte-Genevi/i)
+  })
+
+  test('le PDF du CV est servi', async ({ request }) => {
+    const response = await request.get('/cv/pierre-nowak-cv.pdf')
+    expect(response.status()).toBe(200)
+    expect(response.headers()['content-type']).toContain('application/pdf')
+  })
+
+  test('le parcours affiche la chronologie', async ({ page }) => {
+    await page.goto('/parcours')
+    await expect(page.getByRole('heading', { name: 'Lead Frontend & Design System' }).first()).toBeVisible()
+    await expect(page.getByText('AMD Technic')).toBeVisible()
+  })
+})

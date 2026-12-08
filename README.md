@@ -38,6 +38,7 @@ npm run dev        # http://localhost:3000
 | `npm test` | Tests unitaires (moteur, utilitaires, invariants des contenus) |
 | `npm run test:e2e` | Tests Playwright sur le build (bureau et mobile, accessibilité) |
 | `npm run check:privacy` | Recherche de secrets, d'e-mails, de liens vers des dépôts privés et de termes confidentiels dans le build |
+| `npm run cv:pdf` | Régénère `public/cv/pierre-nowak-cv.pdf` depuis `/cv` (après `npm run generate`) |
 | `npm run check:links` | Liens internes, fichiers indispensables (`app-ads.txt`, `404.html`…) |
 | `npm run verify` | Toute la chaîne ci-dessus, dans l'ordre de la CI |
 

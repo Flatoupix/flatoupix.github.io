@@ -24,6 +24,16 @@ Une équipe va vite quand la bonne pratique est aussi le chemin le plus court : 
 
 Navigation clavier, contrastes, préférences de mouvement, textes alternatifs : traités dès la conception, vérifiés par des tests automatisés quand c'est possible, et à la main quand ça ne l'est pas.
 
+## En pratique
+
+| Où | Ce que j'y ai fait |
+| --- | --- |
+| Maisons du Monde, depuis 2023 | Conception, évolution et adoption du Design System (composants, design tokens, documentation, gouvernance) ; standards front-end ; Developer Experience (outillage, CI/CD, documentation, automatisation) ; décisions d'architecture Vue.js, TypeScript, Tailwind. |
+| Maisons du Monde, 2021 – 2023 | Composants Vue.js et Nuxt pour l'e-commerce, mise en conformité de la codebase, revues de code, prototypes Figma pour clarifier les tickets. |
+| Eudonet CRM, 2018 – 2021 | Introduction de Vue.js et Webpack, framework interne sur Vuetify, Design System Figma en Atomic Design, formation des équipes au nouvel environnement front-end. |
+
+Le détail est dans le [parcours](/parcours).
+
 ## Ce site comme pièce à conviction
 
 Plutôt que de lister des pratiques, ce portfolio les applique et son code est public :
@@ -41,5 +51,3 @@ Plutôt que de lister des pratiques, ce portfolio les applique et son code est p
 ## Collaboration
 
 Mon parcours entre design, UX et développement me sert surtout de traducteur : reformuler un besoin produit en contraintes techniques, expliquer une contrainte technique en termes d'usage, et transmettre ce qui a été appris pour que l'équipe n'ait pas à le réapprendre.
-
-*Les missions et réalisations professionnelles détaillées figurent dans le [parcours](/parcours).*

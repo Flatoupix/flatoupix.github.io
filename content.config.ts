@@ -52,6 +52,41 @@ export default defineContentConfig({
         specimen: z.string().optional(),
       }),
     }),
+    cv: defineCollection({
+      type: 'data',
+      source: 'cv/cv.yml',
+      schema: z.object({
+        headline: z.string(),
+        subheadline: z.string(),
+        region: z.string(),
+        summary: z.string(),
+        focus: z.array(z.string()),
+        skills: z.array(z.string()),
+        experience: z.array(z.object({
+          company: z.string(),
+          location: z.string().optional(),
+          roles: z.array(z.object({
+            title: z.string(),
+            subtitle: z.string().optional(),
+            /** AAAA-MM */
+            start: z.string().regex(/^\d{4}-\d{2}$/),
+            /** AAAA-MM ; absent = poste actuel */
+            end: z.string().regex(/^\d{4}-\d{2}$/).optional(),
+            description: z.string().optional(),
+            highlights: z.array(z.string()).default([]),
+            stack: z.array(z.string()).default([]),
+          })),
+        })),
+        education: z.array(z.object({
+          school: z.string(),
+          title: z.string(),
+          period: z.string(),
+          details: z.array(z.string()).default([]),
+        })),
+        languages: z.array(z.object({ name: z.string(), level: z.string() })),
+        certifications: z.array(z.string()).default([]),
+      }),
+    }),
     pages: defineCollection({
       type: 'page',
       source: 'pages/*.md',

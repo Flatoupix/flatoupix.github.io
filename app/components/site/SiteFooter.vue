@@ -10,7 +10,7 @@ const { identity } = useAppConfig()
           Pierre Nowak
         </p>
         <p class="mt-2 max-w-sm text-sm text-ink-2">
-          Développeur front-end. Du design graphique à l'architecture, avec le produit en ligne de mire.
+          Lead Frontend & Design System. Du design graphique à l'architecture, avec le produit en ligne de mire.
         </p>
       </div>
       <div>
@@ -20,6 +20,11 @@ const { identity } = useAppConfig()
         <ul class="space-y-1.5 text-sm">
           <li><a :href="identity.linkedin">LinkedIn</a></li>
           <li><a :href="identity.github">GitHub</a></li>
+          <li>
+            <NuxtLink to="/cv">
+              CV
+            </NuxtLink>
+          </li>
         </ul>
       </div>
       <div>

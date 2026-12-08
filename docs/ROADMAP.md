@@ -7,13 +7,12 @@
 - [x] Moteur de simulation générique, cinq espèces, calque ambiant et Lab.
 - [x] Fiches projets avec statut et contribution explicites, filtres.
 - [x] Sections Engineering, Agentic, Game Lab, Product Lab, Parcours, Contact.
+- [x] CV : données dans `content/cv/cv.yml`, page imprimable `/cv`, PDF généré par `npm run cv:pdf`.
 - [x] Page éditeur Crazy Popping Catz et `app-ads.txt` conservés.
 - [x] Tests unitaires, e2e, accessibilité ; contrôles de confidentialité et de liens ; CI/CD.
 
 ## En attente d'informations
 
-- [ ] **Parcours** : chronologie détaillée à partir du CV (employeurs, périodes, missions).
-- [ ] **CV** : PDF à publier dans `public/` et à référencer dans `app/app.config.ts`.
 - [ ] **Contributions à préciser** : Orchestrator, Néon Carnage, Fractal Swarm, Loot&Fit, Explorium, Slidelish,
       Local Model Hub, Word Fighter, Juste Mobile, Helios Bloom, Super Potatoes Extractor, NEON VERB,
       Mental Charge Crisis, BioVoid.

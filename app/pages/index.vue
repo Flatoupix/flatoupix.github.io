@@ -4,10 +4,10 @@ const { data: projects } = await useProjects()
 const featured = computed(() => projects.value.filter(p => p.featured))
 
 useSeoMeta({
-  title: 'Développeur front-end, vers le Lead Frontend',
+  title: 'Lead Frontend & Design System',
   titleTemplate: 'Pierre Nowak — %s',
-  description: 'Pierre Nowak, développeur front-end Vue 3 / Nuxt / TypeScript venu du design graphique et de l\'UX. Design systems, Developer Experience, expérimentations agentiques.',
-  ogTitle: 'Pierre Nowak — Développeur front-end',
+  description: 'Pierre Nowak, Lead Frontend & Design System (Vue, Nuxt, TypeScript) venu du design graphique et de l\'UX. Design systems, Developer Experience, expérimentations agentiques.',
+  ogTitle: 'Pierre Nowak — Lead Frontend & Design System',
   ogDescription: 'Vue 3, Nuxt, TypeScript, design systems et Developer Experience. Du design graphique à l\'architecture front-end.',
 })
 
@@ -33,10 +33,10 @@ const workshops = [
           Je conçois des interfaces <span class="text-accent">et</span> les systèmes qui les font durer.
         </h1>
         <p class="mt-8 max-w-2xl text-xl leading-relaxed text-ink-2">
-          Développeur front-end venu du design graphique et de l'UX, spécialisé dans l'écosystème
-          <strong class="font-medium text-ink">Vue 3, Nuxt et TypeScript</strong>. Design systems, Developer Experience,
-          et un pont permanent entre technique, design et produit. Je me dirige vers un rôle de
-          <strong class="font-medium text-ink">Lead Frontend / Tech Lead Front</strong>.
+          <strong class="font-medium text-ink">Lead Frontend & Design System</strong> chez Maisons du Monde, venu du design
+          graphique et de l'UX. Spécialisé dans l'écosystème <strong class="font-medium text-ink">Vue, Nuxt et TypeScript</strong> :
+          design systems, Developer Experience et un pont permanent entre technique, design et produit.
+          Je cherche à poursuivre comme <strong class="font-medium text-ink">Lead Frontend ou Tech Lead Front</strong>.
         </p>
         <div class="mt-10 flex flex-wrap items-center gap-3">
           <a
@@ -47,16 +47,10 @@ const workshops = [
             :href="identity.github"
             class="rounded-full border border-ink px-5 py-2.5 font-medium text-ink no-underline hover:border-accent hover:text-accent"
           >GitHub</a>
-          <a
-            v-if="identity.cv"
-            :href="identity.cv"
-            class="rounded-full border border-ink px-5 py-2.5 font-medium text-ink no-underline hover:border-accent hover:text-accent"
-          >CV (PDF)</a>
           <NuxtLink
-            v-else
-            to="/parcours"
+            to="/cv"
             class="rounded-full border border-ink px-5 py-2.5 font-medium text-ink no-underline hover:border-accent hover:text-accent"
-          >Parcours</NuxtLink>
+          >CV</NuxtLink>
         </div>
       </div>
     </section>
@@ -80,7 +74,7 @@ const workshops = [
             Ce que je fais
           </p>
           <p class="mt-3 text-ink-2">
-            Des applications Vue et Nuxt en TypeScript, des composants et des design tokens partagés, l'outillage qui rend une équipe rapide et sereine.
+            Je conçois et fais adopter un design system (composants, tokens, documentation, gouvernance), je fixe des standards front-end et j'outille la Developer Experience.
           </p>
         </div>
         <div class="bg-paper p-6">
@@ -88,7 +82,7 @@ const workshops = [
             D'où je viens
           </p>
           <p class="mt-3 text-ink-2">
-            Du design graphique en 2009, puis de l'UX/UI. Je parle la langue des designers et celle des développeurs, et je traduis entre les deux.
+            Infographiste en 2009, webdesigner, designer UX/UI, développeur Vue.js depuis 2018. Je parle la langue des designers et celle des développeurs.
           </p>
         </div>
         <div class="bg-paper p-6">
