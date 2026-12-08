@@ -1,0 +1,73 @@
+import { expect, test } from '@playwright/test'
+
+test.describe('écosystème', () => {
+  test('le canvas ambiant n\'intercepte jamais les clics', async ({ page }) => {
+    await page.goto('/')
+    const canvas = page.locator('canvas.living-layer')
+    await expect(canvas).toBeAttached()
+    await expect(canvas).toHaveCSS('pointer-events', 'none')
+    await expect(canvas).toHaveAttribute('aria-hidden', 'true')
+  })
+
+  test('arrêté par défaut si le système demande moins d\'animations', async ({ browser }) => {
+    const context = await browser.newContext({ reducedMotion: 'reduce' })
+    const page = await context.newPage()
+    await page.goto('/')
+    await expect(page.locator('canvas.living-layer')).toBeHidden()
+    await expect(page.getByRole('button', { name: /Écosystème : arrêté/ })).toBeVisible()
+    await context.close()
+  })
+
+  test('le réglage change de mode et persiste', async ({ page }) => {
+    await page.goto('/')
+    const toggle = page.getByRole('button', { name: /Écosystème :/ })
+    await expect(toggle).toHaveAccessibleName(/vivant/)
+    await toggle.click()
+    await expect(toggle).toHaveAccessibleName(/calme/)
+    await toggle.click()
+    await expect(toggle).toHaveAccessibleName(/arrêté/)
+    await expect(page.locator('canvas.living-layer')).toBeHidden()
+    await page.reload()
+    await expect(page.getByRole('button', { name: /Écosystème :/ })).toHaveAccessibleName(/arrêté/)
+  })
+
+  test('la simulation tourne et dessine', async ({ page }) => {
+    await page.goto('/')
+    await page.waitForTimeout(3500)
+    const painted = await page.evaluate(() => {
+      const c = document.querySelector<HTMLCanvasElement>('canvas.living-layer')!
+      const data = c.getContext('2d')!.getImageData(0, 0, c.width, c.height).data
+      for (let i = 3; i < data.length; i += 4) if (data[i]! > 0) return true
+      return false
+    })
+    expect(painted).toBe(true)
+  })
+
+  test('le Lab se contrôle au clavier', async ({ page }) => {
+    await page.goto('/lab')
+    const play = page.getByRole('button', { name: /^(Pause|Lancer)$/ })
+    await expect(play).toHaveText('Pause')
+    await play.focus()
+    await page.keyboard.press('Enter')
+    await expect(play).toHaveText('Lancer')
+    await page.getByRole('button', { name: 'Drone' }).click()
+    await expect(page.getByRole('img', { name: /Terrarium/ })).toBeVisible()
+  })
+
+  test('le thème sombre s\'applique et persiste', async ({ page }) => {
+    await page.emulateMedia({ colorScheme: 'light' })
+    await page.goto('/')
+    await page.getByRole('button', { name: 'Passer au thème sombre' }).click()
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark')
+    await page.reload()
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark')
+  })
+
+  test('un clic sur un bouton n\'est jamais interprété par l\'écosystème', async ({ page }) => {
+    await page.goto('/')
+    await page.waitForTimeout(2500)
+    for (let i = 0; i < 3; i++) await page.getByRole('button', { name: /Passer au thème/ }).click()
+    const log = await page.evaluate(() => localStorage.getItem('flatoupix:observations') ?? '[]')
+    expect(JSON.parse(log)).not.toContain('seeder')
+  })
+})

@@ -1,0 +1,153 @@
+<script setup lang="ts">
+import { OBSERVATIONS } from '~/composables/useObservationLog'
+import { livingModeLabels, type LivingMode } from '~/composables/useLivingSettings'
+
+useSeoMeta({
+  title: 'Lab — écosystème',
+  description: 'Le moteur de simulation qui habite ce portfolio : espèces, comportements, règles et carnet d\'observations.',
+})
+
+const { mode, setMode, init } = useLivingSettings()
+const { found, load, clear } = useObservationLog()
+onMounted(() => {
+  init()
+  load()
+})
+const modes: LivingMode[] = ['alive', 'calm', 'off']
+
+const species = [
+  { name: 'Explorateurs', text: 'Petits robots curieux : ils errent, contournent le contenu et viennent voir votre curseur.' },
+  { name: 'Mites', text: 'Organismes en essaim, timides. Ils se nourrissent de ressources et se divisent quand ils en ont assez.' },
+  { name: 'Bâtisseurs', text: 'Collectent les ressources, fondent une structure, puis la font grandir jusqu\'à cinq étages.' },
+  { name: 'Drones', text: 'Deux factions qui s\'affrontent en escarmouches miniatures. L\'un d\'eux, très rarement, est doré.' },
+]
+</script>
+
+<template>
+  <div class="mx-auto max-w-6xl px-5 pt-16 sm:px-8 sm:pt-24">
+    <UiSectionHeading
+      eyebrow="Lab · Living Portfolio"
+      title="Écosystème"
+      :level="1"
+    >
+      Un moteur de simulation générique, écrit pour ce site : des espèces composées de comportements réutilisables,
+      un monde aux limites strictes et un rendu Canvas 2D de quelques pixels. Le même moteur anime les marges des autres pages.
+    </UiSectionHeading>
+
+    <LabEcosystem />
+
+    <div class="mt-16 grid gap-12 lg:grid-cols-2">
+      <section
+        aria-labelledby="especes"
+        data-living-obstacle
+      >
+        <h2
+          id="especes"
+          class="ds-heading mb-6 text-2xl"
+        >
+          Espèces
+        </h2>
+        <dl class="grid gap-4">
+          <div
+            v-for="s in species"
+            :key="s.name"
+          >
+            <dt class="ds-heading">
+              {{ s.name }}
+            </dt>
+            <dd class="text-ink-2">
+              {{ s.text }}
+            </dd>
+          </div>
+        </dl>
+      </section>
+
+      <section
+        aria-labelledby="reglages"
+        data-living-obstacle
+      >
+        <h2
+          id="reglages"
+          class="ds-heading mb-6 text-2xl"
+        >
+          Sur le reste du site
+        </h2>
+        <p class="mb-4 text-ink-2">
+          Choisissez comment l'écosystème se comporte dans les marges des pages. Le réglage est mémorisé.
+          Si votre système demande de réduire les animations, il est arrêté par défaut.
+        </p>
+        <div
+          role="radiogroup"
+          aria-label="Mode de l'écosystème"
+          class="inline-flex overflow-hidden rounded border border-line"
+        >
+          <button
+            v-for="m in modes"
+            :key="m"
+            type="button"
+            role="radio"
+            :aria-checked="mode === m"
+            class="px-4 py-2 text-sm aria-checked:bg-ink aria-checked:text-paper"
+            @click="setMode(m)"
+          >
+            {{ livingModeLabels[m] }}
+          </button>
+        </div>
+        <ul class="mt-6 space-y-1.5 text-sm text-ink-2">
+          <li>Aucun son, jamais.</li>
+          <li>Le canvas est derrière le contenu et n'intercepte aucun clic sur un lien ou un bouton.</li>
+          <li>Simulation suspendue quand l'onglet est masqué, plafonnée à 30 images par seconde.</li>
+          <li>Moteur chargé après l'affichage de la page, uniquement s'il est activé.</li>
+        </ul>
+      </section>
+    </div>
+
+    <section
+      id="carnet"
+      class="mt-16"
+      aria-labelledby="carnet-titre"
+    >
+      <div class="mb-6 flex flex-wrap items-end justify-between gap-4">
+        <h2
+          id="carnet-titre"
+          class="ds-heading text-2xl"
+        >
+          Carnet d'observations · {{ found.length }}/{{ Object.keys(OBSERVATIONS).length }}
+        </h2>
+        <button
+          v-if="found.length"
+          type="button"
+          class="text-sm underline underline-offset-4"
+          @click="clear"
+        >
+          Effacer le carnet
+        </button>
+      </div>
+      <ul class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <li
+          v-for="o in Object.values(OBSERVATIONS)"
+          :key="o.id"
+          class="ds-surface rounded-[var(--ds-radius)] p-4"
+          :class="{ 'border-dashed': !found.includes(o.id) }"
+        >
+          <template v-if="found.includes(o.id)">
+            <p class="ds-heading">
+              {{ o.title }}
+            </p>
+            <p class="mt-1 text-sm text-ink-2">
+              {{ o.description }}
+            </p>
+          </template>
+          <template v-else>
+            <p class="ds-heading text-ink-3">
+              ???
+            </p>
+            <p class="mt-1 text-sm text-ink-2">
+              Observation non découverte.
+            </p>
+          </template>
+        </li>
+      </ul>
+    </section>
+  </div>
+</template>
