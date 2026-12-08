@@ -1,0 +1,83 @@
+import { expect, test } from '@playwright/test'
+
+const ROUTES = ['/', '/projets', '/engineering', '/agentic', '/game-lab', '/product-lab', '/parcours', '/lab', '/contact', '/projets/garageverse', '/games/crazy-popping-catz']
+
+test.describe('navigation', () => {
+  for (const route of ROUTES) {
+    test(`${route} se charge sans erreur`, async ({ page }) => {
+      const errors: string[] = []
+      page.on('pageerror', e => errors.push(e.message))
+      page.on('console', (m) => {
+        if (m.type() === 'error') errors.push(m.text())
+      })
+      const response = await page.goto(route)
+      expect(response?.status()).toBe(200)
+      await expect(page.locator('h1')).toHaveCount(1)
+      await page.waitForLoadState('networkidle')
+      expect(errors).toEqual([])
+    })
+  }
+
+  test('le menu principal mène aux sections', async ({ page, isMobile }) => {
+    await page.goto('/')
+    if (isMobile) await page.getByRole('button', { name: 'Menu' }).click()
+    const nav = page.getByRole('navigation', { name: 'Navigation principale' }).filter({ visible: true })
+    await nav.getByRole('link', { name: 'Engineering' }).click()
+    await expect(page).toHaveURL(/\/engineering$/)
+    await expect(page.locator('h1')).toHaveText('Engineering')
+  })
+
+  test('une page inconnue renvoie la page 404', async ({ page }) => {
+    const response = await page.goto('/nexiste-pas')
+    expect(response?.status()).toBe(404)
+  })
+
+  test('aucun débordement horizontal', async ({ page }) => {
+    for (const route of ['/', '/projets', '/lab', '/projets/orchestrator']) {
+      await page.goto(route)
+      const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)
+      expect(overflow, route).toBeLessThanOrEqual(1)
+    }
+  })
+})
+
+test.describe('publication', () => {
+  test('app-ads.txt reste servi à la racine', async ({ request }) => {
+    const response = await request.get('/app-ads.txt')
+    expect(response.status()).toBe(200)
+    expect(await response.text()).toContain('google.com, pub-6015621851012331, DIRECT, f08c47fec0942fa0')
+  })
+
+  test('le sitemap liste les fiches projets', async ({ request }) => {
+    const text = await (await request.get('/sitemap.xml')).text()
+    expect(text).toContain('https://flatoupix.github.io/projets/garageverse')
+  })
+})
+
+test.describe('projets', () => {
+  test('les filtres réduisent la liste et se reflètent dans l\'URL', async ({ page }) => {
+    await page.goto('/projets')
+    const cards = page.locator('main article')
+    const total = await cards.count()
+    await page.getByRole('combobox', { name: 'Contribution' }).selectOption('agent-delegated')
+    await expect(page).toHaveURL(/contribution=agent-delegated/)
+    await expect(cards).not.toHaveCount(total)
+    await expect(cards.filter({ hasText: 'GarageVerse' })).toHaveCount(1)
+    await page.getByRole('button', { name: 'Réinitialiser les filtres' }).click()
+    await expect(cards).toHaveCount(total)
+  })
+
+  test('un dépôt privé n\'expose aucun lien GitHub', async ({ page }) => {
+    await page.goto('/projets/orchestrator')
+    await expect(page.getByText('Dépôt privé')).toBeVisible()
+    await expect(page.locator('a[href*="github.com/Flatoupix/orchestrator"]')).toHaveCount(0)
+  })
+
+  test('une fiche indique les rôles humain et IA', async ({ page }) => {
+    await page.goto('/projets/garageverse')
+    const facts = page.getByRole('complementary', { name: 'Fiche technique' })
+    await expect(facts).toContainText('Rôle de Pierre')
+    await expect(facts).toContainText('Implémentation déléguée à des agents')
+    await expect(facts).toContainText('aucune ligne de code')
+  })
+})

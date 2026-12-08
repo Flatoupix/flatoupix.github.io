@@ -1,0 +1,50 @@
+/*
+ * Design tokens — Flatoupix Living Portfolio
+ * Source unique des couleurs, typographies et espacements.
+ * Documentation : docs/DESIGN_SYSTEM.md
+ */
+:root {
+  --ds-font-display: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
+  --ds-font-text: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --ds-font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", monospace;
+
+  /* Clair : papier de cartel, encre, vert de spécimen, orange de signal. */
+  --ds-paper: #f3efe6;
+  --ds-paper-2: #e9e3d6;
+  --ds-ink: #17150f;
+  --ds-ink-2: #45413a;
+  --ds-ink-3: #6b665b;
+  --ds-line: #d3cab8;
+  --ds-accent: #1d6b57;
+  --ds-accent-soft: #d5e6dd;
+  --ds-signal: #b9461f;
+  --ds-signal-soft: #f3d9cc;
+
+  /* Écosystème */
+  --ds-faction-a: #1d6b57;
+  --ds-faction-b: #b9461f;
+  --ds-rare: #a9780a;
+
+  --ds-radius: 6px;
+  --ds-measure: 68ch;
+}
+
+[data-theme="dark"] {
+  /* Sombre : vitrine de nuit, pas de néon. */
+  --ds-paper: #111416;
+  --ds-paper-2: #191d20;
+  --ds-ink: #ece6da;
+  --ds-ink-2: #c3bdb0;
+  --ds-ink-3: #959083;
+  --ds-line: #2d3337;
+  --ds-accent: #6cc3a3;
+  --ds-accent-soft: #1b3129;
+  --ds-signal: #ee8a60;
+  --ds-signal-soft: #3a2219;
+
+  --ds-faction-a: #6cc3a3;
+  --ds-faction-b: #ee8a60;
+  --ds-rare: #e3b341;
+
+  color-scheme: dark;
+}

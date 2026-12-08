@@ -1,0 +1,192 @@
+<script setup lang="ts">
+import type { EcosystemController } from '~/engine/ecosystem'
+
+/**
+ * Calque ambiant : un canvas fixe, derrière le contenu, jamais interactif
+ * pour la souris. Le moteur est chargé à la demande, après l'affichage.
+ */
+const canvas = ref<HTMLCanvasElement | null>(null)
+const { mode, init } = useLivingSettings()
+const log = useObservationLog()
+const route = useRoute()
+const announcement = ref('')
+
+let controller: EcosystemController | null = null
+let loading: Promise<void> | null = null
+let disposers: Array<() => void> = []
+const pokeCounts = new Map<number, number>()
+
+// Le Lab a son propre terrarium : le calque ambiant s'y efface.
+const suspended = computed(() => route.path === '/lab')
+
+const isNight = () => {
+  const h = new Date().getHours()
+  return h >= 0 && h < 5
+}
+
+function collectObstacles() {
+  if (!controller) return
+  const rects: Array<{ x: number, y: number, w: number, h: number }> = []
+  document.querySelectorAll<HTMLElement>('[data-living-obstacle]').forEach((el) => {
+    const r = el.getBoundingClientRect()
+    if (r.bottom < -40 || r.top > window.innerHeight + 40 || r.width === 0) return
+    rects.push({ x: r.left, y: r.top, w: r.width, h: r.height })
+  })
+  controller.setObstacles(rects)
+}
+
+let frameRequested = false
+function scheduleObstacles() {
+  if (frameRequested) return
+  frameRequested = true
+  requestAnimationFrame(() => {
+    frameRequested = false
+    collectObstacles()
+  })
+}
+
+function listen<K extends keyof WindowEventMap>(type: K, handler: (event: WindowEventMap[K]) => void, options?: AddEventListenerOptions) {
+  window.addEventListener(type, handler, options)
+  disposers.push(() => window.removeEventListener(type, handler, options))
+}
+
+function isInteractive(target: EventTarget | null): boolean {
+  return target instanceof Element && !!target.closest('a, button, input, select, textarea, label, summary, [role="button"], [data-living-obstacle]')
+}
+
+async function boot() {
+  if (controller || loading || !canvas.value) return
+  loading = (async () => {
+    const { createEcosystem, readPalette } = await import('~/engine/ecosystem')
+    if (!canvas.value || mode.value === 'off') return
+    const el = canvas.value
+    controller = createEcosystem(el, {
+      mode: mode.value === 'calm' ? 'calm' : 'alive',
+      palette: readPalette(document.documentElement),
+      night: isNight(),
+      maxFps: 30,
+    })
+    controller.resize(window.innerWidth, window.innerHeight)
+    collectObstacles()
+    if (isNight()) log.record('night')
+
+    disposers.push(controller.on((event) => {
+      if (event.type === 'rare-sighting') {
+        log.record('rare')
+      }
+      else if (event.type === 'poke') {
+        log.record('first-poke')
+        const n = (pokeCounts.get(event.entity.id) ?? 0) + 1
+        pokeCounts.set(event.entity.id, n)
+        if (n >= 3) log.record('tickled')
+      }
+      else if (event.type === 'upgrade' && event.structure.level >= 5) {
+        log.record('architect')
+      }
+    }))
+
+    listen('resize', () => {
+      controller?.resize(window.innerWidth, window.innerHeight)
+      scheduleObstacles()
+    }, { passive: true })
+    listen('scroll', scheduleObstacles, { passive: true })
+    listen('pointermove', (e) => {
+      if (e.pointerType === 'mouse') controller?.pointer(e.clientX, e.clientY, true)
+    }, { passive: true })
+    listen('pointerleave', () => controller?.pointer(0, 0, false))
+    listen('blur', () => controller?.pointer(0, 0, false))
+    // Phase de capture : la cible est examinée avant qu'un re-rendu ne la détache du DOM.
+    listen('click', (e) => {
+      if (!controller || suspended.value || isInteractive(e.target) || window.getSelection()?.toString()) return
+      const touched = controller.poke(e.clientX, e.clientY)
+      if (touched === 0 && controller.seedResource(e.clientX, e.clientY)) log.record('seeder')
+    }, { capture: true })
+
+    const onVisibility = () => (document.hidden || suspended.value ? controller?.stop() : controller?.start())
+    document.addEventListener('visibilitychange', onVisibility)
+    disposers.push(() => document.removeEventListener('visibilitychange', onVisibility))
+
+    const themeObserver = new MutationObserver(() => controller?.setPalette(readPalette(document.documentElement)))
+    themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] })
+    disposers.push(() => themeObserver.disconnect())
+
+    const contentObserver = new ResizeObserver(scheduleObstacles)
+    contentObserver.observe(document.body)
+    disposers.push(() => contentObserver.disconnect())
+
+    if (!document.hidden && !suspended.value) controller.start()
+  })()
+  await loading
+  loading = null
+}
+
+function teardown() {
+  disposers.forEach(dispose => dispose())
+  disposers = []
+  controller?.destroy()
+  controller = null
+}
+
+function whenIdle(task: () => void) {
+  if ('requestIdleCallback' in window) window.requestIdleCallback(task, { timeout: 2500 })
+  else setTimeout(task, 1200)
+}
+
+useKonami(() => {
+  if (!controller) return
+  controller.summon('queen')
+  log.record('queen')
+  announcement.value = 'Une reine est apparue dans l\'écosystème.'
+})
+
+onMounted(() => {
+  init()
+  log.load()
+  if (mode.value !== 'off') whenIdle(boot)
+})
+
+watch(mode, (next) => {
+  if (next === 'off') teardown()
+  else if (!controller) boot()
+  else controller.setMode(next === 'calm' ? 'calm' : 'alive')
+})
+
+watch(() => route.path, () => nextTick(() => setTimeout(collectObstacles, 50)))
+watch(suspended, (off) => {
+  if (off) controller?.stop()
+  else if (controller && !document.hidden) controller.start()
+})
+
+onBeforeUnmount(teardown)
+</script>
+
+<template>
+  <div>
+    <canvas
+      ref="canvas"
+      class="living-layer"
+      :class="{ 'is-off': mode === 'off' || suspended }"
+      aria-hidden="true"
+    />
+    <p
+      class="sr-only"
+      aria-live="polite"
+    >
+      {{ announcement }}
+    </p>
+  </div>
+</template>
+
+<style scoped>
+.living-layer {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
+  pointer-events: none;
+}
+.is-off {
+  display: none;
+}
+</style>

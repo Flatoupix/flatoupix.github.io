@@ -1,0 +1,192 @@
+@import "tailwindcss";
+@import "./fonts.css";
+@import "./tokens.css";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/*
+ * Les tokens du design system (tokens.css) sont exposés à Tailwind :
+ * les utilitaires bg-paper, text-ink, border-line… suivent le thème.
+ */
+@theme inline {
+  --font-display: var(--ds-font-display);
+  --font-sans: var(--ds-font-text);
+  --font-mono: var(--ds-font-mono);
+
+  --color-paper: var(--ds-paper);
+  --color-paper-2: var(--ds-paper-2);
+  --color-ink: var(--ds-ink);
+  --color-ink-2: var(--ds-ink-2);
+  --color-ink-3: var(--ds-ink-3);
+  --color-line: var(--ds-line);
+  --color-accent: var(--ds-accent);
+  --color-accent-soft: var(--ds-accent-soft);
+  --color-signal: var(--ds-signal);
+  --color-signal-soft: var(--ds-signal-soft);
+}
+
+@layer base {
+  html {
+    background: var(--ds-paper);
+    color: var(--ds-ink);
+    font-family: var(--ds-font-text);
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    min-height: 100dvh;
+  }
+
+  /* Les blocs de contenu sont opaques : l'écosystème passe derrière, jamais devant. */
+  [data-living-obstacle] {
+    background-color: var(--ds-paper);
+  }
+
+  ::selection {
+    background: var(--ds-accent);
+    color: var(--ds-paper);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ds-accent);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  a {
+    text-underline-offset: 0.22em;
+    text-decoration-thickness: 1px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+}
+
+@layer components {
+  /* Étiquette de cartel de musée : petite capitale mono. */
+  .ds-label {
+    font-family: var(--ds-font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ds-ink-3);
+  }
+
+  .ds-display {
+    font-family: var(--ds-font-display);
+    font-weight: 650;
+    letter-spacing: -0.035em;
+    line-height: 0.95;
+    font-variation-settings: "opsz" 96;
+  }
+
+  .ds-heading {
+    font-family: var(--ds-font-display);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+
+  /* Surface opaque : le contenu reste lisible devant l'écosystème. */
+  .ds-surface {
+    background: var(--ds-paper);
+    border: 1px solid var(--ds-line);
+  }
+
+  .ds-prose {
+    max-width: 68ch;
+    line-height: 1.7;
+    color: var(--ds-ink-2);
+  }
+  .ds-prose :where(h2) {
+    font-family: var(--ds-font-display);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--ds-ink);
+    font-size: 1.6rem;
+    line-height: 1.15;
+    margin: 2.5rem 0 0.75rem;
+  }
+  .ds-prose :where(h3) {
+    font-family: var(--ds-font-display);
+    font-weight: 600;
+    color: var(--ds-ink);
+    font-size: 1.2rem;
+    margin: 1.75rem 0 0.5rem;
+  }
+  .ds-prose :where(p, ul, ol) {
+    margin: 0 0 1rem;
+  }
+  .ds-prose :where(ul) {
+    list-style: none;
+    padding: 0;
+  }
+  .ds-prose :where(ul > li) {
+    position: relative;
+    padding-left: 1.25rem;
+    margin-bottom: 0.4rem;
+  }
+  .ds-prose :where(ul > li)::before {
+    content: "";
+    position: absolute;
+    left: 0.2rem;
+    top: 0.7em;
+    width: 0.4rem;
+    height: 1px;
+    background: var(--ds-accent);
+  }
+  .ds-prose :where(ol) {
+    padding-left: 1.25rem;
+    list-style: decimal;
+  }
+  .ds-prose :where(strong) {
+    color: var(--ds-ink);
+    font-weight: 600;
+  }
+  .ds-prose :where(a) {
+    color: var(--ds-accent);
+    text-decoration: underline;
+  }
+  .ds-prose :where(h2, h3) :where(a) {
+    color: inherit;
+    text-decoration: none;
+  }
+  .ds-prose :where(code) {
+    font-family: var(--ds-font-mono);
+    font-size: 0.88em;
+    background: var(--ds-paper-2);
+    padding: 0.1em 0.35em;
+    border-radius: 3px;
+  }
+  .ds-prose :where(blockquote) {
+    border-left: 2px solid var(--ds-signal);
+    padding-left: 1rem;
+    color: var(--ds-ink);
+    font-style: italic;
+  }
+  .ds-prose :where(table) {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.92rem;
+    margin: 1rem 0 1.5rem;
+  }
+  .ds-prose :where(th, td) {
+    text-align: left;
+    padding: 0.5rem 0.75rem 0.5rem 0;
+    border-bottom: 1px solid var(--ds-line);
+    vertical-align: top;
+  }
+  .ds-prose :where(th) {
+    font-family: var(--ds-font-mono);
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ds-ink-3);
+    font-weight: 500;
+  }
+}
