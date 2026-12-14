@@ -1,0 +1,38 @@
+{
+  "repository": "https://github.com/Flatoupix/flatoupix.github.io.git",
+  "base": "feat/garden-v2",
+  "cli": {
+    "claude": "claude",
+    "codex": "codex",
+    "agy": "agy",
+    "chrome": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+  },
+  "limits": {
+    "cycleMinutes": 180,
+    "stepMinutes": 40,
+    "corrections": 3,
+    "agentCalls": 20,
+    "reportedTokens": 6000000,
+    "claudeBudgetUsdPerCall": 6
+  },
+  "project": {
+    "name": "Flatoupix Living Portfolio",
+    "paths": {
+      "prefixes": ["app/", "content/", "public/", "tests/", "docs/", "garden-assets/"],
+      "files": ["nuxt.config.ts", "README.md"]
+    },
+    "heavyPaths": ["app/engine/", "nuxt.config.ts"],
+    "install": ["npm", "ci", "--no-audit", "--no-fund"],
+    "build": ["npm", "run", "generate"],
+    "output": "dist",
+    "checks": ["scripts/check-privacy.mjs", "scripts/check-links.mjs"],
+    "typecheck": "npm run typecheck",
+    "context": ["HANDOFF.md", "AGENTS.md", "docs/DESIGN_SYSTEM.md", "docs/ARCHITECTURE.md"],
+    "signatures": "app/*.ts",
+    "guidance": {
+      "all": "Portfolio public de Pierre Nowak : Nuxt 4, Vue 3, TypeScript, Tailwind CSS 4, moteur Canvas 2D dans app/engine (qui n'importe jamais Vue ni Nuxt). Contenus et docs en français, identifiants en anglais. Ne rien inventer sur le parcours, aucune donnée personnelle, garder public/app-ads.txt, aucune route nommée GarageVerse, chromavore, helios-bloom, word-fighter ou crazy-popping-catz-privacy. Zéro son automatique, prefers-reduced-motion respecté, bouton pause du vivant toujours disponible. Pas de nouvelle dépendance.",
+      "ux": "Direction artistique Slidelish (garden-assets/reference-slidelish.png) : vue du dessus, formes rondes, aplats francs sans contours, verts naturels, fleurs vives. Aucun reste de synthwave sur l'habillage (les captures de jeux gardent leur identité). Le texte, les cartes projets et le CV doivent rester très lisibles (contraste WCAG 2.2 AA) en thème clair comme en nuit sobre, à 320, 390 et 1280 px."
+    },
+    "browser": { "module": "scenarios.ts", "scenarios": ["accueil", "cv"] }
+  }
+}

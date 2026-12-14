@@ -17,3 +17,6 @@ _private-audit
 
 # Configuration locale des outils
 .claude/
+
+# Journaux des cycles de l’orchestrateur
+.orchestrator/

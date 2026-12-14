@@ -1,0 +1,17 @@
+{
+  "id": "lot-1-prairie",
+  "title": "Prairie verte sur tout le site et retrait de l'encart jardin à côté du portrait",
+  "brief": "Lis HANDOFF.md en entier (sections 3 et 4 surtout), AGENTS.md, docs/DESIGN_SYSTEM.md, et regarde garden-assets/reference-slidelish.png et garden-assets/exports/planche-assets.png. Retour de Pierre sur la v1.3-draft : « il y a un petit encart à côté de ma photo, on ne comprend pas trop pourquoi l'encart est là. Il faut l'enlever. Le jardin, il faut que ce soit tout le site. » Travail attendu (lot 1 seulement, pas d'insecte pilotable ni de mode jeu, qui viendront dans les lots 2 et 3) : 1) Retirer l'encart app/components/living/GardenStage.client.vue de PortraitHorizon.vue et de l'accueil (supprimer le composant s'il n'est plus utilisé, et adapter les tests E2E qui le visent). 2) Remplacer le fond papier clair (#faf8f2) par une vraie prairie verte sur tout le site : nuances de verts naturels, légers dégradés organiques et clairières plus claires, dans app/assets/css/tokens.css et main.css, et faire de la couche vivante (app/components/living/LivingLayer.client.vue + app/engine/render/canvas2d.ts + app/engine/garden-scene.ts + garden-shapes.ts) un décor de prairie plein écran derrière le contenu : herbe, touffes, buissons, fleurs Slidelish et rafales de vent visibles sur toute la page, plus seulement dans les marges. 3) Le contenu (hero, portrait, cartes projets, textes .ds-prose, en-tête, pied de page, page /cv) repose sur des surfaces contrastées posées sur la prairie (cartels papier ou pierres plates aux coins arrondis, légère ombre portée verte), pour un contraste WCAG 2.2 AA. 4) Thème nuit sobre : prairie nocturne apaisée (verts profonds, pas de néon), mêmes garanties de lisibilité. 5) Garder prefers-reduced-motion (décor statique), le bouton pause du vivant, zéro son, aucune gêne aux clics sur les liens, aucun débordement horizontal. Le favicon buisson et les captures de jeux restent inchangés. app/engine ne doit importer ni Vue ni Nuxt. Mettre à jour tests/unit et tests/e2e si le comportement visé change.",
+  "requirements": [
+    "L'encart GardenStage n'apparaît plus à côté du portrait sur l'accueil, à 320, 390 et 1280 px.",
+    "Le fond de toutes les pages est une prairie verte nuancée (plus de fond papier blanc/crème plein écran), en thème clair comme en thème sombre.",
+    "Des buissons, fleurs et touffes d'herbe de style Slidelish sont visibles dans le décor de fond sur l'accueil, au-delà des seules marges latérales.",
+    "Le titre, le texte du hero, les cartes projets et le contenu du CV restent sur des surfaces contrastées et lisibles (contraste texte WCAG 2.2 AA) en clair et en nuit.",
+    "Le thème sombre montre une prairie nocturne sobre, sans couleur néon.",
+    "Aucun débordement horizontal ni erreur JavaScript à 320, 390 et 1280 px.",
+    "app/engine n'importe ni Vue ni Nuxt, et le décor est statique sous prefers-reduced-motion."
+  ],
+  "paths": ["app/", "tests/"],
+  "browser": "accueil",
+  "profile": "heavy"
+}
