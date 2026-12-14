@@ -10,14 +10,14 @@ export interface Palette {
 }
 
 export const FALLBACK_PALETTE: Palette = {
-  ink: '#17150f',
-  muted: '#8a8475',
-  accent: '#1d6b57',
-  signal: '#c9502a',
-  factionA: '#1d6b57',
-  factionB: '#c9502a',
-  rare: '#b8860b',
-  paper: '#f3efe6',
+  ink: '#17172f',
+  muted: '#65637c',
+  accent: '#08697b',
+  signal: '#ae285e',
+  factionA: '#08697b',
+  factionB: '#ae285e',
+  rare: '#a26705',
+  paper: '#faf9fc',
 }
 
 /** Lit la palette depuis les variables CSS du design system. */

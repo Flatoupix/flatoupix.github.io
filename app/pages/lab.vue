@@ -17,7 +17,7 @@ const modes: LivingMode[] = ['alive', 'calm', 'off']
 
 const species = [
   { name: 'Explorateurs', text: 'Petits robots curieux : ils errent, contournent le contenu et viennent voir votre curseur.' },
-  { name: 'Mites', text: 'Organismes en essaim, timides. Ils se nourrissent de ressources et se divisent quand ils en ont assez.' },
+  { name: 'Bactéries', text: 'Elles se déplacent en groupe, évitent le curseur et se divisent quand elles ont assez de ressources.' },
   { name: 'Bâtisseurs', text: 'Collectent les ressources, fondent une structure, puis la font grandir jusqu\'à cinq étages.' },
   { name: 'Drones', text: 'Deux factions qui s\'affrontent en escarmouches miniatures. L\'un d\'eux, très rarement, est doré.' },
 ]

@@ -39,7 +39,7 @@ function onKey(event: KeyboardEvent) {
           >
             <NuxtLink
               :to="item.to"
-              class="rounded px-2.5 py-1.5 text-sm font-medium text-ink-2 no-underline transition-colors hover:bg-paper-2 hover:text-ink aria-[current=page]:text-ink aria-[current=page]:underline"
+              class="rounded px-2.5 py-1.5 text-sm font-medium text-ink-2 no-underline transition-colors hover:bg-paper-2 hover:text-ink aria-[current=page]:text-ink aria-[current=page]:underline aria-[current=page]:decoration-[var(--ds-flare)] aria-[current=page]:decoration-2 aria-[current=page]:underline-offset-8"
             >
               {{ item.label }}
             </NuxtLink>

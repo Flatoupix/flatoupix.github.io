@@ -3,7 +3,7 @@ const { identity } = useAppConfig()
 </script>
 <template>
   <div class="flex flex-wrap gap-2 sm:gap-3">
-    <NuxtLink to="/cv" class="bg-ink text-paper hover:bg-accent">
+    <NuxtLink to="/cv" class="cv-link">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 2h9l5 5v15H5zM14 2v6h5M8 12h8m-8 4h6"/></svg>
       Voir le CV
     </NuxtLink>
@@ -17,7 +17,9 @@ const { identity } = useAppConfig()
 </template>
 <style scoped>
 a { display: inline-flex; align-items: center; gap: .55rem; padding: .76rem 1.1rem; border-radius: .55rem; font-size: .95rem; font-weight: 500; }
+.cv-link { background: var(--ds-sunset); color: #201630; font-weight: 600; }
+.cv-link:hover { box-shadow: 0 4px 18px #ee5b9238; }
 svg { width: 18px; height: 18px; }
-@media (max-width: 480px) { a { padding: .68rem .55rem; gap: .3rem; font-size: .84rem; } svg { width: 15px; height: 15px; } }
+@media (max-width: 480px), (min-width: 768px) and (max-width: 900px) { a { padding: .68rem .55rem; gap: .3rem; font-size: .84rem; } svg { width: 15px; height: 15px; } }
 @media (max-width: 355px) { a { padding-inline: .5rem; } svg { display: none; } }
 </style>

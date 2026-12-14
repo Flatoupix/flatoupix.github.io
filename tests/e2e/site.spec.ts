@@ -117,3 +117,15 @@ test('les quatre sélecteurs restent dans le cadre des filtres', async ({ page }
   })
   expect(contained).toBe(true)
 })
+
+test('le portrait se charge et la station ouvre le Lab', async ({ page }) => {
+  await page.goto('/')
+  const portrait = page.getByRole('img', { name: 'Portrait de Pierre Nowak' })
+  await expect(portrait).toBeVisible()
+  await expect(portrait).toHaveJSProperty('naturalWidth', 800)
+  await expect(page.getByText('Développeur front-end', { exact: true }).first()).toBeVisible()
+  await page.getByRole('link', { name: /Explorer le Lab/ }).click()
+  await expect(page.getByRole('heading', { name: 'Écosystème' })).toBeVisible()
+  await page.getByRole('button', { name: 'Bactérie', exact: true }).click()
+  await expect(page.getByText('Bactérie ajoutée')).toBeAttached()
+})
