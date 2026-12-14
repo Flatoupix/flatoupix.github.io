@@ -1,0 +1,15 @@
+{
+  "$comment": "Repositories publics du compte Flatoupix vers lesquels le site peut pointer. Tout autre lien github.com/Flatoupix/<repo> fait échouer le contrôle de confidentialité.",
+  "repositories": [
+    "flatoupix.github.io",
+    "GarageVerse",
+    "chromavore",
+    "helios-bloom",
+    "word-fighter",
+    "explorium",
+    "local-llm-hub",
+    "super-potatoes-extractor",
+    "crazy-popping-catz-privacy",
+    "CrazyPoppingCatz-downloads"
+  ]
+}

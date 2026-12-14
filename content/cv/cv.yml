@@ -1,0 +1,136 @@
+# CV de Pierre Nowak — source : export LinkedIn du 2026-12-08, remis en forme.
+# Informations volontairement omises du site public : e-mail, ville, liens personnels hors LinkedIn et GitHub.
+headline: "Lead Frontend · Design System"
+subheadline: "Vue.js / TypeScript · Collaboration UX, Produit et Développement · AI-Accelerated Engineering"
+region: "Île-de-France"
+summary: "Après plusieurs années à l'interface entre design et développement, je conçois des produits numériques performants, cohérents et durables. Mon rôle consiste à aligner les enjeux utilisateurs, métier et techniques pour concevoir des solutions qui fluidifient le travail des équipes tout en améliorant l'expérience finale."
+focus:
+  - "Concevoir et faire évoluer des design systems robustes, pensés pour la scalabilité et la maintenabilité."
+  - "Accompagner les équipes dans l'implémentation technique (Vue.js, TypeScript, Tailwind) en veillant à la qualité, l'accessibilité et la performance."
+  - "Faciliter la collaboration entre UX/UI, produit et développement pour réduire les frictions et accélérer les cycles de production."
+  - "Identifier les axes d'amélioration à fort impact, avec une approche orientée priorisation et efficacité."
+skills:
+  - "Design System"
+  - "Leadership d'équipe transverse"
+  - "Amélioration continue"
+experience:
+  - company: "Maisons du Monde"
+    location: "Paris"
+    roles:
+      - title: "Lead Frontend & Design System"
+        subtitle: "Facilitation entre UX, Produit et Développement"
+        start: "2023-10"
+        description: "En charge de la conception, de l'évolution et de l'adoption du Design System, pour améliorer la cohérence des interfaces, la maintenabilité du code et la productivité des équipes front-end. Rôle transverse entre UX/UI, Produit et Développement, pour aligner besoins métier, contraintes techniques et expérience utilisateur."
+        highlights:
+          - "Conception, structuration et évolution du Design System : composants, design tokens, documentation, gouvernance."
+          - "Mise en place de standards front-end et de bonnes pratiques de développement."
+          - "Collaboration avec les équipes UX/UI pour garantir la faisabilité technique et la cohérence avec le Design System."
+          - "Accompagnement des équipes de développement dans l'implémentation et l'utilisation des composants."
+          - "Amélioration de la Developer Experience : outillage, CI/CD, documentation, automatisation."
+          - "Participation aux décisions d'architecture front-end (Vue.js, TypeScript, Tailwind)."
+          - "Structuration et amélioration continue des workflows de développement."
+          - "Facilitation de la communication entre métier, produit, design et développement."
+          - "Identification et priorisation des sujets à fort impact sur la qualité produit et la vitesse de livraison."
+        stack: ["Vue.js", "TypeScript", "Tailwind CSS", "GitLab CI/CD", "Figma", "Design Tokens", "Storybook"]
+      - title: "Développeur front-end"
+        start: "2021-07"
+        end: "2023-10"
+        highlights:
+          - "Mise en conformité de la codebase avec les standards actuels."
+          - "Développement et mise à jour de composants Vue.js et Nuxt, optimisés pour le e-commerce."
+          - "Revues de code de l'équipe ; publication sur GitLab selon le workflow de l'équipe."
+          - "Prototypes de composants sur Figma pour clarifier le besoin et remonter les problèmes dès la lecture des tickets."
+        stack: ["Vue.js", "Nuxt", "GitLab", "Figma"]
+  - company: "Eudonet CRM"
+    location: "Courbevoie"
+    roles:
+      - title: "Lead développeur UX (Vue.js)"
+        start: "2020-05"
+        end: "2021-05"
+        highlights:
+          - "Réalisation d'un framework interne reposant sur Vuetify, pour disposer de composants à jour et normalisés."
+          - "Mise en place d'un Design System sur Figma au sein de l'équipe R&D, en Atomic Design."
+          - "Développement de composants Vue génériques à usage interne."
+          - "Création et mise à jour du template back/front de déploiement interne, avec les architectes back-end."
+          - "Formation des équipes techniques au nouvel environnement de développement front-end (npm, Vue.js, VS Code)."
+        stack: ["Vue.js", "Vuetify", "Figma", "Atomic Design"]
+      - title: "Développeur UX (Vue.js)"
+        start: "2018-05"
+        end: "2020-05"
+        highlights:
+          - "Audit de frameworks front-end (React, Vue.js)."
+          - "Introduction de Vue.js et Webpack dans la solution existante ; gestion des dépendances JavaScript via npm."
+          - "Maquettes UI/UX avec Figma et Adobe XD."
+        stack: ["Vue.js", "Webpack", "npm", "Figma", "Adobe XD"]
+  - company: "AdVideum"
+    location: "Paris"
+    roles:
+      - title: "Front-end / UX-UI Designer"
+        start: "2017-09"
+        end: "2018-02"
+        highlights:
+          - "Création d'habillages pour la solution AdViewContent et intégration responsive multi-navigateurs."
+          - "Recherche UX pour AdViewContent."
+          - "Conception et réalisation d'un outil front-end de configuration de widgets."
+        stack: ["HTML/CSS", "JavaScript", "Adobe XD", "Figma", "Axure", "Illustrator", "Photoshop"]
+  - company: "Eudonet CRM"
+    location: "Courbevoie"
+    roles:
+      - title: "Webdesigner / Graphiste"
+        start: "2012-01"
+        end: "2015-06"
+        highlights:
+          - "Graphisme et ergonomie de la nouvelle version du logiciel Eudonet."
+          - "Conception et création graphique des sites du groupe ; extranets, sites institutionnels et interfaces web pour les clients."
+          - "Intégration HTML/CSS fidèle aux maquettes, dans le respect des standards W3C, de l'accessibilité et de la compatibilité entre navigateurs."
+          - "Référencement naturel et sponsorisé ; newsletters internes et clients ; supports papier, web et multimédia."
+        stack: ["HTML/CSS", "Photoshop", "Illustrator"]
+  - company: "Indépendant"
+    location: "Télétravail"
+    roles:
+      - title: "Infographiste, webdesigner"
+        start: "2010-09"
+        end: "2012-01"
+        highlights:
+          - "Création de sites internet, de visuels et de cartes de visite ; animation et motion design en Flash."
+        stack: ["Dreamweaver", "Photoshop", "Illustrator", "Flash"]
+  - company: "AMD Technic"
+    location: "Dourdan"
+    roles:
+      - title: "Infographiste"
+        start: "2009-09"
+        end: "2010-09"
+        highlights:
+          - "Création de visuels et de cartes de visite ; sites événementiels en Flash et HTML/CSS."
+        stack: ["Photoshop", "Illustrator", "Flash", "HTML/CSS"]
+education:
+  - school: "OpenClassrooms"
+    title: "Chef de projet multimédia — titre RNCP de niveau II (Bac+3/4)"
+    period: "2016 – 2017"
+    details:
+      - "Quatre projets professionnalisants (septembre 2016 – mai 2017) : site vitrine d'une ville, site du salon du vin, application mobile pour un lycée d'enseignement alternatif, site responsive d'un festival."
+      - "Personas, questionnaires utilisateurs, benchmarks, moodboards, plans de charge et diagrammes de Gantt ; livrables : propositions commerciales, cahiers des charges, maquettes."
+  - school: "Fondation INFA"
+    title: "Infographiste multimédia, 3D"
+    period: "2010 – 2011"
+  - school: "Fondation INFA"
+    title: "Infographiste multimédia (webdesigner)"
+    period: "2009 – 2010"
+  - school: "Fondation INFA"
+    title: "Préqualification infographiste, design graphique"
+    period: "2008 – 2009"
+languages:
+  - name: "Français"
+    level: "Langue maternelle"
+  - name: "Anglais"
+    level: "Professionnel"
+  - name: "Japonais"
+    level: "Notions"
+  - name: "Espagnol"
+    level: "Notions"
+certifications:
+  - "Comprendre le Web (OpenClassrooms)"
+  - "Prenez en main Bootstrap (OpenClassrooms)"
+  - "Créez votre site professionnel avec WordPress (OpenClassrooms)"
+  - "Devenez mentor sur OpenClassrooms"
+  - "Devenez auto-entrepreneur (OpenClassrooms)"

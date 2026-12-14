@@ -1,0 +1,19 @@
+node_modules
+.nuxt
+.output
+.data
+.cache
+dist
+playwright-report
+test-results
+coverage
+.DS_Store
+.env
+.env.*
+!.env.example
+# Les rapports d'audit privés ne doivent jamais entrer dans ce dépôt public.
+_private-audit
+*.private.md
+
+# Configuration locale des outils
+.claude/
