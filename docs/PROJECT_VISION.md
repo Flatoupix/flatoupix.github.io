@@ -2,15 +2,15 @@
 
 ## Pour qui
 
-- **Un recruteur** doit comprendre le profil en moins de deux minutes : identité, positionnement Lead Frontend / Tech Lead
-  Front, expertise Vue / Nuxt / TypeScript, transversalité tech–UX–produit, sélection de réalisations, accès à LinkedIn,
+- **Un recruteur** doit comprendre le profil en moins de deux minutes : identité, métier de développeur front-end,
+  expertise Vue / Nuxt / TypeScript, transversalité tech–UX–produit, sélection de réalisations, accès à LinkedIn,
   GitHub et au CV.
 - **Un ingénieur curieux** doit pouvoir y passer vingt minutes : fiches projets détaillées, méthode agentique, moteur de
   simulation, code source du site.
 
 ## Ce que le site doit montrer
 
-- La trajectoire : design graphique (2009) → UX/UI → développement front-end → architecture et leadership.
+- La trajectoire : design graphique (2009) → UX/UI → développement front-end → architecture et design systems.
 - Une manière de penser et de construire, plutôt qu'une liste de compétences.
 - La distinction entre l'**expertise professionnelle** (le parcours) et la **curiosité** (les projets personnels).
 

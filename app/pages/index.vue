@@ -1,12 +1,13 @@
 <script setup lang="ts">
+const { identity } = useAppConfig()
 const { data: projects } = await useProjects()
 const featured = computed(() => projects.value.filter(p => p.featured))
 
 useSeoMeta({
-  title: 'Lead Frontend & Design System',
+  title: identity.role,
   titleTemplate: 'Pierre Nowak — %s',
-  description: 'Pierre Nowak, Lead Frontend & Design System (Vue, Nuxt, TypeScript) venu du design graphique et de l\'UX. Design systems, Developer Experience, expérimentations agentiques.',
-  ogTitle: 'Pierre Nowak — Lead Frontend & Design System',
+  description: 'Pierre Nowak, développeur front-end spécialisé en Vue.js, Nuxt et TypeScript. Du design graphique et de l’UX aux design systems et à l’architecture front-end.',
+  ogTitle: `${identity.name} — ${identity.role}`,
   ogDescription: 'Vue 3, Nuxt, TypeScript, design systems et Developer Experience. Du design graphique à l\'architecture front-end.',
 })
 
@@ -29,7 +30,7 @@ const workshops = [
           Pierre Nowak<span aria-hidden="true" class="text-[var(--ds-flare)]">.</span>
         </h1>
         <p class="ds-heading mt-4 text-[clamp(1.25rem,2.25vw,1.9rem)]">
-          Lead Frontend &amp; Design System
+          {{ identity.role }}
         </p>
         <p class="mt-6 max-w-[30rem] text-lg leading-relaxed text-ink-2">
           Du design graphique à l’architecture front-end, je fais le lien entre UX, produit et développement.
@@ -65,8 +66,8 @@ const workshops = [
       </h2>
       <TrajectoryStrip />
       <p class="mt-5 max-w-2xl text-lg text-ink-2" data-living-obstacle>
-        Depuis mes débuts dans le graphisme en 2009, je me rapproche du travail des équipes qui fabriquent les interfaces.
-        Je cherche aujourd’hui un rôle de Lead Frontend ou de Tech Lead Front.
+        J’ai commencé par le graphisme en 2009. Aujourd’hui, je travaille sur les composants et les outils
+        qui permettent aux équipes de construire des interfaces cohérentes.
       </p>
       <UiArrowLink class="mt-4" to="/parcours">Voir le parcours</UiArrowLink>
     </section>

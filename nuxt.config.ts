@@ -29,7 +29,7 @@ export default defineNuxtConfig({
         { name: 'author', content: 'Pierre Nowak' },
         { property: 'og:site_name', content: 'Flatoupix — Pierre Nowak' },
         { property: 'og:type', content: 'website' },
-        { property: 'og:image', content: `${siteUrl}/og.png` },
+        { property: 'og:image', content: `${siteUrl}/og.png?v=2` },
         { name: 'twitter:card', content: 'summary_large_image' },
       ],
       link: [{ rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' }],

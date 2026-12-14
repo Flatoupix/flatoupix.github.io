@@ -1,6 +1,6 @@
 # CV de Pierre Nowak — source : export LinkedIn du 2026-12-08, remis en forme.
 # Informations volontairement omises du site public : e-mail, ville, liens personnels hors LinkedIn et GitHub.
-headline: "Lead Frontend · Design System"
+headline: "Développeur front-end"
 subheadline: "Vue.js / TypeScript · Collaboration UX, Produit et Développement · AI-Accelerated Engineering"
 region: "Île-de-France"
 summary: "Après plusieurs années à l'interface entre design et développement, je conçois des produits numériques performants, cohérents et durables. Mon rôle consiste à aligner les enjeux utilisateurs, métier et techniques pour concevoir des solutions qui fluidifient le travail des équipes tout en améliorant l'expérience finale."
@@ -11,16 +11,16 @@ focus:
   - "Identifier les axes d'amélioration à fort impact, avec une approche orientée priorisation et efficacité."
 skills:
   - "Design System"
-  - "Leadership d'équipe transverse"
+  - "Collaboration entre équipes"
   - "Amélioration continue"
 experience:
   - company: "Maisons du Monde"
     location: "Paris"
     roles:
-      - title: "Lead Frontend & Design System"
-        subtitle: "Facilitation entre UX, Produit et Développement"
+      - title: "Développeur front-end"
+        subtitle: "Design system et collaboration avec les équipes UX et produit"
         start: "2023-10"
-        description: "En charge de la conception, de l'évolution et de l'adoption du Design System, pour améliorer la cohérence des interfaces, la maintenabilité du code et la productivité des équipes front-end. Rôle transverse entre UX/UI, Produit et Développement, pour aligner besoins métier, contraintes techniques et expérience utilisateur."
+        description: "Je conçois et fais évoluer les composants du design system avec les équipes UX et produit. J’accompagne les développeurs dans leur utilisation et je contribue aux choix d’architecture front-end."
         highlights:
           - "Conception, structuration et évolution du Design System : composants, design tokens, documentation, gouvernance."
           - "Mise en place de standards front-end et de bonnes pratiques de développement."
@@ -44,7 +44,8 @@ experience:
   - company: "Eudonet CRM"
     location: "Courbevoie"
     roles:
-      - title: "Lead développeur UX (Vue.js)"
+      - title: "Développeur UX (Vue.js)"
+        subtitle: "Composants Vue et design system"
         start: "2020-05"
         end: "2021-05"
         highlights:
