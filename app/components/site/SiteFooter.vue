@@ -10,7 +10,7 @@ const { identity } = useAppConfig()
           Pierre Nowak
         </p>
         <p class="mt-2 max-w-sm text-sm text-ink-2">
-          Lead Frontend & Design System. Du design graphique à l'architecture, avec le produit en ligne de mire.
+          {{ identity.role }} · Vue.js, Nuxt et TypeScript
         </p>
       </div>
       <div>

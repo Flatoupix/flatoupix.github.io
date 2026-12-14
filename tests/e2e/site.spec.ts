@@ -99,7 +99,7 @@ test.describe('CV', () => {
 
   test('le parcours affiche la chronologie', async ({ page }) => {
     await page.goto('/parcours')
-    await expect(page.getByRole('heading', { name: 'Lead Frontend & Design System' }).first()).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'Développeur front-end', exact: true }).first()).toBeVisible()
     await expect(page.getByText('AMD Technic')).toBeVisible()
   })
 })
