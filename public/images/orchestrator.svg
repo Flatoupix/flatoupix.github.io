@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 405" fill="none">
+ <defs>
+  <pattern id="grid" width="21" height="21" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="1.25" fill="#608b8d" opacity=".55"/></pattern>
+  <radialGradient id="halo"><stop stop-color="#1b6060"/><stop offset="1" stop-color="#0a222c"/></radialGradient>
+  <g id="node"><rect x="-36" y="-36" width="72" height="72" rx="16" stroke="#719a9f" stroke-width="2" fill="#122f37"/></g>
+  <g id="robot" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"><rect x="-17" y="-10" width="34" height="24" rx="6"/><path d="M0-10v-8m-3 0h6M-6 0v5M6 0v5m-28-6v5m44-5v5"/></g>
+ </defs>
+ <path fill="url(#halo)" d="M0 0h720v405H0z"/><path fill="url(#grid)" d="M0 0h720v405H0z"/>
+ <g stroke="#74dcc4" stroke-width="2.5">
+ <path d="M0 203h150q30 0 30-30v-42q0-30 30-30h33q34 0 34 34v34q0 34 34 34h98q34 0 34-34v-34q0-34 34-34h33q30 0 30 30v42q0 30 30 30h150"/>
+ <path stroke-dasharray="6 6" d="M100 203h50q30 0 30 30v42q0 30 30 30h33q34 0 34-34v-34q0-34 34-34h98q34 0 34 34v34q0 34 34 34h33q30 0 30-30v-42q0-30 30-30h70"/>
+ </g>
+ <g fill="#e7ffed"><circle cx="180" cy="142" r="5"/><circle cx="540" cy="267" r="5"/><circle cx="443" cy="163" r="5"/><circle cx="277" cy="258" r="5"/></g>
+ <g color="#88edd3"><use href="#node" x="226" y="101"/><use href="#robot" x="226" y="101"/><use href="#node" x="226" y="305"/><use href="#robot" x="226" y="305"/></g>
+ <g stroke="#ccf8ea" stroke-width="4" stroke-linejoin="round"><use href="#node" x="95" y="203"/><path d="M82 193h26m-26 10h26m-26 10h15"/><use href="#node" x="494" y="101"/><path d="m485 91-10 10 10 10m18-20 10 10-10 10m-5-27-8 34"/><use href="#node" x="494" y="305"/><circle cx="491" cy="302" r="12"/><path d="m500 311 12 12"/><use href="#node" x="625" y="203"/><path d="m610 203 10 10 20-21" stroke="#77e9be"/></g>
+ <circle cx="360" cy="203" r="68" stroke="#ffad6d" stroke-dasharray="5 7"/>
+ <rect x="310" y="153" width="100" height="100" rx="23" fill="#ff813e"/>
+ <path d="m360 176 29 15-29 15-29-15zm-29 27 29 15 29-15m-58 12 29 15 29-15" stroke="#11252e" stroke-width="5" stroke-linejoin="round"/>
+</svg>

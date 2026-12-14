@@ -1,12 +1,12 @@
 ---
-title: "Juste Mobile"
+title: "Juste Mobile · That’s My Phone"
 tagline: "Un conseiller qui part des usages réels d'un smartphone pour dire si le remplacer a du sens, et par quoi."
 year: 2026
 status: in-development
 domains: [product]
 tech: [Vue 3, TypeScript, Vite, Playwright]
-contribution: [product-design, unknown]
-humanRole: "Concept et approche produit. Le reste de la contribution est à préciser."
+contribution: [unknown]
+humanRole: "La contribution de Pierre à la conception et à l’implémentation reste à préciser."
 aiRole: "Non documenté à ce jour."
 contributionToConfirm: true
 visibility: private

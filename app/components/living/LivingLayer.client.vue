@@ -17,7 +17,7 @@ let disposers: Array<() => void> = []
 const pokeCounts = new Map<number, number>()
 
 // Le Lab a son propre terrarium : le calque ambiant s'y efface.
-const suspended = computed(() => route.path === '/lab')
+const suspended = computed(() => route.path.replace(/\/$/, '') === '/lab')
 
 const isNight = () => {
   const h = new Date().getHours()
@@ -35,12 +35,11 @@ function collectObstacles() {
   controller.setObstacles(rects)
 }
 
-let frameRequested = false
+let frameRequested = 0
 function scheduleObstacles() {
   if (frameRequested) return
-  frameRequested = true
-  requestAnimationFrame(() => {
-    frameRequested = false
+  frameRequested = requestAnimationFrame(() => {
+    frameRequested = 0
     collectObstacles()
   })
 }
@@ -55,10 +54,10 @@ function isInteractive(target: EventTarget | null): boolean {
 }
 
 async function boot() {
-  if (controller || loading || !canvas.value) return
+  if (controller || loading || !canvas.value || suspended.value || mode.value === 'off') return
   loading = (async () => {
     const { createEcosystem, readPalette } = await import('~/engine/ecosystem')
-    if (!canvas.value || mode.value === 'off') return
+    if (!canvas.value || suspended.value || mode.value === 'off') return
     const el = canvas.value
     controller = createEcosystem(el, {
       mode: mode.value === 'calm' ? 'calm' : 'alive',
@@ -79,6 +78,7 @@ async function boot() {
         const n = (pokeCounts.get(event.entity.id) ?? 0) + 1
         pokeCounts.set(event.entity.id, n)
         if (n >= 3) log.record('tickled')
+        if (pokeCounts.size > 64) pokeCounts.clear()
       }
       else if (event.type === 'upgrade' && event.structure.level >= 5) {
         log.record('architect')
@@ -123,13 +123,22 @@ async function boot() {
 function teardown() {
   disposers.forEach(dispose => dispose())
   disposers = []
+  cancelAnimationFrame(frameRequested)
+  frameRequested = 0
+  pokeCounts.clear()
   controller?.destroy()
   controller = null
 }
 
 function whenIdle(task: () => void) {
-  if ('requestIdleCallback' in window) window.requestIdleCallback(task, { timeout: 2500 })
-  else setTimeout(task, 1200)
+  if ('requestIdleCallback' in window) {
+    const id = window.requestIdleCallback(task, { timeout: 2500 })
+    disposers.push(() => window.cancelIdleCallback(id))
+  }
+  else {
+    const timer = setTimeout(task, 1200)
+    disposers.push(() => clearTimeout(timer))
+  }
 }
 
 useKonami(() => {
@@ -151,9 +160,12 @@ watch(mode, (next) => {
   else controller.setMode(next === 'calm' ? 'calm' : 'alive')
 })
 
-watch(() => route.path, () => nextTick(() => setTimeout(collectObstacles, 50)))
+watch(() => route.path, () => {
+  if (controller) scheduleObstacles()
+}, { flush: 'post' })
 watch(suspended, (off) => {
-  if (off) controller?.stop()
+  if (off) teardown()
+  else if (!controller) boot()
   else if (controller && !document.hidden) controller.start()
 })
 

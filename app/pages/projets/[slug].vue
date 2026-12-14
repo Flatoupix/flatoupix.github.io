@@ -10,7 +10,7 @@ if (!project.value) {
 }
 
 const { data: all } = await useProjects()
-const index = computed(() => all.value.findIndex(p => p.path === route.path))
+const index = computed(() => all.value.findIndex(p => p.path === `/projets/${slug}`))
 const next = computed(() => (all.value.length ? all.value[(index.value + 1) % all.value.length] : undefined))
 
 useSeoMeta({
@@ -78,6 +78,7 @@ useSeoMeta({
         class="ds-prose"
         data-living-obstacle
       >
+        <img v-if="project.image" :src="project.image" :alt="project.imageAlt" class="mb-8 w-full rounded-xl">
         <ContentRenderer :value="project" />
       </div>
 

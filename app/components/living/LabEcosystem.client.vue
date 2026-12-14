@@ -39,8 +39,8 @@ function refreshStats() {
 }
 
 function play() {
-  if (!controller || !visible) return
-  controller.start()
+  if (!controller) return
+  if (visible && !document.hidden) controller.start()
   running.value = true
 }
 
@@ -137,7 +137,7 @@ onMounted(async () => {
   const io = new IntersectionObserver(([entry]) => {
     visible = !!entry?.isIntersecting
     if (!visible) controller?.stop()
-    else if (running.value) controller?.start()
+    else if (running.value && !document.hidden) controller?.start()
   })
   io.observe(frame.value)
   disposers.push(() => io.disconnect())
@@ -149,7 +149,9 @@ onMounted(async () => {
   themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] })
   disposers.push(() => themeObserver.disconnect())
 
-  statsTimer = setInterval(refreshStats, 500)
+  statsTimer = setInterval(() => {
+    if (running.value && visible && !document.hidden) refreshStats()
+  }, 500)
   controller.stepOnce()
   refreshStats()
   if (!reducedMotion.value) play()

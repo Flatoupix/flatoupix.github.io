@@ -10,7 +10,6 @@ humanRole: "Environ 80 % du développement initial, réalisé personnellement so
 aiRole: "La fin du projet est menée principalement en vibe coding."
 visibility: private
 demo: https://play.google.com/store/apps/details?id=com.game.dave
-featured: true
 order: 4
 specimen: "De l'artisanat au vibe coding"
 ---
@@ -23,7 +22,7 @@ specimen: "De l'artisanat au vibe coding"
 
 - **Game design et conception de mécaniques** : modes de jeu, combos, rythme.
 - **Développement visuel** : univers kawaii, animations et micro-interactions.
-- **Une transition de méthode** : un projet construit à la main sous Construct 3, puis terminé avec l'IA. Le même jeu traverse les deux façons de travailler.
+- **Une transition de méthode** : un projet construit à la main sous Construct 3, puis poursuivi avec l'IA. Le même jeu traverse les deux façons de travailler.
 
 ## Publication
 

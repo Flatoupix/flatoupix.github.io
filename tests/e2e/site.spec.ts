@@ -33,7 +33,7 @@ test.describe('navigation', () => {
   })
 
   test('aucun débordement horizontal', async ({ page }) => {
-    for (const route of ['/', '/projets', '/lab', '/projets/orchestrator']) {
+    for (const route of [...ROUTES, '/projets/orchestrator', '/projets/super-potatoes-extractor', '/cv']) {
       await page.goto(route)
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)
       expect(overflow, route).toBeLessThanOrEqual(1)
@@ -102,4 +102,18 @@ test.describe('CV', () => {
     await expect(page.getByRole('heading', { name: 'Lead Frontend & Design System' }).first()).toBeVisible()
     await expect(page.getByText('AMD Technic')).toBeVisible()
   })
+})
+
+test('les quatre sélecteurs restent dans le cadre des filtres', async ({ page }) => {
+  await page.goto('/projets/')
+  const form = page.getByRole('form', { name: 'Filtrer les projets' })
+  await expect(form.locator('select')).toHaveCount(4)
+  const contained = await form.evaluate((el) => {
+    const bounds = el.getBoundingClientRect()
+    return Array.from(el.querySelectorAll('select')).every((select) => {
+      const field = select.getBoundingClientRect()
+      return field.left >= bounds.left && field.right <= bounds.right
+    })
+  })
+  expect(contained).toBe(true)
 })

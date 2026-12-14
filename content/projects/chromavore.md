@@ -1,6 +1,8 @@
 ---
 title: "Chromavore"
 tagline: "Un jeu d'arcade rétro-néon nerveux, inspiré du genre labyrinthe, jouable dans le navigateur."
+image: /images/chromavore.webp
+imageAlt: "Labyrinthe et jauges au début d’une partie"
 year: 2026
 status: playable
 domains: [game, agentic]
@@ -30,4 +32,8 @@ Chaque version notable est accompagnée d'un **rapport de vérification** versio
 
 ## État
 
-Jouable en ligne, version 5.12.1. Le README mêle aujourd'hui journal de versions et présentation : une réorganisation est prévue.
+Jouable en ligne, version 5.12.1.
+
+## Une difficulté de conception
+
+Un même écran doit afficher deux sorts dans un mode et cinq avec leur coût en mana dans l’autre. Le [rapport de vérification de l’interface](https://github.com/Flatoupix/chromavore/blob/main/scripts/reports/verification-5.12.0.md) documente le contrôle des formats d’arène et des états de jeu.

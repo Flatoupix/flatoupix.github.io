@@ -20,25 +20,16 @@ Sur ce site, chaque projet indique **précisément** qui a fait quoi : code écr
 | [Local Model Hub](/projets/local-llm-hub) | llama.cpp, Continue | Rendre les modèles locaux simples à installer et à brancher |
 | [Crazy Popping Catz](/projets/crazy-popping-catz) | Vibe coding | Terminer avec l'IA un jeu commencé à la main |
 
-## Méthode : séparer concevoir, faire et contrôler
+## Qui valide le travail des agents ?
 
-L'orchestrateur formalise une conviction : **l'agent qui écrit le code ne doit pas être celui qui le valide**. Un cycle enchaîne planification, implémentation dans une copie Git isolée, build, parcours navigateur avec captures, revue visuelle, contre-revue par un second modèle, puis revue finale.
+Dans [Orchestrator](/projets/orchestrator), une tâche passe du backlog à un environnement Git isolé. Après le build et les tests, un parcours navigateur produit des captures. Un second agent examine le résultat, puis une revue finale reprend l’intention du ticket.
 
-Quelques garde-fous qui en découlent :
+## Deux limites concrètes
 
-- un périmètre de fichiers modifiables déclaré à l'avance ;
-- des chemins sensibles qui déclenchent une vérification renforcée ;
-- aucun push automatique : un humain reprend les commits ;
-- pas de clés d'API transmises aux agents.
+**Une capture ne prouve pas une interaction.** Dans Chromavore, un écran peut afficher une jauge plausible tout en utilisant le mauvais seuil. La [version 5.12.1](https://github.com/Flatoupix/chromavore/blob/main/scripts/reports/verification-5.12.1.md) distingue les arènes compacte et large. Pour contrôler le comportement, il faut vérifier le passage en mode invincible de chaque côté du seuil dans les deux formats.
 
-## Valider par des preuves
-
-Les projets agentiques gardent des traces vérifiables : rapports de vérification versionnés (Chromavore), tickets et pull requests (GarageVerse), captures et journaux de cycle (Orchestrator). Une affirmation du type « c'est corrigé » ne vaut rien sans le build, le test ou la capture qui la prouve.
-
-## Limites
-
-Je les documenterai ici au fil des expériences, avec les cas concrets qui les illustrent. Cette section est volontairement vide d'enseignements génériques : seuls ceux que je peux étayer par un projet y entreront.
+**Le dépôt et la démo peuvent diverger.** La documentation initiale de Word Fighter décrit une partie continue. Le [menu jouable](https://flatoupix.github.io/word-fighter/) propose des manches chronométrées. Une revue fondée uniquement sur le texte manquerait cette différence. Pour décrire l’expérience actuelle, je pars de ce qu’un joueur peut lancer.
 
 ## Modèles locaux et MCP
 
-Les modèles locaux m'intéressent pour leur coût, leur confidentialité et ce qu'ils obligent à comprendre du fonctionnement réel des outils. Les serveurs MCP, pour la manière dont ils donnent aux agents un accès outillé et borné à un environnement.
+Local Model Hub sépare les modèles, les ports et les profils de lancement. Cette séparation permet d’inspecter un profil sans charger les modèles. Pour un serveur MCP, la question est similaire. Lire un ticket, modifier des fichiers et publier une branche sont trois capacités distinctes. Je veux pouvoir tester la première sans accorder les deux autres.

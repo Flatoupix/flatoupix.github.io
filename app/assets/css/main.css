@@ -78,9 +78,10 @@
   }
 
   .ds-display {
+    overflow-wrap: anywhere;
     font-family: var(--ds-font-display);
     font-weight: 650;
-    letter-spacing: -0.035em;
+    letter-spacing: -0.015em;
     line-height: 0.95;
     font-variation-settings: "opsz" 96;
   }
@@ -99,6 +100,8 @@
   }
 
   .ds-prose {
+    min-width: 0;
+    overflow-wrap: anywhere;
     max-width: 68ch;
     line-height: 1.7;
     color: var(--ds-ink-2);

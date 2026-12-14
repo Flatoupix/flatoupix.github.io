@@ -74,16 +74,20 @@ export class Canvas2DRenderer {
     ctx.globalAlpha = e.mode === 'sleep' ? 0.45 : 0.9
     switch (e.species.shape) {
       case 'scout': {
-        ctx.rotate(angle)
-        ctx.strokeRect(-3.5, -2.5, 7, 5)
-        ctx.beginPath()
-        ctx.moveTo(3.5, 0)
-        ctx.lineTo(6.5, -2)
-        ctx.stroke()
-        // Pattes animées.
-        const step = Math.sin(e.age * 14) * 1.2
-        ctx.fillRect(-2.5 + step, 2.5, 1, 1.5)
-        ctx.fillRect(1.5 - step, 2.5, 1, 1.5)
+        // Petit robot en pixels, toujours lisible quelle que soit sa direction.
+        const side = e.vel.x < 0 ? -1 : 1
+        const stride = e.mode === 'sleep' ? 0 : Math.round(Math.sin(e.age * 14))
+        ctx.fillRect(-6, -4, 12, 8)
+        ctx.fillRect(-4, 4, 3, 2 + stride)
+        ctx.fillRect(1, 4, 3, 2 - stride)
+        ctx.fillRect(-1, -7, 2, 3)
+        ctx.fillStyle = this.palette.signal
+        ctx.fillRect(-1.5, -9, 3, 3)
+        ctx.fillRect(-7, -2, 1, 4)
+        ctx.fillRect(6, -2, 1, 4)
+        ctx.fillStyle = this.palette.paper
+        ctx.fillRect(-3 + side, -2, 2, 4)
+        ctx.fillRect(1 + side, -2, 2, 4)
         break
       }
       case 'mite': {

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+const route = useRoute()
 const { latest } = useObservationLog()
 let timer: ReturnType<typeof setTimeout> | undefined
 
@@ -15,7 +16,7 @@ onBeforeUnmount(() => clearTimeout(timer))
     aria-live="polite"
   >
     <div
-      v-if="latest"
+      v-if="latest && route.path.replace(/\/$/, '') === '/lab'"
       class="pointer-events-auto ds-surface rounded-[var(--ds-radius)] px-4 py-3 shadow-sm"
     >
       <div class="flex items-start justify-between gap-3">

@@ -54,15 +54,15 @@ function update(key: string, value: string) {
     </UiSectionHeading>
 
     <form
-      class="mb-8 grid gap-3 ds-surface rounded-[var(--ds-radius)] p-4 sm:grid-cols-2 lg:grid-cols-4"
+      class="mb-8 grid gap-3 ds-surface rounded-[var(--ds-radius)] p-4 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_1fr_1.5fr]"
       aria-label="Filtrer les projets"
       data-living-obstacle
       @submit.prevent
     >
-      <label class="grid gap-1 text-sm">
+      <label class="grid min-w-0 gap-1 text-sm">
         <span class="ds-label">Domaine</span>
         <select
-          class="rounded border border-line bg-paper px-2 py-1.5"
+          class="w-full min-w-0 truncate rounded border border-line bg-paper px-2 py-1.5"
           :value="filters.domain ?? ''"
           @change="update('domaine', ($event.target as HTMLSelectElement).value)"
         >
@@ -75,10 +75,10 @@ function update(key: string, value: string) {
           >{{ domainLabels[d] }} ({{ facets.domain[d] ?? 0 }})</option>
         </select>
       </label>
-      <label class="grid gap-1 text-sm">
+      <label class="grid min-w-0 gap-1 text-sm">
         <span class="ds-label">Technologie</span>
         <select
-          class="rounded border border-line bg-paper px-2 py-1.5"
+          class="w-full min-w-0 truncate rounded border border-line bg-paper px-2 py-1.5"
           :value="filters.tech ?? ''"
           @change="update('tech', ($event.target as HTMLSelectElement).value)"
         >
@@ -90,10 +90,10 @@ function update(key: string, value: string) {
           >{{ t }} ({{ facets.tech[t] }})</option>
         </select>
       </label>
-      <label class="grid gap-1 text-sm">
+      <label class="grid min-w-0 gap-1 text-sm">
         <span class="ds-label">Maturité</span>
         <select
-          class="rounded border border-line bg-paper px-2 py-1.5"
+          class="w-full min-w-0 truncate rounded border border-line bg-paper px-2 py-1.5"
           :value="filters.status ?? ''"
           @change="update('statut', ($event.target as HTMLSelectElement).value)"
         >
@@ -106,10 +106,10 @@ function update(key: string, value: string) {
           >{{ statusLabels[s as ProjectStatus] }} ({{ facets.status[s] ?? 0 }})</option>
         </select>
       </label>
-      <label class="grid gap-1 text-sm">
+      <label class="grid min-w-0 gap-1 text-sm">
         <span class="ds-label">Contribution</span>
         <select
-          class="rounded border border-line bg-paper px-2 py-1.5"
+          class="w-full min-w-0 truncate rounded border border-line bg-paper px-2 py-1.5"
           :value="filters.contribution ?? ''"
           @change="update('contribution', ($event.target as HTMLSelectElement).value)"
         >

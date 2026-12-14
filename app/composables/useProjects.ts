@@ -19,6 +19,7 @@ export function toSummary(item: ProjectsCollectionItem): ProjectSummary {
     order: item.order ?? 100,
     visibility: item.visibility,
     specimen: item.specimen,
+    image: item.image,
   }
 }
 

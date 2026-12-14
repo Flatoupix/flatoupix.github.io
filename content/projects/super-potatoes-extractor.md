@@ -6,7 +6,7 @@ status: mvp
 domains: [game]
 tech: [Godot 4, GDScript]
 contribution: [unknown]
-humanRole: "À préciser."
+humanRole: "La contribution de Pierre à la conception et à l’implémentation reste à préciser."
 aiRole: "Non documenté à ce jour."
 contributionToConfirm: true
 visibility: public

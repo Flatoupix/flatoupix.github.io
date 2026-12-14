@@ -8,6 +8,7 @@ export const projectStatuses = [
   'in-development',
   'playable',
   'released',
+  'finished',
   'archived',
 ] as const
 
@@ -50,6 +51,8 @@ export default defineContentConfig({
         featured: z.boolean().default(false),
         order: z.number().default(100),
         specimen: z.string().optional(),
+        image: z.string().optional(),
+        imageAlt: z.string().optional(),
       }),
     }),
     cv: defineCollection({

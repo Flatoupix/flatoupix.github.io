@@ -24,7 +24,7 @@ const page = await useSectionPage(props.name)
     </header>
     <slot name="before" />
     <div
-      class="ds-prose rounded-[var(--ds-radius)] bg-paper/95"
+      class="ds-prose rounded-[var(--ds-radius)] bg-paper"
       data-living-obstacle
     >
       <ContentRenderer :value="page" />

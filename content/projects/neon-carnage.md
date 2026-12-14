@@ -5,8 +5,8 @@ year: 2026
 status: playable
 domains: [game]
 tech: [Node.js, Express, Socket.IO, Canvas]
-contribution: [product-design, unknown]
-humanRole: "Concept et direction du jeu, inspirés des premiers GTA en vue de dessus. Le reste de la contribution est à préciser."
+contribution: [unknown]
+humanRole: "La contribution de Pierre à la conception et à l’implémentation reste à préciser."
 aiRole: "Non documenté à ce jour."
 contributionToConfirm: true
 visibility: private

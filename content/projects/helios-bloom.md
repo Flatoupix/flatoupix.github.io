@@ -1,12 +1,14 @@
 ---
 title: "Helios Bloom"
 tagline: "Un puzzle-arcade stratégique solarpunk, jouable au pouce sur mobile, sans aucune dépendance."
+image: /images/helios-bloom.webp
+imageAlt: "Plateau hexagonal et réserve de tuiles"
 year: 2026
 status: playable
 domains: [game]
 tech: [JavaScript, Canvas]
 contribution: [unknown]
-humanRole: "À préciser."
+humanRole: "La contribution de Pierre à la conception et à l’implémentation reste à préciser."
 aiRole: "Non documenté à ce jour."
 contributionToConfirm: true
 visibility: public

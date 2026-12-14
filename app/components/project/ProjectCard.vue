@@ -7,10 +7,13 @@ const humanModes = computed(() => props.project.contribution.filter(c => c !== '
 
 <template>
   <article
-    class="group relative flex h-full flex-col ds-surface rounded-[var(--ds-radius)] p-5 transition-colors hover:border-ink-3"
+    class="group relative flex h-full overflow-hidden flex-col ds-surface rounded-[var(--ds-radius)] p-5 transition-colors hover:border-ink-3"
     data-living-obstacle
   >
-    <div class="mb-6 flex items-start justify-between gap-3">
+    <div v-if="project.image" class="-mx-5 -mt-5 mb-5 aspect-video overflow-hidden bg-paper-2">
+      <img :src="project.image" alt="" loading="lazy" class="h-full w-full object-cover motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-105" :class="{ garage: project.path === '/projets/garageverse' }">
+    </div>
+    <div class="mb-4 flex flex-wrap items-start justify-between gap-3">
       <span class="ds-label">{{ figureNumber(index) }} · {{ project.year }}</span>
       <UiStatus :status="project.status" />
     </div>
@@ -48,3 +51,7 @@ const humanModes = computed(() => props.project.contribution.filter(c => c !== '
     </div>
   </article>
 </template>
+
+<style scoped>
+.garage { object-position: left bottom; transform: scale(1.65); transform-origin: 0 100%; }
+</style>

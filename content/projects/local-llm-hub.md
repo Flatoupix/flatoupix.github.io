@@ -5,8 +5,8 @@ year: 2026
 status: mvp
 domains: [tooling, agentic]
 tech: [Python, Shell, PowerShell, llama.cpp, Continue]
-contribution: [product-design, unknown]
-humanRole: "Besoin et conception de l'outil. Le reste de la contribution est à préciser."
+contribution: [unknown]
+humanRole: "La contribution de Pierre à la conception et à l’implémentation reste à préciser."
 aiRole: "Non documenté à ce jour."
 contributionToConfirm: true
 visibility: public
@@ -27,4 +27,4 @@ Rendre l'IA locale accessible sans passer une soirée à assembler des commandes
 
 ## État
 
-Utilisable. Une pull request ouverte ajoute la prise en charge d'un nouveau modèle.
+La version disponible est une interface en ligne de commande. Pour vérifier le manifeste sans télécharger les modèles, on peut lister les profils. La synchronisation de Continue écrit un fichier complet. Générer d’abord une copie dans un autre chemin permet de comparer les réglages avant de les remplacer.

@@ -14,12 +14,12 @@ via `@theme inline`, ils suivent donc automatiquement le thème.
 
 | Token | Clair | Sombre | Usage |
 | --- | --- | --- | --- |
-| `--ds-paper` | `#f3efe6` | `#111416` | Fond, surfaces opaques |
-| `--ds-paper-2` | `#e9e3d6` | `#191d20` | Fond secondaire, survol |
-| `--ds-ink` | `#17150f` | `#ece6da` | Texte principal |
-| `--ds-ink-2` | `#45413a` | `#c3bdb0` | Texte courant |
-| `--ds-ink-3` | `#6b665b` | `#959083` | Étiquettes, métadonnées |
-| `--ds-line` | `#d3cab8` | `#2d3337` | Filets, bordures |
+| `--ds-paper` | `#fafaf6` | `#111416` | Fond, surfaces opaques |
+| `--ds-paper-2` | `#f0f1eb` | `#191d20` | Fond secondaire, survol |
+| `--ds-ink` | `#151c1c` | `#ece6da` | Texte principal |
+| `--ds-ink-2` | `#424c4d` | `#c3bdb0` | Texte courant |
+| `--ds-ink-3` | `#606969` | `#959083` | Étiquettes, métadonnées |
+| `--ds-line` | `#d6dbd5` | `#2d3337` | Filets, bordures |
 | `--ds-accent` | `#1d6b57` | `#6cc3a3` | Vert de spécimen : liens, statut, faction A |
 | `--ds-signal` | `#b9461f` | `#ee8a60` | Orange de signal : IA, faction B |
 | `--ds-rare` | `#a9780a` | `#e3b341` | Spécimen rare (écosystème) |
@@ -39,7 +39,7 @@ Polices auto-hébergées (Fontsource), sous-ensembles latin et latin étendu.
 
 ### Formes
 
-- Rayon unique `--ds-radius: 6px`.
+- Rayon des cartes `--ds-radius: 12px`.
 - Surfaces : `.ds-surface` (fond opaque + filet). Elles garantissent la lisibilité devant l'écosystème.
 - Mesure de lecture : `.ds-prose`, 68 caractères.
 
@@ -47,7 +47,7 @@ Polices auto-hébergées (Fontsource), sous-ensembles latin et latin étendu.
 
 | Composant | Rôle |
 | --- | --- |
-| `UiStatus` | Statut d'avancement + jauge de maturité en six crans |
+| `UiStatus` | Statut d'avancement + jauge de maturité en sept crans |
 | `UiTag` | Étiquette (`neutral`, `accent` pour le travail humain, `signal` pour l'IA) |
 | `UiSectionHeading` | Surtitre + titre + chapeau |
 | `UiArrowLink` | Lien d'action, interne (→) ou externe (↗) |
@@ -70,3 +70,9 @@ Polices auto-hébergées (Fontsource), sous-ensembles latin et latin étendu.
 
 Bouton de l'en-tête : `Vivant` → `Calme` (pas d'affrontements ni de reproduction, population réduite) → `Arrêté`.
 Le Lab propose le même réglage sous forme de groupe de boutons radio.
+
+## Illustration et médias
+
+La station en pixel art est une illustration originale générée avec ImageGen. Deux tailles WebP de 560 et 960 pixels sont disponibles. La station donne accès au Lab au clavier comme au toucher. Le robot du favicon et les explorateurs en Canvas reprennent sa visière et son antenne. La couleur décorative `--ds-flare` (#f66b24) est réservée aux repères graphiques.
+
+Les images des jeux proviennent des démonstrations publiques. L’image d’Orchestrator est un schéma explicatif dessiné pour le site. Les cartes utilisent une alternative vide, la fiche détaillée présente la légende accessible. L’aperçu Open Graph est une capture de l’accueil en thème clair, animations coupées, 1200 × 630.

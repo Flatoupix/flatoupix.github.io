@@ -12,6 +12,7 @@
  * Usage : node scripts/check-privacy.mjs <dossier du build>
  */
 import { readFile, readdir } from 'node:fs/promises'
+import { gunzipSync } from 'node:zlib'
 import { existsSync } from 'node:fs'
 import { extname, join, relative, resolve } from 'node:path'
 
@@ -61,22 +62,25 @@ const denylist = await loadDenylist()
 const problems = []
 
 for (const file of await walk(root)) {
-  const text = await readFile(file, 'utf8')
+  const raw = await readFile(file, 'utf8')
+  // Nuxt Content distribue aussi ses collections sous forme de SQL gzip en base64.
+  const text = file.endsWith('/sql_dump.txt') && raw.startsWith('H4sI')
+    ? gunzipSync(Buffer.from(raw, 'base64')).toString('utf8')
+    : raw
   const rel = relative(root, file)
   for (const [label, pattern] of SECRET_PATTERNS) {
     if (pattern.test(text)) problems.push(`${rel} : ${label}`)
   }
   for (const m of text.matchAll(/github\.com\/Flatoupix\/([A-Za-z0-9._-]+)/gi)) {
     const repo = m[1].replace(/\.git$/, '').toLowerCase()
-    if (!publicRepos.has(repo)) problems.push(`${rel} : lien vers un repository non public (${m[1]})`)
+    if (!publicRepos.has(repo)) problems.push(`${rel} : lien vers un repository non public`)
   }
   for (const m of text.matchAll(EMAIL)) {
-    if (!EMAIL_ALLOW.some(a => a.test(m[0]))) problems.push(`${rel} : adresse e-mail (${m[0]})`)
+    if (!EMAIL_ALLOW.some(a => a.test(m[0]))) problems.push(`${rel} : adresse e-mail`)
   }
-  if (rel.endsWith('.html') || rel.endsWith('.json') || rel.endsWith('.txt') || rel.endsWith('.xml')) {
-    for (const pattern of denylist) {
-      if (pattern.test(text)) problems.push(`${rel} : terme confidentiel (${pattern})`)
-    }
+  for (const pattern of denylist) {
+    pattern.lastIndex = 0
+    if (pattern.test(text)) problems.push('Terme confidentiel détecté dans le build')
   }
 }
 

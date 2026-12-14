@@ -3,7 +3,7 @@
  * Sans dépendance à Nuxt, donc testable unitairement.
  */
 
-export type ProjectStatus = 'concept' | 'prototype' | 'mvp' | 'in-development' | 'playable' | 'released' | 'archived'
+export type ProjectStatus = 'concept' | 'prototype' | 'mvp' | 'in-development' | 'playable' | 'released' | 'finished' | 'archived'
 export type ContributionMode = 'personal-code' | 'visual-design' | 'ai-assisted' | 'agent-delegated' | 'product-design' | 'open-source' | 'unknown'
 export type ProjectDomain = 'game' | 'product' | 'agentic' | 'tooling' | 'engineering'
 
@@ -21,6 +21,7 @@ export interface ProjectSummary {
   order: number
   visibility: 'public' | 'private'
   specimen?: string
+  image?: string
 }
 
 export const statusLabels: Record<ProjectStatus, string> = {
@@ -30,11 +31,12 @@ export const statusLabels: Record<ProjectStatus, string> = {
   'in-development': 'En développement',
   'playable': 'Jouable',
   'released': 'Publié',
+  'finished': 'Terminé',
   'archived': 'Archivé',
 }
 
 /** Ordre de maturité, utilisé pour trier et pour la jauge de statut. */
-export const statusOrder: ProjectStatus[] = ['concept', 'prototype', 'mvp', 'in-development', 'playable', 'released', 'archived']
+export const statusOrder: ProjectStatus[] = ['concept', 'prototype', 'mvp', 'in-development', 'playable', 'released', 'finished', 'archived']
 
 export const contributionLabels: Record<ContributionMode, string> = {
   'personal-code': 'Développement personnel',

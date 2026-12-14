@@ -9,7 +9,7 @@ import { existsSync, statSync } from 'node:fs'
 import { join, relative, resolve } from 'node:path'
 
 const root = resolve(process.argv[2] ?? '.output/public')
-const REQUIRED = ['app-ads.txt', '404.html', '.nojekyll', 'robots.txt', 'sitemap.xml']
+const REQUIRED = ['og.png', 'cv/pierre-nowak-cv.pdf', 'app-ads.txt', '404.html', '.nojekyll', 'robots.txt', 'sitemap.xml']
 /** Sites de projets servis par d'autres repositories sous le même domaine. */
 const PROJECT_SITES = ['/GarageVerse/', '/chromavore/', '/helios-bloom/', '/word-fighter/', '/crazy-popping-catz-privacy/']
 
@@ -40,7 +40,7 @@ for (const site of PROJECT_SITES) {
 let checked = 0
 for (const file of await htmlFiles(root)) {
   const html = await readFile(file, 'utf8')
-  for (const m of html.matchAll(/href="([^"]+)"/g)) {
+  for (const m of html.matchAll(/\b(?:href|src|srcset)="([^"]+)"/g)) {
     const href = m[1]
     if (!href.startsWith('/') || href.startsWith('//') || href.startsWith('/_nuxt/')) continue
     if (PROJECT_SITES.some(s => href.startsWith(s))) continue

@@ -9,11 +9,12 @@
 
 ## Contenus
 
-`content.config.ts` déclare deux collections validées par schéma :
+`content.config.ts` déclare trois collections validées par schéma :
 
 | Collection | Source | Rôle |
 | --- | --- | --- |
 | `projects` | `content/projects/*.md` | Fiches projets : statut, domaines, technologies, modes de contribution, rôles humain et IA, visibilité du dépôt |
+| `cv` | `content/cv/cv.yml` | Expériences, formations et compétences pour le CV et le parcours |
 | `pages` | `content/pages/*.md` | Textes des sections (Engineering, Agentic, Labs, Parcours, Contact) |
 
 Les routes françaises (`/projets/<slug>`) sont dérivées des chemins de contenu (`/projects/<slug>`) par `projectRoute()`.
@@ -87,7 +88,7 @@ puis l'ajouter à un preset dans `presets.ts`. Un nouveau comportement implémen
 | Chargement différé | `import()` dynamique après `requestIdleCallback` |
 | Plafond d'images | 30 i/s pour le calque ambiant (`FixedLoop.maxFps`) |
 | Pas fixe | Simulation déterministe, rattrapage borné après une pause |
-| Pause hors écran | `visibilitychange` (calque), `IntersectionObserver` (Lab) ; calque suspendu sur la page Lab |
+| Pause hors écran | `visibilitychange` (calque), `IntersectionObserver` (Lab) ; calque détruit sur la page Lab |
 | Densité | Réduite sur petits écrans (`densityFor`) |
 | GPU | `devicePixelRatio` plafonné à 1,5 |
 | Voisinage | Hachage spatial, pas de recherche quadratique |
@@ -97,7 +98,7 @@ puis l'ajouter à un preset dans `presets.ts`. Un nouveau comportement implémen
 
 - Canvas ambiant `aria-hidden`, `pointer-events: none`, derrière le contenu (`z-index`).
 - Les clics sur un lien, un bouton ou un bloc de contenu ne sont jamais interprétés par l'écosystème.
-- `prefers-reduced-motion: reduce` → écosystème arrêté par défaut ; Lab en pause au chargement.
+- `prefers-reduced-motion: reduce` → écosystème arrêté par défaut ; Lab lancé uniquement sur demande.
 - Le terrarium du Lab est pilotable au clavier (Espace / Entrée) et par des boutons ; ses relevés sont lisibles.
 - Aucun son.
 

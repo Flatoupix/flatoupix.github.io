@@ -3,7 +3,7 @@
 Portfolio de **Pierre Nowak**, développeur front-end (Vue 3, Nuxt, TypeScript) venu du design graphique et de l'UX.
 Le site est habité par un petit écosystème simulé qui vit dans ses marges sans jamais masquer le contenu.
 
-**En ligne :** https://flatoupix.github.io
+[Voir le portfolio](https://flatoupix.github.io) · [Inventaire éditorial](docs/PROJECT_INVENTORY.md)
 
 ## Stack
 
@@ -70,7 +70,7 @@ Détails : [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) · [docs/DESIGN_SYSTEM.m
 
 1. Créer `content/projects/<slug>.md` ; la route sera `/projets/<slug>`.
 2. Renseigner le frontmatter (schéma dans `content.config.ts`) :
-   - `status` : `concept`, `prototype`, `mvp`, `in-development`, `playable`, `released`, `archived` ;
+   - `status` : `concept`, `prototype`, `mvp`, `in-development`, `playable`, `released`, `finished`, `archived` ;
    - `contribution` : `personal-code`, `visual-design`, `ai-assisted`, `agent-delegated`, `product-design`, `open-source`, `unknown` ;
    - `humanRole` et `aiRole` : ce que Pierre et l'IA ont fait, sans approximation ;
    - `repo` **uniquement** si le dépôt est public (et listé dans `scripts/public-repos.json`).
@@ -94,3 +94,14 @@ par leurs propres dépôts : le site ne doit jamais générer de route portant c
 ## Licence
 
 Aucune licence n'est définie pour l'instant : le code est consultable, mais sa réutilisation n'est pas autorisée par défaut. Le choix d'une licence reste à faire.
+
+## Actualiser et publier
+
+- Pour une capture de démo publique, déposer le WebP dans `public/images/` et renseigner `image` et `imageAlt` dans la fiche. Actualiser [l’inventaire](docs/PROJECT_INVENTORY.md).
+- Après une modification de `content/cv/cv.yml`, lancer `npm run generate`, puis `npm run cv:pdf`. Relire le PDF, y compris ses coordonnées et ses liens. Le script de confidentialité contrôle les textes et les exports SQL compressés de Nuxt Content. Les médias demandent une vérification séparée.
+- Exécuter `npm run verify` avec la liste de confidentialité locale. Ouvrir une PR dédiée et attendre le résultat de la CI avant intégration.
+- Après déploiement, vérifier le domaine, le CV, le Lab, la page éditeur et le contenu de `/app-ads.txt`. En cas de régression, restaurer le dernier état validé dans une nouvelle PR, sans réécrire l’historique.
+
+## Réalisation
+
+Pierre Nowak a défini le positionnement, les objectifs et les règles éditoriales. Claude Code et Codex ont participé à la conception technique, à l’implémentation, à la rédaction et aux vérifications du portfolio. La répartition des contributions à chaque projet présenté est indiquée séparément.

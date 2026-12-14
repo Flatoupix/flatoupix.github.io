@@ -9,12 +9,12 @@
   --ds-font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", monospace;
 
   /* Clair : papier de cartel, encre, vert de spécimen, orange de signal. */
-  --ds-paper: #f3efe6;
-  --ds-paper-2: #e9e3d6;
-  --ds-ink: #17150f;
-  --ds-ink-2: #45413a;
-  --ds-ink-3: #6b665b;
-  --ds-line: #d3cab8;
+  --ds-paper: #fafaf6;
+  --ds-paper-2: #f0f1eb;
+  --ds-ink: #151c1c;
+  --ds-ink-2: #424c4d;
+  --ds-ink-3: #606969;
+  --ds-line: #d6dbd5;
   --ds-accent: #1d6b57;
   --ds-accent-soft: #d5e6dd;
   --ds-signal: #b9461f;
@@ -25,7 +25,8 @@
   --ds-faction-b: #b9461f;
   --ds-rare: #a9780a;
 
-  --ds-radius: 6px;
+  --ds-flare: #f66b24;
+  --ds-radius: 12px;
   --ds-measure: 68ch;
 }
 

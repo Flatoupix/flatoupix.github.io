@@ -5,8 +5,8 @@ year: 2026
 status: prototype
 domains: [product, game]
 tech: [Flutter, Dart]
-contribution: [product-design, unknown]
-humanRole: "Concept et vision produit. Le reste de la contribution est à préciser."
+contribution: [unknown]
+humanRole: "La contribution de Pierre à la conception et à l’implémentation reste à préciser."
 aiRole: "Non documenté à ce jour."
 contributionToConfirm: true
 visibility: public

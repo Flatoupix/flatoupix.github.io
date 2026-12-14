@@ -2,11 +2,15 @@
 import { primaryNav } from '~/utils/navigation'
 
 const open = ref(false)
+const menu = ref<HTMLButtonElement>()
 const route = useRoute()
 watch(() => route.path, () => (open.value = false))
 
 function onKey(event: KeyboardEvent) {
-  if (event.key === 'Escape') open.value = false
+  if (event.key === 'Escape' && open.value) {
+    open.value = false
+    menu.value?.focus()
+  }
 }
 </script>
 
@@ -15,18 +19,18 @@ function onKey(event: KeyboardEvent) {
     class="sticky top-0 z-20 border-b border-line bg-paper/90 backdrop-blur supports-[backdrop-filter]:bg-paper/75"
     @keydown="onKey"
   >
-    <div class="mx-auto flex max-w-6xl items-center gap-4 px-5 py-3 sm:px-8">
+    <div class="mx-auto flex max-w-6xl items-center gap-2 px-5 py-4 sm:px-8">
       <NuxtLink
         to="/"
-        class="flex items-baseline gap-2 no-underline"
+        class="flex items-center gap-2 no-underline"
       >
-        <span class="ds-heading text-lg">Pierre Nowak</span>
-        <span class="ds-label hidden sm:inline">Flatoupix</span>
+        <img src="/favicon.svg" width="36" height="36" alt="" class="rounded dark:bg-paper-2">
+        <span class="ds-heading text-xl font-bold tracking-tight">Flatoupix</span>
       </NuxtLink>
 
       <nav
         aria-label="Navigation principale"
-        class="ml-auto hidden lg:block"
+        class="mx-auto hidden lg:block"
       >
         <ul class="flex items-center gap-1">
           <li
@@ -35,7 +39,7 @@ function onKey(event: KeyboardEvent) {
           >
             <NuxtLink
               :to="item.to"
-              class="rounded px-2.5 py-1.5 text-sm text-ink-2 no-underline transition-colors hover:bg-paper-2 hover:text-ink aria-[current=page]:text-ink aria-[current=page]:underline"
+              class="rounded px-2.5 py-1.5 text-sm font-medium text-ink-2 no-underline transition-colors hover:bg-paper-2 hover:text-ink aria-[current=page]:text-ink aria-[current=page]:underline"
             >
               {{ item.label }}
             </NuxtLink>
@@ -43,10 +47,12 @@ function onKey(event: KeyboardEvent) {
         </ul>
       </nav>
 
-      <div class="ml-auto flex items-center gap-1 lg:ml-2">
+      <div class="ml-auto flex items-center gap-1 lg:ml-0">
         <LivingToggle />
+        <span class="mx-1 h-5 w-px bg-line" />
         <ThemeToggle />
         <button
+          ref="menu"
           type="button"
           class="rounded px-2.5 py-1.5 text-sm lg:hidden"
           :aria-expanded="open"
@@ -76,14 +82,7 @@ function onKey(event: KeyboardEvent) {
             {{ item.label }}
           </NuxtLink>
         </li>
-        <li>
-          <NuxtLink
-            to="/lab"
-            class="block py-2.5 text-lg no-underline ds-heading"
-          >
-            Lab — écosystème
-          </NuxtLink>
-        </li>
+
       </ul>
     </nav>
   </header>

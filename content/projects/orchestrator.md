@@ -1,12 +1,14 @@
 ---
 title: "Orchestrator"
 tagline: "Un moteur local qui mène une tâche du backlog jusqu'à un commit relu, en répartissant le travail entre agents spécialisés."
+image: /images/orchestrator.svg
+imageAlt: "Schéma de principe du passage d’une tâche entre les agents et les étapes de validation"
 year: 2026
 status: in-development
 domains: [agentic, tooling]
 tech: [TypeScript, Node.js, Playwright, Git, Claude Code, Codex, Antigravity CLI]
-contribution: [product-design, unknown]
-humanRole: "Conception du workflow, découpage des rôles entre agents et des garde-fous. La part de code écrite à la main reste à préciser."
+contribution: [unknown]
+humanRole: "La contribution de Pierre à la conception et à l’implémentation reste à préciser."
 aiRole: "Non documenté à ce jour."
 contributionToConfirm: true
 visibility: private
@@ -33,18 +35,12 @@ Tout se déroule dans des **copies Git isolées**, sans push. Les sessions exist
 
 Explorer une séparation stricte des responsabilités : celui qui écrit le code n'est pas celui qui le valide, et la validation s'appuie sur des preuves (build, captures, parcours) plutôt que sur l'affirmation de l'agent qui a codé.
 
-## Choix de conception
+## Un exemple de contrôle
 
-- **Moteur générique, configuration par projet.** Chaque projet décrit son dépôt, ses chemins autorisés, ses commandes de build et ses parcours navigateur dans un dossier `orchestrator/`. Le moteur est ajouté en sous-module figé sur une version.
-- **Périmètre d'écriture explicite.** Une tâche ne peut modifier que les chemins déclarés ; les chemins cachés (`.github/`, `.env`) sont toujours refusés.
-- **Chemins sensibles.** Une tâche qui touche un chemin déclaré « lourd » passe dans un profil de vérification renforcé.
-- **Environnement minimal.** Les variables de clés d'API ne sont pas transmises aux CLI.
-- **Distribution.** Le moteur est aussi publié sous forme de plugin Claude Code (commandes `queue`, `land`, `status`, `doctor`).
+Imaginons une modification du filtre de projets de ce site. Le build peut réussir avec un bouton de réinitialisation inaccessible au clavier. Une capture peut montrer tous les boutons sans prouver que le filtre survit à un rechargement.
 
-## Utilisation
-
-Le moteur pilote déjà le développement d'autres projets présentés ici, dont GarageVerse et Néon Carnage, qui contiennent un dossier `orchestrator/`.
+Pour ce cas, le scénario doit sélectionner un filtre au clavier, recharger la page, vérifier l’URL et la liste, puis réinitialiser. La revue visuelle porte sur la lisibilité des options et la place disponible sur mobile. La contre-revue vérifie qu’un mauvais résultat ferait réellement échouer le scénario.
 
 ## État
 
-En développement, versionné par tags. Le dépôt est privé.
+Moteur en développement. Le diagramme illustre la répartition des rôles et le scénario est un exemple de méthode.

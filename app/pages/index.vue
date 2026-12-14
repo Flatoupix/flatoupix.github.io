@@ -1,5 +1,4 @@
 <script setup lang="ts">
-const { identity } = useAppConfig()
 const { data: projects } = await useProjects()
 const featured = computed(() => projects.value.filter(p => p.featured))
 
@@ -21,99 +20,41 @@ const workshops = [
 
 <template>
   <div>
-    <section class="mx-auto max-w-6xl px-5 pb-20 pt-16 sm:px-8 sm:pt-28">
-      <div
-        class="max-w-4xl"
-        data-living-obstacle
-      >
-        <p class="ds-label mb-6">
-          Pierre Nowak · Flatoupix
+    <section class="hero mx-auto grid max-w-6xl items-center gap-9 px-5 py-12 sm:px-8 lg:gap-0 lg:py-16">
+      <div data-living-obstacle>
+        <p class="ds-label mb-5 flex items-center gap-3 font-medium">
+          <span class="h-0.5 w-8 bg-[var(--ds-flare)]" /> Portfolio · 2026
         </p>
-        <h1 class="ds-display text-[clamp(2.8rem,9vw,6.5rem)]">
-          Je conçois des interfaces <span class="text-accent">et</span> les systèmes qui les font durer.
+        <h1 class="ds-display">
+          Pierre Nowak<span aria-hidden="true" class="text-[var(--ds-flare)]">.</span>
         </h1>
-        <p class="mt-8 max-w-2xl text-xl leading-relaxed text-ink-2">
-          <strong class="font-medium text-ink">Lead Frontend & Design System</strong> chez Maisons du Monde, venu du design
-          graphique et de l'UX. Spécialisé dans l'écosystème <strong class="font-medium text-ink">Vue, Nuxt et TypeScript</strong> :
-          design systems, Developer Experience et un pont permanent entre technique, design et produit.
-          Je cherche à poursuivre comme <strong class="font-medium text-ink">Lead Frontend ou Tech Lead Front</strong>.
+        <p class="ds-heading mt-4 text-[clamp(1.25rem,2.25vw,1.9rem)]">
+          Lead Frontend &amp; Design System
         </p>
-        <div class="mt-10 flex flex-wrap items-center gap-3">
-          <a
-            :href="identity.linkedin"
-            class="rounded-full bg-ink px-5 py-2.5 font-medium text-paper no-underline hover:bg-accent"
-          >LinkedIn</a>
-          <a
-            :href="identity.github"
-            class="rounded-full border border-ink px-5 py-2.5 font-medium text-ink no-underline hover:border-accent hover:text-accent"
-          >GitHub</a>
-          <NuxtLink
-            to="/cv"
-            class="rounded-full border border-ink px-5 py-2.5 font-medium text-ink no-underline hover:border-accent hover:text-accent"
-          >CV</NuxtLink>
-        </div>
+        <p class="mt-6 max-w-[30rem] text-lg leading-relaxed text-ink-2">
+          Du design graphique à l’architecture front-end, je fais le lien entre UX, produit et développement.
+          Chez Maisons du Monde, j’accompagne les équipes qui utilisent et font évoluer le design system.
+        </p>
+        <p class="mt-5 flex items-center gap-3 font-mono text-sm font-medium">
+          Vue 3 <span aria-hidden="true" class="text-signal">/</span> Nuxt <span aria-hidden="true" class="text-signal">/</span> TypeScript
+        </p>
+        <ProfileLinks class="mt-8" />
       </div>
+      <FieldStation />
     </section>
 
-    <section
-      class="mx-auto max-w-6xl px-5 sm:px-8"
-      aria-labelledby="essentiel"
-    >
-      <h2
-        id="essentiel"
-        class="ds-label mb-4"
-      >
-        L'essentiel en deux minutes
-      </h2>
-      <div
-        class="grid gap-px overflow-hidden rounded-[var(--ds-radius)] border border-line bg-line md:grid-cols-3"
-        data-living-obstacle
-      >
-        <div class="bg-paper p-6">
-          <p class="ds-heading text-xl">
-            Ce que je fais
-          </p>
-          <p class="mt-3 text-ink-2">
-            Je conçois et fais adopter un design system (composants, tokens, documentation, gouvernance), je fixe des standards front-end et j'outille la Developer Experience.
-          </p>
-        </div>
-        <div class="bg-paper p-6">
-          <p class="ds-heading text-xl">
-            D'où je viens
-          </p>
-          <p class="mt-3 text-ink-2">
-            Infographiste en 2009, webdesigner, designer UX/UI, développeur Vue.js depuis 2018. Je parle la langue des designers et celle des développeurs.
-          </p>
-        </div>
-        <div class="bg-paper p-6">
-          <p class="ds-heading text-xl">
-            Ce que j'explore
-          </p>
-          <p class="mt-3 text-ink-2">
-            Le développement agentique, l'IA locale, le game design. Mes projets personnels disent honnêtement qui a écrit quoi.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <section class="mx-auto mt-24 max-w-6xl px-5 sm:px-8">
-      <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
-        <h2 class="ds-heading text-3xl sm:text-4xl">
-          Sélection
+    <section class="mx-auto max-w-6xl px-5 sm:px-8">
+      <div class="mb-7 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-10" data-living-obstacle>
+        <h2 class="ds-heading flex items-center gap-3 text-3xl sm:text-4xl">
+          <span aria-hidden="true" class="font-mono text-[var(--ds-flare)]">+</span> Projets choisis
         </h2>
         <UiArrowLink to="/projets">
           Tous les projets ({{ projects.length }})
         </UiArrowLink>
       </div>
-      <ul class="grid gap-4 sm:grid-cols-2">
-        <li
-          v-for="(project, i) in featured"
-          :key="project.path"
-        >
-          <ProjectCard
-            :project="project"
-            :index="i"
-          />
+      <ul class="grid gap-5 md:grid-cols-3">
+        <li v-for="(project, i) in featured" :key="project.path">
+          <ProjectCard :project="project" :index="i" />
         </li>
       </ul>
     </section>
@@ -123,6 +64,11 @@ const workshops = [
         Trajectoire
       </h2>
       <TrajectoryStrip />
+      <p class="mt-5 max-w-2xl text-lg text-ink-2" data-living-obstacle>
+        Depuis mes débuts dans le graphisme en 2009, je me rapproche du travail des équipes qui fabriquent les interfaces.
+        Je cherche aujourd’hui un rôle de Lead Frontend ou de Tech Lead Front.
+      </p>
+      <UiArrowLink class="mt-4" to="/parcours">Voir le parcours</UiArrowLink>
     </section>
 
     <section class="mx-auto mt-24 max-w-6xl px-5 sm:px-8">
@@ -168,3 +114,17 @@ const workshops = [
     </section>
   </div>
 </template>
+
+<style scoped>
+.hero { overflow: clip; }
+h1 { font-size: clamp(2.6rem, 12.3vw, 5.2rem); letter-spacing: -.021em; font-weight: 690; }
+@media (min-width: 62rem) {
+  .hero { grid-template-columns: 52% 48%; }
+  h1 { font-size: min(7vw, 5.15rem); }
+}
+@media (min-width: 40rem) and (max-width: 61.99rem) {
+  .hero { grid-template-columns: 55% 45%; gap: 0; }
+  h1 { font-size: 7vw; }
+  .hero .text-lg { font-size: 1rem; padding-right: 1rem; }
+}
+</style>

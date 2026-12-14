@@ -15,8 +15,6 @@ lead: "Le jeu est mon terrain d'expérimentation favori — un endroit où une i
 
 Construct 3, Godot 4, Flutter, et du TypeScript ou du JavaScript sans dépendance pour les jeux web. Le choix suit le projet, pas l'inverse.
 
-## Une démarche de recherche
+## Deux gestes à comparer
 
-Certains projets servent à prouver une mécanique, d'autres à l'abandonner proprement. NEON VERB, par exemple, soumet des micro-prototypes à un même banc d'essai et conserve les conclusions négatives.
-
-Les jeux sont listés ci-dessous. Pour chacun, la fiche précise la part de travail personnelle et celle de l'IA.
+Dans [Slidelish](/projets/slidelish), le défi est de maintenir le contact tout au long d’une courbe. Dans [GarageVerse](/projets/garageverse), le geste de déchirure marque un instant précis, l’ouverture du booster. Dans les deux cas, la question est de savoir à quel moment le joueur comprend ce que son doigt peut faire.

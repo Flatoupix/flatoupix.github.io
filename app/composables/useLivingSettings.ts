@@ -30,10 +30,15 @@ export function useLivingSettings() {
     catch {
       stored = null
     }
-    mode.value = MODES.includes(stored as LivingMode) ? (stored as LivingMode) : query.matches ? 'off' : 'alive'
-    query.addEventListener('change', (event) => {
+    mode.value = query.matches ? 'off' : MODES.includes(stored as LivingMode) ? (stored as LivingMode) : 'alive'
+    const onChange = (event: MediaQueryListEvent) => {
       reducedMotion.value = event.matches
       if (event.matches) mode.value = 'off'
+    }
+    query.addEventListener('change', onChange)
+    onScopeDispose(() => {
+      query.removeEventListener('change', onChange)
+      ready.value = false
     })
     ready.value = true
   }

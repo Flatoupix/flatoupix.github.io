@@ -34,7 +34,17 @@ const species = [
       un monde aux limites strictes et un rendu Canvas 2D de quelques pixels. Le même moteur anime les marges des autres pages.
     </UiSectionHeading>
 
-    <LabEcosystem />
+    <LabEcosystem v-if="mode !== 'off'" />
+    <div v-else class="ds-surface rounded-xl p-6">
+      <p>La simulation est arrêtée.</p>
+      <button type="button" class="mt-4 rounded-lg bg-ink px-4 py-2 text-paper" @click="setMode('alive')">
+        Activer l’écosystème
+      </button>
+    </div>
+    <nav aria-label="Autres laboratoires" class="mt-8 flex gap-6">
+      <UiArrowLink to="/game-lab">Game Lab</UiArrowLink>
+      <UiArrowLink to="/product-lab">Product Lab</UiArrowLink>
+    </nav>
 
     <div class="mt-16 grid gap-12 lg:grid-cols-2">
       <section
@@ -70,10 +80,10 @@ const species = [
           id="reglages"
           class="ds-heading mb-6 text-2xl"
         >
-          Sur le reste du site
+          Réglages du site
         </h2>
         <p class="mb-4 text-ink-2">
-          Choisissez comment l'écosystème se comporte dans les marges des pages. Le réglage est mémorisé.
+          Choisissez comment l'écosystème se comporte sur le site. Le mode arrêté suspend aussi le Lab. Le réglage est mémorisé.
           Si votre système demande de réduire les animations, il est arrêté par défaut.
         </p>
         <div
