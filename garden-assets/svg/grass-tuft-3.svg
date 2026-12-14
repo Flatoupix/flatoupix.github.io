@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="160" height="160" fill="none">
+
+  <g id="grass-tuft-3">
+    <path fill="#6C8613" d="M72 124 C67 113 63 102 68 98 C72 95 77 105 79 115 C81 104 84 94 89 96 C94 99 91 112 87 124 Z"/>
+    <circle cx="98" cy="116" r="5" fill="#FFEB1C"/>
+  </g>
+</svg>

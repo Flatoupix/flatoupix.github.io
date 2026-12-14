@@ -18,10 +18,11 @@ const stats = reactive({ entities: 0, structures: 0, resources: 0, particles: 0,
 const status = ref('')
 
 const spawnable: Array<{ id: SpeciesId, label: string }> = [
-  { id: 'scout', label: 'Explorateur' },
-  { id: 'mite', label: 'Bactérie' },
-  { id: 'builder', label: 'Bâtisseur' },
-  { id: 'drone', label: 'Drone' },
+  { id: 'scout', label: 'Scarabée bleu' },
+  { id: 'mite', label: 'Abeille' },
+  { id: 'builder', label: 'Scarabée biscornu' },
+  { id: 'drone', label: 'Papillon' },
+  { id: 'queen', label: 'Hérisson' },
 ]
 
 let controller: EcosystemController | null = null
@@ -199,7 +200,6 @@ onBeforeUnmount(() => {
           <button
             type="button"
             class="rounded bg-ink px-3 py-1.5 font-medium text-paper hover:bg-accent"
-            :aria-pressed="running"
             @click="toggle"
           >
             {{ running ? 'Pause' : 'Lancer' }}
@@ -240,15 +240,15 @@ onBeforeUnmount(() => {
         <label class="flex items-center gap-2 py-0.5"><input
           v-model="features.combat"
           type="checkbox"
-        > Affrontements</label>
+        > Poursuites</label>
         <label class="flex items-center gap-2 py-0.5"><input
           v-model="features.reproduction"
           type="checkbox"
-        > Reproduction</label>
+        > Essaimage</label>
         <label class="flex items-center gap-2 py-0.5"><input
           v-model="features.building"
           type="checkbox"
-        > Construction</label>
+        > Floraison</label>
         <label class="flex items-center gap-2 py-0.5"><input
           v-model="features.night"
           type="checkbox"
@@ -280,19 +280,19 @@ onBeforeUnmount(() => {
           <dt>Entités</dt><dd class="text-right">
             {{ stats.entities }}
           </dd>
-          <dt>Structures</dt><dd class="text-right">
+          <dt>Buissons</dt><dd class="text-right">
             {{ stats.structures }}
           </dd>
-          <dt>Ressources</dt><dd class="text-right">
+          <dt>Graines</dt><dd class="text-right">
             {{ stats.resources }}
           </dd>
-          <dt>Particules</dt><dd class="text-right">
+          <dt>Pollen</dt><dd class="text-right">
             {{ stats.particles }}
           </dd>
           <dt>Naissances</dt><dd class="text-right">
             {{ stats.births }}
           </dd>
-          <dt>Tirs</dt><dd class="text-right">
+          <dt>Échanges</dt><dd class="text-right">
             {{ stats.shots }}
           </dd>
           <dt>Disparitions</dt><dd class="text-right">

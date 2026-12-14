@@ -126,6 +126,6 @@ test('le portrait se charge et la station ouvre le Lab', async ({ page }) => {
   await expect(page.getByText('Développeur front-end', { exact: true }).first()).toBeVisible()
   await page.getByRole('link', { name: /Explorer le Lab/ }).click()
   await expect(page.getByRole('heading', { name: 'Écosystème' })).toBeVisible()
-  await page.getByRole('button', { name: 'Bactérie', exact: true }).click()
-  await expect(page.getByText('Bactérie ajoutée')).toBeAttached()
+  await page.getByRole('button', { name: 'Abeille', exact: true }).click()
+  await expect(page.getByText('Abeille ajoutée')).toBeAttached()
 })

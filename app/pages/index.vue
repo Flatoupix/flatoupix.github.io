@@ -21,13 +21,13 @@ const workshops = [
 
 <template>
   <div>
-    <section class="hero mx-auto grid max-w-6xl items-center px-5 sm:px-8">
+    <section class="hero mx-auto grid max-w-6xl items-center gap-10 px-5 sm:px-8">
       <div data-living-obstacle>
-        <p class="ds-label mb-5 flex items-center gap-3 font-medium">
-          <span class="stripes" aria-hidden="true" /> Portfolio · 2026
+        <p class="ds-label mb-5 flex items-center gap-2.5 font-medium">
+          <span class="botanical-mark" aria-hidden="true" /> Portfolio · 2026
         </p>
         <h1 class="ds-display">
-          Pierre Nowak<span aria-hidden="true" class="text-[var(--ds-flare)]">.</span>
+          Pierre Nowak<span aria-hidden="true" class="text-signal">.</span>
         </h1>
         <p class="ds-heading mt-4 text-accent text-[clamp(1.25rem,2.25vw,1.9rem)]">
           {{ identity.role }}
@@ -47,7 +47,7 @@ const workshops = [
     <section class="mx-auto max-w-6xl px-5 sm:px-8">
       <div class="mb-7 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-10" data-living-obstacle>
         <h2 class="ds-heading flex items-center gap-3 text-3xl sm:text-4xl">
-          <span class="stripes" aria-hidden="true" /> Projets choisis
+          <span class="botanical-mark" aria-hidden="true" /> Projets choisis
         </h2>
         <UiArrowLink to="/projets">
           Tous les projets ({{ projects.length }})
@@ -83,7 +83,7 @@ const workshops = [
         >
           <NuxtLink
             :to="w.to"
-            class="block h-full ds-surface rounded-[var(--ds-radius)] p-5 no-underline transition-colors hover:border-ink-3"
+            class="block h-full ds-surface rounded-[var(--ds-radius)] p-5 no-underline transition-colors hover:border-sage"
             data-living-obstacle
           >
             <span class="ds-label">Atelier {{ w.n }}</span>
@@ -95,13 +95,13 @@ const workshops = [
     </section>
 
     <section class="mx-auto mt-24 max-w-6xl px-5 sm:px-8">
-      <div class="lab grid items-center gap-6 overflow-hidden rounded-2xl border border-line p-6 sm:grid-cols-[1.4fr_1fr] sm:p-10" data-living-obstacle>
+      <div class="lab grid items-center gap-6 overflow-hidden rounded-2xl border border-line bg-paper p-6 sm:grid-cols-[1.35fr_1fr] sm:p-10" data-living-obstacle>
         <div>
-          <p class="ds-label mb-4 flex items-center gap-3"><span class="stripes" aria-hidden="true" /> Note de terrain</p>
-          <h2 class="ds-heading text-3xl sm:text-4xl">Ici, les bactéries sont innocentes.</h2>
+          <p class="ds-label mb-4 flex items-center gap-2.5"><span class="botanical-mark" aria-hidden="true" /> Note de terrain</p>
+          <h2 class="ds-heading text-3xl sm:text-4xl">Un petit jardin habite les marges.</h2>
           <p class="mt-4 max-w-md text-ink-2">
-            Elles cherchent de quoi se nourrir et se divisent en silence. Pour les escarmouches, voyez plutôt du côté des drones.
-            Dans le Lab, vous pouvez suspendre la simulation et observer chaque déplacement pas à pas.
+            Scarabées, papillons et touffes d’herbe vivent à l’écart du texte grâce au moteur Canvas 2D du site.
+            Dans le Lab, vous pouvez observer la faune de plus près, suspendre la simulation ou avancer pas à pas.
           </p>
         </div>
         <FieldStation />
@@ -111,30 +111,35 @@ const workshops = [
 </template>
 
 <style scoped>
-.hero { padding-block: 4.5rem 4rem; grid-template-columns: 52% 48%; }
-h1 { font-size: min(7vw, 5.15rem); letter-spacing: -.021em; font-weight: 690; }
-.stripes {
+.hero {
+  padding-block: 4rem 3.5rem;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+}
+h1 {
+  font-size: min(6.2vw, 4.9rem);
+  letter-spacing: -0.021em;
+  font-weight: 690;
+}
+.botanical-mark {
   display: inline-block;
-  width: 1.65rem;
-  height: 1em;
-  max-height: 1.4rem;
-  margin-inline: .25rem;
-  transform: skewX(-24deg);
-  background: var(--ds-sunset);
-  mask-image: repeating-linear-gradient(90deg, black 0 23%, transparent 23% 38.5%);
+  width: 0.65rem;
+  height: 0.65rem;
+  border-radius: 999px;
+  background: var(--ds-accent);
+  box-shadow: 0.9rem 0 0 -0.14rem var(--ds-signal);
+  margin-right: 0.85rem;
 }
 .lab {
-  background: radial-gradient(ellipse at 75% 100%, color-mix(in srgb, var(--ds-horizon) 16%, transparent), transparent 70%), var(--ds-paper);
+  background: color-mix(in srgb, var(--ds-paper-2) 45%, var(--ds-paper));
 }
-@media (min-width: 48rem) and (max-width: 62rem) {
-  .hero { grid-template-columns: 54% 46%; }
-  .hero .text-lg { font-size: 1rem; padding-right: 1rem; }
-}
-@media (max-width: 47.99rem) {
-  .hero { grid-template-columns: minmax(0, 1fr); gap: 1rem; padding-block: 1.5rem 2.5rem; }
-  .hero > :last-child { grid-row: 1; width: min(100%, 22rem); margin-inline: auto; justify-self: center; }
-  .hero .ds-label { margin-bottom: .85rem; }
-  .hero .text-lg { font-size: 1rem; margin-top: 1rem; }
-  h1 { font-size: clamp(2.6rem, 12.8vw, 4.5rem); }
+@media (max-width: 60rem) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+    padding-block: 2rem 2.5rem;
+  }
+  h1 {
+    font-size: clamp(2.6rem, 11vw, 4.2rem);
+  }
 }
 </style>

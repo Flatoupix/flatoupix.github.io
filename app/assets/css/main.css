@@ -23,6 +23,7 @@
   --color-accent-soft: var(--ds-accent-soft);
   --color-signal: var(--ds-signal);
   --color-signal-soft: var(--ds-signal-soft);
+  --color-sage: var(--ds-sage);
 }
 
 @layer base {
@@ -30,6 +31,7 @@
     background: var(--ds-paper);
     color: var(--ds-ink);
     font-family: var(--ds-font-text);
+    accent-color: var(--ds-accent);
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
     scroll-padding-top: 5rem;
@@ -100,18 +102,19 @@
   }
 
   .ds-surface:where(article, a):is(:hover, :focus-within) {
-    border-color: var(--ds-horizon);
-    box-shadow: 0 8px 26px rgb(87 53 179 / 10%);
+    border-color: var(--ds-sage);
+    box-shadow: 0 6px 18px color-mix(in srgb, var(--ds-ink) 7%, transparent);
   }
 
   .ds-prose :where(h2)::before {
     content: "";
     display: inline-block;
-    width: .3em;
-    height: .7em;
+    width: .42em;
+    height: .42em;
+    border-radius: 999px;
     margin-right: .55em;
-    transform: skewX(-24deg);
-    background: var(--ds-sunset);
+    vertical-align: .14em;
+    background: var(--ds-accent);
   }
 
   .ds-prose {

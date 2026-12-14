@@ -12,32 +12,32 @@ import {
 import type { SpeciesDef } from '../core/types'
 
 /**
- * Catalogue des espèces. Une espèce = une forme + des paramètres
+ * Catalogue des espèces du jardin. Une espèce = une forme + des paramètres
  * physiques + une liste ordonnée de comportements.
- * Ajouter une espèce ne demande aucune modification du moteur.
+ * Les identifiants internes restent stables pour le moteur de simulation.
  */
 
-/** Petits robots explorateurs, curieux du curseur. */
+/** Scarabée bleu rond, curieux, se balade dans les marges. */
 export const scout: SpeciesDef = {
   id: 'scout',
-  label: 'Explorateur',
+  label: 'Scarabée bleu',
   shape: 'scout',
-  radius: 4,
-  maxSpeed: 34,
-  maxForce: 60,
+  radius: 5,
+  maxSpeed: 30,
+  maxForce: 56,
   metabolism: 0.004,
   curiosity: 1,
-  behaviors: [sleepAtNight(), wander(1), pointerReaction(160, 1.2), avoidObstacles(), stayInBounds()],
+  behaviors: [sleepAtNight(), wander(1), pointerReaction(160, 1.1), avoidObstacles(), stayInBounds()],
 }
 
-/** Créatures microscopiques, en essaim, timides. */
+/** Petites abeilles butineuses en essaim, un peu timides. */
 export const mite: SpeciesDef = {
   id: 'mite',
-  label: 'Bactérie',
+  label: 'Abeille',
   shape: 'mite',
-  radius: 2,
+  radius: 3,
   maxSpeed: 42,
-  maxForce: 90,
+  maxForce: 88,
   metabolism: 0.012,
   curiosity: -1,
   behaviors: [
@@ -45,49 +45,49 @@ export const mite: SpeciesDef = {
     wander(0.6, 3),
     flock(),
     forage(120),
-    pointerReaction(110, 1.6),
+    pointerReaction(110, 1.5),
     reproduce(),
     avoidObstacles(),
     stayInBounds(),
   ],
 }
 
-/** Bâtisseurs : collectent et construisent de petites structures. */
+/** Scarabée biscornu : collecte les graines et fait pousser les buissons fleuris. */
 export const builder: SpeciesDef = {
   id: 'builder',
-  label: 'Bâtisseur',
+  label: 'Scarabée biscornu',
   shape: 'builder',
-  radius: 3.5,
-  maxSpeed: 26,
-  maxForce: 50,
+  radius: 4.5,
+  maxSpeed: 24,
+  maxForce: 48,
   metabolism: 0.006,
   curiosity: 0.3,
   behaviors: [sleepAtNight(), wander(0.7), forage(220), pointerReaction(120, 0.6), avoidObstacles(), stayInBounds()],
 }
 
-/** Drones de deux factions qui s'affrontent en escarmouches miniatures. */
+/** Papillons (faction 1) et scarabées rouges (faction 2) vifs et mobiles. */
 export const drone: SpeciesDef = {
   id: 'drone',
-  label: 'Drone',
+  label: 'Papillon',
   shape: 'drone',
-  radius: 3.5,
-  maxSpeed: 48,
-  maxForce: 80,
+  radius: 4.5,
+  maxSpeed: 46,
+  maxForce: 78,
   metabolism: 0.005,
   curiosity: -0.4,
   behaviors: [sleepAtNight(), wander(0.8), skirmish(), pointerReaction(100, 0.8), avoidObstacles(), stayInBounds()],
 }
 
-/** Espèce secrète (easter egg) : grande, lente, attire les bâtisseurs. */
+/** Hérisson discret (easter egg) : traverse tranquillement le jardin. */
 export const queen: SpeciesDef = {
   id: 'queen',
-  label: 'Reine',
+  label: 'Hérisson',
   shape: 'queen',
-  radius: 7,
-  maxSpeed: 16,
-  maxForce: 30,
+  radius: 8,
+  maxSpeed: 22,
+  maxForce: 34,
   metabolism: 0,
-  curiosity: 0.6,
+  curiosity: 0.4,
   behaviors: [wander(0.5), pointerReaction(200, 0.5), avoidObstacles(18), stayInBounds(40)],
 }
 

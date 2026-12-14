@@ -16,22 +16,23 @@ onMounted(() => {
 const modes: LivingMode[] = ['alive', 'calm', 'off']
 
 const species = [
-  { name: 'Explorateurs', text: 'Petits robots curieux : ils errent, contournent le contenu et viennent voir votre curseur.' },
-  { name: 'Bactéries', text: 'Elles se déplacent en groupe, évitent le curseur et se divisent quand elles ont assez de ressources.' },
-  { name: 'Bâtisseurs', text: 'Collectent les ressources, fondent une structure, puis la font grandir jusqu\'à cinq étages.' },
-  { name: 'Drones', text: 'Deux factions qui s\'affrontent en escarmouches miniatures. L\'un d\'eux, très rarement, est doré.' },
+  { name: 'Scarabées bleus', text: 'Ronds et curieux : ils errent entre les touffes, contournent le contenu et viennent voir le curseur.' },
+  { name: 'Abeilles', text: 'Elles butinent en petit essaim, gardent leurs distances et essaiment quand les graines abondent.' },
+  { name: 'Scarabées biscornus', text: 'Collectent les graines et font grandir de petits buissons fleuris jusqu’à pleine floraison.' },
+  { name: 'Papillons & scarabées rouges', text: 'Vifs et colorés : ils traversent la clairière par saccades. De temps à autre, un papillon mauve apparaît.' },
+  { name: 'Hérisson', text: 'Discret et rapide : il trottine d’un buisson à l’autre sur l’accueil et peut être appelé dans le terrarium.' },
 ]
 </script>
 
 <template>
   <div class="mx-auto max-w-6xl px-5 pt-16 sm:px-8 sm:pt-24">
     <UiSectionHeading
-      eyebrow="Lab · Living Portfolio"
+      eyebrow="Lab · Jardin vivant"
       title="Écosystème"
       :level="1"
     >
-      Un moteur de simulation générique, écrit pour ce site : des espèces composées de comportements réutilisables,
-      un monde aux limites strictes et un rendu Canvas 2D de quelques pixels. Le même moteur anime les marges des autres pages.
+      Un moteur Canvas 2D générique, écrit pour ce site : des espèces du jardin composées de comportements réutilisables,
+      des touffes stables et des silhouettes vectorielles inspirées de Slidelish. En dehors du Lab, il reste discret dans les marges.
     </UiSectionHeading>
 
     <LabEcosystem v-if="mode !== 'off'" />

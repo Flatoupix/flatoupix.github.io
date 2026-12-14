@@ -1,45 +1,90 @@
-/* Les composants et le moteur Canvas partagent cette palette. */
+/* Les composants et le moteur Canvas du jardin partagent cette palette. */
 :root {
   --ds-font-display: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
   --ds-font-text: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
   --ds-font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", monospace;
 
-  /* Aube */
-  --ds-paper: #faf9fc;
-  --ds-paper-2: #efedf6;
-  --ds-ink: #17172f;
-  --ds-ink-2: #45445e;
-  --ds-ink-3: #65637c;
-  --ds-line: #dbd9e7;
-  --ds-accent: #08697b;
-  --ds-accent-soft: #d7eff2;
-  --ds-signal: #ae285e;
-  --ds-signal-soft: #fce2ed;
-  --ds-flare: #ed487c;
-  --ds-horizon: #7353c6;
-  --ds-sunset: linear-gradient(110deg, #ffae72, #ff639c 62%, #db76eb);
+  /* Papier clair (jour) */
+  --ds-paper: #faf8f2;
+  --ds-paper-2: #f0ebe0;
+  --ds-ink: #1d2720;
+  --ds-ink-2: #424e45;
+  --ds-ink-3: #5c685d;
+  --ds-line: #dbd5c5;
+  --ds-accent: #256b41;
+  --ds-accent-soft: #dcebdd;
+  --ds-signal: #b5472a;
+  --ds-signal-soft: #f4dfd6;
+  --ds-sage: #6e8f67;
+
+  /* Palette jardin (référence Slidelish, aplats francs) */
+  --garden-soil: #e8dfca;
+  --garden-soil-2: #d8cbb0;
+  --garden-bush-1: #2e8d46;
+  --garden-bush-2: #3ca354;
+  --garden-bush-3: #237238;
+  --garden-grass: #849e18;
+  --garden-grass-2: #6c8613;
+  --garden-flower-yellow: #ffeb1c;
+  --garden-flower-pink: #f558cb;
+  --garden-flower-pink-soft: #f691d1;
+  --garden-flower-coral: #f05b42;
+  --garden-flower-blue: #2a90f6;
+  --garden-flower-mauve: #b987f5;
+  --garden-flower-cream: #fff7df;
+  --garden-beetle-blue: #2a85eb;
+  --garden-beetle-red: #e9493c;
+  --garden-beetle-gnarled: #8a5d36;
+  --garden-butterfly-wing: #f358ba;
+  --garden-butterfly-body: #3c355c;
+  --garden-hedgehog-snout: #e6c9a2;
+  --garden-hedgehog-quill: #6e4f3d;
 
   --ds-faction-a: var(--ds-accent);
   --ds-faction-b: var(--ds-signal);
-  --ds-rare: #a26705;
+  --ds-rare: #8c6310;
   --ds-radius: 12px;
   --ds-measure: 68ch;
+  color-scheme: light;
 }
 
 [data-theme="dark"] {
-  /* Crépuscule */
-  --ds-paper: #101123;
-  --ds-paper-2: #1b1c33;
-  --ds-ink: #f8f5ff;
-  --ds-ink-2: #cbc9df;
-  --ds-ink-3: #a5a3c2;
-  --ds-line: #363750;
-  --ds-accent: #66e4ea;
-  --ds-accent-soft: #123543;
-  --ds-signal: #ff91bb;
-  --ds-signal-soft: #46243e;
-  --ds-flare: #ff6599;
-  --ds-horizon: #b49bff;
-  --ds-rare: #ffc265;
+  /* Jardin de nuit sobre */
+  --ds-paper: #131815;
+  --ds-paper-2: #1c231e;
+  --ds-ink: #eef1e8;
+  --ds-ink-2: #c3ccc0;
+  --ds-ink-3: #93a091;
+  --ds-line: #2d3830;
+  --ds-accent: #84c998;
+  --ds-accent-soft: #1e3526;
+  --ds-signal: #ea9274;
+  --ds-signal-soft: #3b241c;
+  --ds-sage: #5c8265;
+
+  /* Jardin nocturne apaisé */
+  --garden-soil: #222b23;
+  --garden-soil-2: #2b362c;
+  --garden-bush-1: #266b3b;
+  --garden-bush-2: #317e47;
+  --garden-bush-3: #1c532d;
+  --garden-grass: #6a8227;
+  --garden-grass-2: #546a1e;
+  --garden-flower-yellow: #dfc94a;
+  --garden-flower-pink: #d465b2;
+  --garden-flower-pink-soft: #cf85b2;
+  --garden-flower-coral: #d46854;
+  --garden-flower-blue: #4c8fd4;
+  --garden-flower-mauve: #9d79cf;
+  --garden-flower-cream: #e5dec8;
+  --garden-beetle-blue: #4888ce;
+  --garden-beetle-red: #cf5b4e;
+  --garden-beetle-gnarled: #8c694a;
+  --garden-butterfly-wing: #d865af;
+  --garden-butterfly-body: #252038;
+  --garden-hedgehog-snout: #c2a988;
+  --garden-hedgehog-quill: #6c5243;
+
+  --ds-rare: #e3bd66;
   color-scheme: dark;
 }

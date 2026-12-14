@@ -1,140 +1,236 @@
+import { createRng } from '../core/math'
 import type { Entity, Particle, Resource, Structure } from '../core/types'
 import type { World } from '../core/world'
+import {
+  drawBee,
+  drawBeetleBlue,
+  drawBeetleGnarled,
+  drawBeetleRed,
+  drawBush,
+  drawButterfly,
+  drawFlower,
+  drawFlowerCluster,
+  drawGrassTuft,
+  drawHedgehog,
+  drawSoilPatch,
+} from './garden-shapes'
 import type { Palette } from './palette'
 
+export interface RendererOptions {
+  /** Mode marges discrètes : découpe les zones de texte et reste sur les bords. */
+  marginsOnly?: boolean
+}
+
+interface SeededMarginSpot {
+  side: 'left' | 'right'
+  nx: number
+  ny: number
+  kind: 'tuft' | 'flower'
+  variant: 0 | 1 | 2
+  scale: number
+  phase: number
+}
+
+function buildSeededMarginSpots(seed: number): SeededMarginSpot[] {
+  const rng = createRng(seed)
+  const spots: SeededMarginSpot[] = []
+  for (let i = 0; i < 14; i++) {
+    spots.push({
+      side: i % 2 === 0 ? 'left' : 'right',
+      nx: 0.16 + rng() * 0.62,
+      ny: 0.10 + ((i + 0.5) / 14) * 0.82 + (rng() - 0.5) * 0.04,
+      kind: rng() < 0.62 ? 'tuft' : 'flower',
+      variant: (Math.floor(rng() * 3) as 0 | 1 | 2),
+      scale: 0.45 + rng() * 0.25,
+      phase: rng() * Math.PI * 2,
+    })
+  }
+  return spots
+}
+
 /**
- * Rendu Canvas 2D minimaliste : des glyphes de quelques pixels,
- * dessinés en traits fins, pour rester discrets derrière le contenu.
+ * Rendu Canvas 2D du jardin (référence Slidelish) :
+ * aplats vectoriels francs, silhouettes rondes, touffes stables et faune vivante.
  */
 export class Canvas2DRenderer {
+  private readonly marginSpots = buildSeededMarginSpots(2026)
+  private readonly labTufts = buildSeededMarginSpots(4099)
+  private readonly marginsOnly: boolean
+
   constructor(
     private readonly ctx: CanvasRenderingContext2D,
     public palette: Palette,
-  ) {}
+    options: RendererOptions = {},
+  ) {
+    this.marginsOnly = options.marginsOnly ?? false
+  }
 
   render(world: World, dpr: number): void {
     const { ctx } = this
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
     ctx.clearRect(0, 0, world.width, world.height)
-    ctx.lineWidth = 1
-    ctx.lineCap = 'round'
-    ctx.lineJoin = 'round'
-    for (const s of world.structures) this.structure(s)
+
+    ctx.save()
+    if (this.marginsOnly) {
+      const contentWidth = Math.min(world.width, 1152)
+      const gutter = (world.width - contentWidth) / 2
+      ctx.beginPath()
+      if (gutter >= 44) {
+        // Sur grand écran : restreint strictement aux deux gouttières latérales hors colonne de contenu.
+        ctx.rect(0, 72, gutter - 8, Math.max(0, world.height - 72))
+        ctx.rect(world.width - gutter + 8, 72, gutter - 8, Math.max(0, world.height - 72))
+      }
+      else {
+        // Sur petit écran : rien derrière le texte ; uniquement les bords extérieurs de 16 px.
+        ctx.rect(0, 72, 16, Math.max(0, world.height - 72))
+        ctx.rect(world.width - 16, 72, 16, Math.max(0, world.height - 72))
+      }
+      ctx.clip()
+
+      if (gutter >= 44 && world.obstacles.length > 0) {
+        ctx.beginPath()
+        ctx.rect(0, 0, world.width, world.height)
+        for (const r of world.obstacles) {
+          const pad = 10
+          ctx.rect(r.x - pad, r.y - pad, r.w + pad * 2, r.h + pad * 2)
+        }
+        ctx.clip('evenodd')
+      }
+    }
+
+    if (this.marginsOnly) {
+      this.drawMarginFlora(world)
+    }
+    else {
+      this.drawTerrariumGround(world)
+    }
+
+    for (const s of world.structures) this.structure(s, world.time)
     for (const r of world.resources) this.resource(r)
     for (const e of world.entities) this.entity(e)
     for (const p of world.particles) this.particle(p)
+    ctx.restore()
   }
 
-  private factionColor(faction: number): string {
-    if (faction === 1) return this.palette.factionA
-    if (faction === 2) return this.palette.factionB
-    return this.palette.ink
-  }
+  private drawMarginFlora(world: World): void {
+    // Repère la largeur utile de la colonne centrale pour ne placer la flore que dans les gouttières.
+    const contentWidth = Math.min(world.width, 1152)
+    const gutter = (world.width - contentWidth) / 2
+    const gustWave = Math.max(0, Math.sin(world.time * 0.45)) ** 4
 
-  private structure(s: Structure): void {
-    const { ctx } = this
-    const color = this.factionColor(s.faction)
-    ctx.strokeStyle = color
-    ctx.globalAlpha = 0.55
-    // Petite tour : un étage par niveau.
-    for (let i = 0; i < s.level; i++) {
-      const w = 9 - i
-      ctx.strokeRect(s.pos.x - w / 2, s.pos.y - 4 - i * 4, w, 4)
+    if (gutter < 44) {
+      // Sur mobile : deux brins discrets tout au bord bas, hors de la zone de texte (padding 20 px).
+      const bend = Math.sin(world.time * 1.4) * 0.12 + gustWave * 0.45
+      drawGrassTuft(this.ctx, 0, 8, world.height - 8, 0.36, bend, this.palette)
+      drawGrassTuft(this.ctx, 2, world.width - 8, world.height - 8, 0.36, bend, this.palette)
+      return
     }
-    ctx.beginPath()
-    ctx.moveTo(s.pos.x, s.pos.y - 4 - s.level * 4)
-    ctx.lineTo(s.pos.x, s.pos.y - 9 - s.level * 4)
-    ctx.lineTo(s.pos.x + 4, s.pos.y - 8 - s.level * 4)
-    ctx.stroke()
-    ctx.globalAlpha = 1
+
+    for (const spot of this.marginSpots) {
+      const x = spot.side === 'left'
+        ? Math.max(14, gutter * spot.nx)
+        : Math.min(world.width - 14, world.width - gutter * spot.nx)
+      const y = spot.ny * world.height
+      if (spot.kind === 'tuft') {
+        const bend = Math.sin(world.time * 1.4 + spot.phase) * 0.12 + gustWave * 0.55
+        drawGrassTuft(this.ctx, spot.variant, x, y, spot.scale, bend, this.palette)
+      }
+      else {
+        const color = spot.variant === 0
+          ? this.palette.flowerYellow
+          : spot.variant === 1
+            ? this.palette.flowerPink
+            : this.palette.flowerBlue
+        const center = spot.variant === 0 ? this.palette.flowerPinkSoft : this.palette.flowerYellow
+        drawFlower(this.ctx, x, y, 4.6 + spot.scale * 3.5, spot.variant === 0 ? 8 : 5, color, center, spot.phase)
+      }
+    }
+  }
+
+  private drawTerrariumGround(world: World): void {
+    drawSoilPatch(this.ctx, world.width * 0.28, world.height * 0.34, 0.9, this.palette)
+    drawSoilPatch(this.ctx, world.width * 0.72, world.height * 0.68, 0.95, this.palette)
+    const gustWave = Math.max(0, Math.sin(world.time * 0.5)) ** 4
+    for (let i = 0; i < this.labTufts.length; i++) {
+      const s = this.labTufts[i]!
+      const x = (0.08 + ((i * 0.19 + s.nx * 0.14) % 0.84)) * world.width
+      const y = s.ny * world.height
+      const bend = Math.sin(world.time * 1.6 + s.phase) * 0.14 + gustWave * 0.7
+      drawGrassTuft(this.ctx, s.variant, x, y, s.scale * 0.85, bend, this.palette)
+    }
+  }
+
+  private structure(s: Structure, time: number): void {
+    // Chaque structure est un petit buisson qui s'étoffe et fleurit du niveau 1 à 5.
+    const kind = s.faction === 1 ? 'round' : s.faction === 2 ? 'spread' : 'star'
+    const baseScale = (this.marginsOnly ? 0.24 : 0.30) + s.level * 0.055
+    const sway = Math.sin(time * 1.4 + s.id) * 1.2
+    drawBush(this.ctx, kind, s.pos.x, s.pos.y, baseScale, sway, Math.abs(sway) * 0.12, this.palette)
+    if (s.level >= 2) {
+      const cluster = s.faction === 1 ? 'yellow' : s.faction === 2 ? 'coral' : 'mauve'
+      drawFlowerCluster(this.ctx, cluster, s.pos.x, s.pos.y, baseScale, sway * 1.15, Math.abs(sway) * 0.12, this.palette)
+    }
   }
 
   private resource(r: Resource): void {
-    const { ctx } = this
-    ctx.fillStyle = this.palette.accent
-    ctx.globalAlpha = 0.35 + r.amount * 0.15
-    ctx.beginPath()
-    ctx.moveTo(r.pos.x, r.pos.y - 3)
-    ctx.lineTo(r.pos.x + 3, r.pos.y)
-    ctx.lineTo(r.pos.x, r.pos.y + 3)
-    ctx.lineTo(r.pos.x - 3, r.pos.y)
-    ctx.closePath()
-    ctx.fill()
-    ctx.globalAlpha = 1
+    // Graine / petite fleur sauvage à butiner
+    const radius = (this.marginsOnly ? 3.2 : 3.8) + r.amount * 0.5
+    drawFlower(
+      this.ctx,
+      r.pos.x,
+      r.pos.y,
+      radius,
+      5,
+      r.id % 2 === 0 ? this.palette.flowerYellow : this.palette.flowerCream,
+      this.palette.flowerCoral,
+      r.id,
+    )
   }
 
   private entity(e: Entity): void {
     const { ctx } = this
     const angle = Math.atan2(e.vel.y, e.vel.x)
-    const color = e.rare ? this.palette.rare : this.factionColor(e.faction)
+    const unit = this.marginsOnly ? 0.56 : 0.78
+    const speed = Math.hypot(e.vel.x, e.vel.y)
+    const walkPhase = e.mode === 'sleep' ? 0 : e.age * (6 + speed * 0.18)
+
     ctx.save()
-    ctx.translate(e.pos.x, e.pos.y)
-    ctx.strokeStyle = color
-    ctx.fillStyle = color
-    ctx.globalAlpha = e.mode === 'sleep' ? 0.45 : 0.9
+    ctx.globalAlpha = e.mode === 'sleep' ? 0.5 : (this.marginsOnly ? 0.88 : 0.96)
+
     switch (e.species.shape) {
       case 'scout': {
-        // Petit robot en pixels, toujours lisible quelle que soit sa direction.
-        const side = e.vel.x < 0 ? -1 : 1
-        const stride = e.mode === 'sleep' ? 0 : Math.round(Math.sin(e.age * 14))
-        ctx.fillRect(-6, -4, 12, 8)
-        ctx.fillRect(-4, 4, 3, 2 + stride)
-        ctx.fillRect(1, 4, 3, 2 - stride)
-        ctx.fillRect(-1, -7, 2, 3)
-        ctx.fillStyle = this.palette.signal
-        ctx.fillRect(-1.5, -9, 3, 3)
-        ctx.fillRect(-7, -2, 1, 4)
-        ctx.fillRect(6, -2, 1, 4)
-        ctx.fillStyle = this.palette.paper
-        ctx.fillRect(-3 + side, -2, 2, 4)
-        ctx.fillRect(1 + side, -2, 2, 4)
+        drawBeetleBlue(ctx, e.pos.x, e.pos.y, angle, unit, walkPhase, this.palette, e.rare)
         break
       }
       case 'mite': {
-        ctx.rotate(angle)
-        ctx.fillStyle = e.rare ? this.palette.rare : this.palette.accent
-        ctx.beginPath()
-        ctx.roundRect(-3, -1.6, 6, 3.2, 1.6)
-        ctx.fill()
-        ctx.fillStyle = this.palette.paper
-        ctx.fillRect(.3, -.65, 1.3, 1.3)
+        drawBee(ctx, e.pos.x, e.pos.y, angle, unit * 0.82, e.age * 24, this.palette)
         break
       }
       case 'builder': {
-        ctx.rotate(angle)
-        ctx.strokeRect(-3, -3, 6, 6)
-        if (e.carrying) ctx.fillRect(-1, -1, 2, 2)
+        drawBeetleGnarled(ctx, e.pos.x, e.pos.y, angle, unit * 0.92, walkPhase, this.palette)
         break
       }
       case 'drone': {
-        ctx.rotate(angle)
-        ctx.beginPath()
-        ctx.moveTo(5, 0)
-        ctx.lineTo(-3.5, -3)
-        ctx.lineTo(-1.5, 0)
-        ctx.lineTo(-3.5, 3)
-        ctx.closePath()
-        ctx.stroke()
+        if (e.faction === 1) {
+          drawButterfly(ctx, e.pos.x, e.pos.y, angle, unit * 0.95, e.age * 11, e.rare ? 'mauve' : 'pink', this.palette)
+        }
+        else {
+          drawBeetleRed(ctx, e.pos.x, e.pos.y, angle, unit * 0.92, walkPhase, this.palette)
+        }
         break
       }
       case 'queen': {
-        ctx.beginPath()
-        for (let i = 0; i < 6; i++) {
-          const a = (i / 6) * Math.PI * 2 + e.age * 0.4
-          ctx.lineTo(Math.cos(a) * 7, Math.sin(a) * 7)
-        }
-        ctx.closePath()
-        ctx.stroke()
-        ctx.beginPath()
-        ctx.arc(0, 0, 2, 0, Math.PI * 2)
-        ctx.fill()
+        drawHedgehog(ctx, e.pos.x, e.pos.y, angle, unit * 1.15, walkPhase * 1.2, this.palette)
         break
       }
     }
+
     if (e.rare) {
-      ctx.globalAlpha = 0.4 + Math.sin(e.age * 4) * 0.2
+      ctx.globalAlpha = 0.55
+      ctx.strokeStyle = this.palette.rare
+      ctx.lineWidth = 1.5
       ctx.beginPath()
-      ctx.arc(0, 0, 9, 0, Math.PI * 2)
+      ctx.arc(e.pos.x, e.pos.y, 12 * unit, 0, Math.PI * 2)
       ctx.stroke()
     }
     ctx.restore()
@@ -143,13 +239,14 @@ export class Canvas2DRenderer {
   private particle(p: Particle): void {
     const { ctx } = this
     const t = Math.max(0, p.life / p.maxLife)
-    ctx.globalAlpha = t
+    ctx.save()
+    ctx.globalAlpha = t * 0.85
     if (p.kind === 'shot') {
-      ctx.strokeStyle = this.factionColor(p.faction)
+      // Grain de pollen léger plutôt qu'un tir laser
+      ctx.fillStyle = p.faction === 1 ? this.palette.flowerYellow : this.palette.flowerPinkSoft
       ctx.beginPath()
-      ctx.moveTo(p.pos.x, p.pos.y)
-      ctx.lineTo(p.pos.x - p.vel.x * 0.02, p.pos.y - p.vel.y * 0.02)
-      ctx.stroke()
+      ctx.arc(p.pos.x, p.pos.y, 2, 0, Math.PI * 2)
+      ctx.fill()
     }
     else if (p.kind === 'sleep') {
       ctx.fillStyle = this.palette.muted
@@ -157,9 +254,11 @@ export class Canvas2DRenderer {
       ctx.fillText('z', p.pos.x, p.pos.y)
     }
     else {
-      ctx.fillStyle = p.kind === 'spark' ? this.factionColor(p.faction) : this.palette.muted
-      ctx.fillRect(p.pos.x - 0.75, p.pos.y - 0.75, 1.5, 1.5)
+      ctx.fillStyle = p.kind === 'spark' ? this.palette.flowerYellow : this.palette.soil2
+      ctx.beginPath()
+      ctx.arc(p.pos.x, p.pos.y, 1.8, 0, Math.PI * 2)
+      ctx.fill()
     }
-    ctx.globalAlpha = 1
+    ctx.restore()
   }
 }

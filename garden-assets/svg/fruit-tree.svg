@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" width="220" height="220" fill="none">
+
+  <g id="tree-shadow">
+    <circle cx="116" cy="122" r="76" fill="#DDD7C6"/>
+  </g>
+  <g id="tree-canopy">
+    <circle cx="78" cy="74" r="38" fill="#237238"/>
+    <circle cx="128" cy="70" r="36" fill="#237238"/>
+    <circle cx="154" cy="112" r="38" fill="#237238"/>
+    <circle cx="126" cy="152" r="36" fill="#237238"/>
+    <circle cx="76" cy="144" r="36" fill="#237238"/>
+    <circle cx="58" cy="108" r="34" fill="#237238"/>
+    <circle cx="108" cy="108" r="52" fill="#2E8D46"/>
+    <circle cx="88" cy="88" r="24" fill="#3CA354"/>
+    <circle cx="132" cy="94" r="22" fill="#3CA354"/>
+    <circle cx="106" cy="128" r="20" fill="#3CA354"/>
+  </g>
+  <g id="tree-fruits">
+    <circle cx="78" cy="84" r="8.5" fill="#F05B42"/><circle cx="75.5" cy="81.5" r="2.5" fill="#FFF7DF"/>
+    <circle cx="136" cy="78" r="8" fill="#EF6D11"/><circle cx="133.5" cy="75.5" r="2.3" fill="#FFF7DF"/>
+    <circle cx="150" cy="124" r="8.5" fill="#F05B42"/><circle cx="147.5" cy="121.5" r="2.5" fill="#FFF7DF"/>
+    <circle cx="98" cy="144" r="8" fill="#EF6D11"/><circle cx="95.5" cy="141.5" r="2.3" fill="#FFF7DF"/>
+    <circle cx="64" cy="118" r="7.5" fill="#F05B42"/><circle cx="61.8" cy="115.8" r="2.2" fill="#FFF7DF"/>
+    <circle cx="116" cy="108" r="7.5" fill="#FFEB1C"/><circle cx="113.8" cy="105.8" r="2.2" fill="#FFF7DF"/>
+  </g>
+</svg>

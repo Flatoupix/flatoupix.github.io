@@ -30,13 +30,13 @@ export function createPreset(mode: EcosystemMode, width: number, height: number)
       director: {
         targets: [
           { species: scout, count: n(2) },
-          { species: mite, count: n(6) },
-          { species: builder, count: n(2), factions: [1, 2] },
+          { species: mite, count: n(2) },
+          { species: drone, count: n(1), factions: [1] },
         ],
-        resources: n(5),
+        resources: n(3),
         interval: 4,
       },
-      limits: { maxEntities: n(16), maxParticles: 40, maxResources: 8, maxStructures: n(4) },
+      limits: { maxEntities: n(10), maxParticles: 32, maxResources: 6, maxStructures: n(3) },
       features: { combat: false, reproduction: false, building: true },
     }
   }
@@ -46,30 +46,31 @@ export function createPreset(mode: EcosystemMode, width: number, height: number)
       director: {
         targets: [
           { species: scout, count: 4 },
-          { species: mite, count: 16 },
-          { species: builder, count: 5, factions: [1, 2] },
-          { species: drone, count: 8, factions: [1, 2], rareChance: 0.03 },
+          { species: mite, count: 10 },
+          { species: builder, count: 4, factions: [1, 2] },
+          { species: drone, count: 6, factions: [1, 2], rareChance: 0.03 },
         ],
-        resources: 14,
+        resources: 12,
         interval: 2,
       },
-      limits: { maxEntities: 90, maxParticles: 260, maxResources: 30, maxStructures: 16 },
+      limits: { maxEntities: 64, maxParticles: 180, maxResources: 24, maxStructures: 10 },
       features: { combat: true, reproduction: true, building: true },
     }
   }
 
+  // Marges des pages : discret et serein (quelques insectes et fleurs en bordure).
   return {
     director: {
       targets: [
-        { species: scout, count: n(3) },
-        { species: mite, count: n(10) },
-        { species: builder, count: n(3), factions: [1, 2] },
-        { species: drone, count: n(4), factions: [1, 2], rareChance: 0.015 },
+        { species: scout, count: n(2) },
+        { species: mite, count: n(3) },
+        { species: builder, count: n(1), factions: [1, 2] },
+        { species: drone, count: n(2), factions: [1, 2], rareChance: 0.02 },
       ],
-      resources: n(8),
-      interval: 3,
+      resources: n(5),
+      interval: 3.5,
     },
-    limits: { maxEntities: n(32), maxParticles: n(120), maxResources: n(12), maxStructures: n(8) },
-    features: { combat: true, reproduction: true, building: true },
+    limits: { maxEntities: n(14), maxParticles: n(60), maxResources: n(8), maxStructures: n(4) },
+    features: { combat: false, reproduction: true, building: true },
   }
 }

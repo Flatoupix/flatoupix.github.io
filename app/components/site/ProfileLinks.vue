@@ -17,8 +17,8 @@ const { identity } = useAppConfig()
 </template>
 <style scoped>
 a { display: inline-flex; align-items: center; gap: .55rem; padding: .76rem 1.1rem; border-radius: .55rem; font-size: .95rem; font-weight: 500; }
-.cv-link { background: var(--ds-sunset); color: #201630; font-weight: 600; }
-.cv-link:hover { box-shadow: 0 4px 18px #ee5b9238; }
+.cv-link { background: var(--ds-accent); color: var(--ds-paper); font-weight: 600; }
+.cv-link:hover { background: var(--ds-ink); color: var(--ds-paper); }
 svg { width: 18px; height: 18px; }
 @media (max-width: 480px), (min-width: 768px) and (max-width: 900px) { a { padding: .68rem .55rem; gap: .3rem; font-size: .84rem; } svg { width: 15px; height: 15px; } }
 @media (max-width: 355px) { a { padding-inline: .5rem; } svg { display: none; } }

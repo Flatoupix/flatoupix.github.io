@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="160" height="160" fill="none">
+
+  <g id="shadow" transform="translate(0.00 0.00)">
+    <ellipse cx="82" cy="108" rx="64" ry="13" fill="#DDD7C6"/>
+  </g>
+  <g id="foliage-base" transform="translate(0.00 0.00)">
+    <circle cx="34" cy="88" r="20" fill="#3CA354"/>
+    <circle cx="56" cy="74" r="23" fill="#3CA354"/>
+    <circle cx="84" cy="70" r="24" fill="#3CA354"/>
+    <circle cx="112" cy="76" r="22" fill="#3CA354"/>
+    <circle cx="130" cy="90" r="18" fill="#3CA354"/>
+    <circle cx="106" cy="96" r="19" fill="#3CA354"/>
+    <circle cx="76" cy="98" r="20" fill="#3CA354"/>
+    <circle cx="48" cy="96" r="18" fill="#3CA354"/>
+    <rect x="34" y="72" width="94" height="32" rx="16" fill="#3CA354"/>
+  </g>
+</svg>

@@ -27,7 +27,7 @@ const isNight = () => {
 function collectObstacles() {
   if (!controller) return
   const rects: Array<{ x: number, y: number, w: number, h: number }> = []
-  document.querySelectorAll<HTMLElement>('[data-living-obstacle]').forEach((el) => {
+  document.querySelectorAll<HTMLElement>('[data-living-obstacle], header, footer, .ds-prose, main article, main form').forEach((el) => {
     const r = el.getBoundingClientRect()
     if (r.bottom < -40 || r.top > window.innerHeight + 40 || r.width === 0) return
     rects.push({ x: r.left, y: r.top, w: r.width, h: r.height })
@@ -64,6 +64,7 @@ async function boot() {
       palette: readPalette(document.documentElement),
       night: isNight(),
       maxFps: 30,
+      marginsOnly: true,
     })
     controller.resize(window.innerWidth, window.innerHeight)
     collectObstacles()
@@ -145,7 +146,7 @@ useKonami(() => {
   if (!controller) return
   controller.summon('queen')
   log.record('queen')
-  announcement.value = 'Une reine est apparue dans l\'écosystème.'
+  announcement.value = 'Un hérisson traverse le jardin.'
 })
 
 onMounted(() => {

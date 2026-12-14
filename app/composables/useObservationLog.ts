@@ -18,28 +18,28 @@ export const OBSERVATIONS: Record<string, Observation> = {
   },
   'rare': {
     id: 'rare',
-    title: 'Spécimen doré',
-    description: 'Un drone rare a été aperçu. Environ une apparition sur soixante.',
+    title: 'Papillon mauve',
+    description: 'Un spécimen rare a été aperçu dans la clairière. Environ une apparition sur cinquante.',
   },
   'queen': {
     id: 'queen',
-    title: 'La Reine',
-    description: 'Invoquée par une séquence de touches que certains reconnaîtront.',
+    title: 'Le Hérisson',
+    description: 'Invoqué par une séquence de touches que certains reconnaîtront.',
   },
   'night': {
     id: 'night',
     title: 'Couvre-feu',
-    description: 'Entre minuit et cinq heures, l\'écosystème dort. Vous aussi, peut-être ?',
+    description: 'Entre minuit et cinq heures, le jardin s’assoupit. Vous aussi, peut-être ?',
   },
   'architect': {
     id: 'architect',
-    title: 'Urbanisme',
-    description: 'Une structure a atteint son cinquième niveau.',
+    title: 'Pleine floraison',
+    description: 'Un buisson a atteint son cinquième stade de floraison.',
   },
   'seeder': {
     id: 'seeder',
     title: 'Jardinier',
-    description: 'Vous avez semé une ressource d\'un clic dans le vide.',
+    description: 'Vous avez semé une graine d’un clic dans la marge.',
   },
 }
 

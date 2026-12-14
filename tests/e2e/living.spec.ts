@@ -50,8 +50,21 @@ test.describe('écosystème', () => {
     await play.focus()
     await page.keyboard.press('Enter')
     await expect(play).toHaveText('Lancer')
-    await page.getByRole('button', { name: 'Drone' }).click()
+    await page.getByRole('button', { name: 'Papillon' }).click()
     await expect(page.getByRole('img', { name: /Terrarium/ })).toBeVisible()
+  })
+
+  test('la scène jardin d’accueil réagit au clavier et respecte reduced-motion', async ({ browser }) => {
+    const context = await browser.newContext({ reducedMotion: 'reduce' })
+    const page = await context.newPage()
+    await page.goto('/')
+    await expect(page.getByRole('img', { name: /Scène de jardin vu du dessus/ })).toBeVisible()
+    await expect(page.getByText('Image fixe')).toBeVisible()
+    await expect(page.getByRole('link', { name: 'Voir le CV' })).toBeVisible()
+    await page.getByRole('button', { name: 'Papillon' }).focus()
+    await page.keyboard.press('Enter')
+    await expect(page.getByText('Le papillon change de cap.')).toBeAttached()
+    await context.close()
   })
 
   test('le thème sombre s\'applique et persiste', async ({ page }) => {
