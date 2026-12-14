@@ -91,9 +91,13 @@ export class Canvas2DRenderer {
         break
       }
       case 'mite': {
+        ctx.rotate(angle)
+        ctx.fillStyle = e.rare ? this.palette.rare : this.palette.accent
         ctx.beginPath()
-        ctx.arc(0, 0, 1.8, 0, Math.PI * 2)
+        ctx.roundRect(-3, -1.6, 6, 3.2, 1.6)
         ctx.fill()
+        ctx.fillStyle = this.palette.paper
+        ctx.fillRect(.3, -.65, 1.3, 1.3)
         break
       }
       case 'builder': {

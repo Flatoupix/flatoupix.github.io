@@ -33,7 +33,7 @@ export const scout: SpeciesDef = {
 /** Créatures microscopiques, en essaim, timides. */
 export const mite: SpeciesDef = {
   id: 'mite',
-  label: 'Mite',
+  label: 'Bactérie',
   shape: 'mite',
   radius: 2,
   maxSpeed: 42,

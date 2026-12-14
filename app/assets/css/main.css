@@ -95,8 +95,23 @@
 
   /* Surface opaque : le contenu reste lisible devant l'écosystème. */
   .ds-surface {
-    background: var(--ds-paper);
+    background: color-mix(in srgb, var(--ds-paper-2) 28%, var(--ds-paper));
     border: 1px solid var(--ds-line);
+  }
+
+  .ds-surface:where(article, a):is(:hover, :focus-within) {
+    border-color: var(--ds-horizon);
+    box-shadow: 0 8px 26px rgb(87 53 179 / 10%);
+  }
+
+  .ds-prose :where(h2)::before {
+    content: "";
+    display: inline-block;
+    width: .3em;
+    height: .7em;
+    margin-right: .55em;
+    transform: skewX(-24deg);
+    background: var(--ds-sunset);
   }
 
   .ds-prose {

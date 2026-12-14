@@ -1,51 +1,45 @@
-/*
- * Design tokens — Flatoupix Living Portfolio
- * Source unique des couleurs, typographies et espacements.
- * Documentation : docs/DESIGN_SYSTEM.md
- */
+/* Les composants et le moteur Canvas partagent cette palette. */
 :root {
   --ds-font-display: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
   --ds-font-text: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
   --ds-font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", monospace;
 
-  /* Clair : papier de cartel, encre, vert de spécimen, orange de signal. */
-  --ds-paper: #fafaf6;
-  --ds-paper-2: #f0f1eb;
-  --ds-ink: #151c1c;
-  --ds-ink-2: #424c4d;
-  --ds-ink-3: #606969;
-  --ds-line: #d6dbd5;
-  --ds-accent: #1d6b57;
-  --ds-accent-soft: #d5e6dd;
-  --ds-signal: #b9461f;
-  --ds-signal-soft: #f3d9cc;
+  /* Aube */
+  --ds-paper: #faf9fc;
+  --ds-paper-2: #efedf6;
+  --ds-ink: #17172f;
+  --ds-ink-2: #45445e;
+  --ds-ink-3: #65637c;
+  --ds-line: #dbd9e7;
+  --ds-accent: #08697b;
+  --ds-accent-soft: #d7eff2;
+  --ds-signal: #ae285e;
+  --ds-signal-soft: #fce2ed;
+  --ds-flare: #ed487c;
+  --ds-horizon: #7353c6;
+  --ds-sunset: linear-gradient(110deg, #ffae72, #ff639c 62%, #db76eb);
 
-  /* Écosystème */
-  --ds-faction-a: #1d6b57;
-  --ds-faction-b: #b9461f;
-  --ds-rare: #a9780a;
-
-  --ds-flare: #f66b24;
+  --ds-faction-a: var(--ds-accent);
+  --ds-faction-b: var(--ds-signal);
+  --ds-rare: #a26705;
   --ds-radius: 12px;
   --ds-measure: 68ch;
 }
 
 [data-theme="dark"] {
-  /* Sombre : vitrine de nuit, pas de néon. */
-  --ds-paper: #111416;
-  --ds-paper-2: #191d20;
-  --ds-ink: #ece6da;
-  --ds-ink-2: #c3bdb0;
-  --ds-ink-3: #959083;
-  --ds-line: #2d3337;
-  --ds-accent: #6cc3a3;
-  --ds-accent-soft: #1b3129;
-  --ds-signal: #ee8a60;
-  --ds-signal-soft: #3a2219;
-
-  --ds-faction-a: #6cc3a3;
-  --ds-faction-b: #ee8a60;
-  --ds-rare: #e3b341;
-
+  /* Crépuscule */
+  --ds-paper: #101123;
+  --ds-paper-2: #1b1c33;
+  --ds-ink: #f8f5ff;
+  --ds-ink-2: #cbc9df;
+  --ds-ink-3: #a5a3c2;
+  --ds-line: #363750;
+  --ds-accent: #66e4ea;
+  --ds-accent-soft: #123543;
+  --ds-signal: #ff91bb;
+  --ds-signal-soft: #46243e;
+  --ds-flare: #ff6599;
+  --ds-horizon: #b49bff;
+  --ds-rare: #ffc265;
   color-scheme: dark;
 }

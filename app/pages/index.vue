@@ -21,15 +21,15 @@ const workshops = [
 
 <template>
   <div>
-    <section class="hero mx-auto grid max-w-6xl items-center gap-9 px-5 py-12 sm:px-8 lg:gap-0 lg:py-16">
+    <section class="hero mx-auto grid max-w-6xl items-center px-5 sm:px-8">
       <div data-living-obstacle>
         <p class="ds-label mb-5 flex items-center gap-3 font-medium">
-          <span class="h-0.5 w-8 bg-[var(--ds-flare)]" /> Portfolio · 2026
+          <span class="stripes" aria-hidden="true" /> Portfolio · 2026
         </p>
         <h1 class="ds-display">
           Pierre Nowak<span aria-hidden="true" class="text-[var(--ds-flare)]">.</span>
         </h1>
-        <p class="ds-heading mt-4 text-[clamp(1.25rem,2.25vw,1.9rem)]">
+        <p class="ds-heading mt-4 text-accent text-[clamp(1.25rem,2.25vw,1.9rem)]">
           {{ identity.role }}
         </p>
         <p class="mt-6 max-w-[30rem] text-lg leading-relaxed text-ink-2">
@@ -41,13 +41,13 @@ const workshops = [
         </p>
         <ProfileLinks class="mt-8" />
       </div>
-      <FieldStation />
+      <PortraitHorizon />
     </section>
 
     <section class="mx-auto max-w-6xl px-5 sm:px-8">
       <div class="mb-7 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-10" data-living-obstacle>
         <h2 class="ds-heading flex items-center gap-3 text-3xl sm:text-4xl">
-          <span aria-hidden="true" class="font-mono text-[var(--ds-flare)]">+</span> Projets choisis
+          <span class="stripes" aria-hidden="true" /> Projets choisis
         </h2>
         <UiArrowLink to="/projets">
           Tous les projets ({{ projects.length }})
@@ -95,37 +95,46 @@ const workshops = [
     </section>
 
     <section class="mx-auto mt-24 max-w-6xl px-5 sm:px-8">
-      <div
-        class="grid gap-6 rounded-[var(--ds-radius)] border border-dashed border-ink-3 bg-paper/90 p-6 sm:grid-cols-[1fr_auto] sm:items-center"
-        data-living-obstacle
-      >
+      <div class="lab grid items-center gap-6 overflow-hidden rounded-2xl border border-line p-6 sm:grid-cols-[1.4fr_1fr] sm:p-10" data-living-obstacle>
         <div>
-          <p class="ds-label">
-            Note de terrain
-          </p>
-          <p class="mt-2 max-w-2xl text-ink-2">
-            Ce site est habité. Des explorateurs, des bâtisseurs, des mites et deux factions de drones vivent dans ses marges,
-            contournent le contenu et réagissent à votre curseur. Ils dorment la nuit. Le bouton en haut de page les calme ou les arrête.
+          <p class="ds-label mb-4 flex items-center gap-3"><span class="stripes" aria-hidden="true" /> Note de terrain</p>
+          <h2 class="ds-heading text-3xl sm:text-4xl">Ici, les bactéries sont innocentes.</h2>
+          <p class="mt-4 max-w-md text-ink-2">
+            Elles cherchent de quoi se nourrir et se divisent en silence. Pour les escarmouches, voyez plutôt du côté des drones.
+            Dans le Lab, vous pouvez suspendre la simulation et observer chaque déplacement pas à pas.
           </p>
         </div>
-        <UiArrowLink to="/lab">
-          Observer l'écosystème
-        </UiArrowLink>
+        <FieldStation />
       </div>
     </section>
   </div>
 </template>
 
 <style scoped>
-.hero { overflow: clip; }
-h1 { font-size: clamp(2.6rem, 12.3vw, 5.2rem); letter-spacing: -.021em; font-weight: 690; }
-@media (min-width: 62rem) {
-  .hero { grid-template-columns: 52% 48%; }
-  h1 { font-size: min(7vw, 5.15rem); }
+.hero { padding-block: 4.5rem 4rem; grid-template-columns: 52% 48%; }
+h1 { font-size: min(7vw, 5.15rem); letter-spacing: -.021em; font-weight: 690; }
+.stripes {
+  display: inline-block;
+  width: 1.65rem;
+  height: 1em;
+  max-height: 1.4rem;
+  margin-inline: .25rem;
+  transform: skewX(-24deg);
+  background: var(--ds-sunset);
+  mask-image: repeating-linear-gradient(90deg, black 0 23%, transparent 23% 38.5%);
 }
-@media (min-width: 40rem) and (max-width: 61.99rem) {
-  .hero { grid-template-columns: 55% 45%; gap: 0; }
-  h1 { font-size: 7vw; }
+.lab {
+  background: radial-gradient(ellipse at 75% 100%, color-mix(in srgb, var(--ds-horizon) 16%, transparent), transparent 70%), var(--ds-paper);
+}
+@media (min-width: 48rem) and (max-width: 62rem) {
+  .hero { grid-template-columns: 54% 46%; }
   .hero .text-lg { font-size: 1rem; padding-right: 1rem; }
+}
+@media (max-width: 47.99rem) {
+  .hero { grid-template-columns: minmax(0, 1fr); gap: 1rem; padding-block: 1.5rem 2.5rem; }
+  .hero > :last-child { grid-row: 1; width: min(100%, 22rem); margin-inline: auto; justify-self: center; }
+  .hero .ds-label { margin-bottom: .85rem; }
+  .hero .text-lg { font-size: 1rem; margin-top: 1rem; }
+  h1 { font-size: clamp(2.6rem, 12.8vw, 4.5rem); }
 }
 </style>

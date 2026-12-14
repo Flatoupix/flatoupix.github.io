@@ -6,7 +6,7 @@
     <NuxtLink to="/lab" class="group relative block rounded-lg" aria-label="Explorer le Lab et manipuler l’écosystème">
       <picture>
         <source media="(max-width: 640px)" srcset="/images/station-560.webp">
-        <img src="/images/station-960.webp" width="960" height="774" alt="Îlot miniature avec station de recherche, cascade et robots explorateurs" fetchpriority="high">
+        <img src="/images/station-960.webp" width="960" height="774" alt="Îlot miniature avec station de recherche, cascade et robots explorateurs" loading="lazy">
       </picture>
       <span class="mx-auto mt-5 flex w-fit items-center gap-2 rounded-full border border-line bg-paper px-4 py-2 font-mono text-xs font-medium group-hover:border-accent group-hover:text-accent">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 0v6m0 12v6M0 12h6m12 0h6"/></svg>
@@ -17,7 +17,7 @@
 </template>
 
 <style scoped>
-.station { position: relative; isolation: isolate; width: 100%; max-width: 33rem; margin-inline: auto; }
+.station { position: relative; isolation: isolate; width: 100%; max-width: 18rem; margin-inline: auto; }
 .station::before {
   content: ""; position: absolute; inset: -10% -7%; z-index: -1;
   background: radial-gradient(var(--ds-ink-3) .9px, transparent 1px) center / 17px 17px;

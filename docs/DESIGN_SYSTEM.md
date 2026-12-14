@@ -2,8 +2,7 @@
 
 ## Intention
 
-Un **musée de sciences naturelles numérique** : des cartels sobres, une typographie éditoriale affirmée, des spécimens
-numérotés, et un écosystème miniature qui vit dans les marges. Pas de néon, pas de dégradé violet, pas de faux terminal.
+Le portrait occupe le premier plan sur l’accueil. Les reliefs, la grille en perspective et le soleil strié donnent une tonalité synthwave à la composition. Les pages de lecture reprennent la palette et les repères obliques. Les couleurs vives restent réservées aux détails et aux actions.
 
 ## Tokens
 
@@ -14,15 +13,19 @@ via `@theme inline`, ils suivent donc automatiquement le thème.
 
 | Token | Clair | Sombre | Usage |
 | --- | --- | --- | --- |
-| `--ds-paper` | `#fafaf6` | `#111416` | Fond, surfaces opaques |
-| `--ds-paper-2` | `#f0f1eb` | `#191d20` | Fond secondaire, survol |
-| `--ds-ink` | `#151c1c` | `#ece6da` | Texte principal |
-| `--ds-ink-2` | `#424c4d` | `#c3bdb0` | Texte courant |
-| `--ds-ink-3` | `#606969` | `#959083` | Étiquettes, métadonnées |
-| `--ds-line` | `#d6dbd5` | `#2d3337` | Filets, bordures |
-| `--ds-accent` | `#1d6b57` | `#6cc3a3` | Vert de spécimen : liens, statut, faction A |
-| `--ds-signal` | `#b9461f` | `#ee8a60` | Orange de signal : IA, faction B |
-| `--ds-rare` | `#a9780a` | `#e3b341` | Spécimen rare (écosystème) |
+| `--ds-paper` | `#faf9fc` | `#101123` | Fond |
+| `--ds-paper-2` | `#efedf6` | `#1b1c33` | Fond secondaire, survol |
+| `--ds-ink` | `#17172f` | `#f8f5ff` | Texte principal |
+| `--ds-ink-2` | `#45445e` | `#cbc9df` | Texte courant |
+| `--ds-ink-3` | `#65637c` | `#a5a3c2` | Étiquettes, métadonnées |
+| `--ds-line` | `#dbd9e7` | `#363750` | Filets, bordures |
+| `--ds-accent` | `#08697b` | `#66e4ea` | Liens, statut, faction A |
+| `--ds-signal` | `#ae285e` | `#ff91bb` | IA, faction B |
+| `--ds-rare` | `#a26705` | `#ffc265` | Spécimen rare |
+| `--ds-flare` | `#ed487c` | `#ff6599` | Ponctuation décorative |
+| `--ds-horizon` | `#7353c6` | `#b49bff` | Grille et contours |
+
+Le dégradé `--ds-sunset` est utilisé pour les trois bandes obliques et le bouton du CV. Ce bouton conserve un texte foncé dans les deux thèmes.
 
 Contrastes vérifiés par axe-core (WCAG 2.2 AA) dans les deux thèmes.
 
@@ -56,8 +59,8 @@ Polices auto-hébergées (Fontsource), sous-ensembles latin et latin étendu.
 
 ## Codes visuels de contribution
 
-- **Vert (accent)** : travail de Pierre (code personnel, développement visuel, conception produit).
-- **Orange (signal)** : travail de l'IA (assisté, délégué à des agents).
+- **Turquoise (accent)** : travail de Pierre (code personnel, développement visuel, conception produit).
+- **Rose (signal)** : travail de l'IA (assisté, délégué à des agents).
 - **Neutre** : contribution à préciser.
 
 ## Mouvement
@@ -73,6 +76,10 @@ Le Lab propose le même réglage sous forme de groupe de boutons radio.
 
 ## Illustration et médias
 
-La station en pixel art est une illustration originale générée avec ImageGen. Deux tailles WebP de 560 et 960 pixels sont disponibles. La station donne accès au Lab au clavier comme au toucher. Le robot du favicon et les explorateurs en Canvas reprennent sa visière et son antenne. La couleur décorative `--ds-flare` (#f66b24) est réservée aux repères graphiques.
+Le portrait fourni par Pierre est servi en WebP sans métadonnées, en 800 × 1000. Le cadrage circulaire est réalisé en CSS dans `PortraitHorizon.vue`. Le décor SVG reste statique et masqué aux lecteurs d’écran. Le fichier original reste hors du dépôt.
 
-Les images des jeux proviennent des démonstrations publiques. L’image d’Orchestrator est un schéma explicatif dessiné pour le site. Les cartes utilisent une alternative vide, la fiche détaillée présente la légende accessible. L’aperçu Open Graph est une capture de l’accueil en thème clair, animations coupées, 1200 × 630.
+La station en pixel art générée avec ImageGen se charge à la demande dans la section du Lab. Deux tailles WebP de 560 et 960 pixels sont disponibles. La station donne accès au Lab au clavier comme au toucher.
+
+Les images des jeux proviennent des démonstrations publiques. L’image d’Orchestrator est un schéma explicatif dessiné pour le site. Les cartes utilisent une alternative vide, la fiche détaillée présente la légende accessible.
+
+L’aperçu Open Graph reprend le portrait en thème sombre à 1200 × 630, animations coupées. Pour le mettre à jour, lancer `npm run generate` puis `node scripts/build-share-image.mjs`, contrôler `public/og.png` et incrémenter la version de son URL dans `nuxt.config.ts` avant la vérification finale.

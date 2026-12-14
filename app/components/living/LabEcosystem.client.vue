@@ -19,7 +19,7 @@ const status = ref('')
 
 const spawnable: Array<{ id: SpeciesId, label: string }> = [
   { id: 'scout', label: 'Explorateur' },
-  { id: 'mite', label: 'Mites' },
+  { id: 'mite', label: 'Bactérie' },
   { id: 'builder', label: 'Bâtisseur' },
   { id: 'drone', label: 'Drone' },
 ]
@@ -63,7 +63,7 @@ function step() {
 
 function summon(id: SpeciesId) {
   const ok = controller?.summon(id) ?? false
-  status.value = ok ? `${spawnable.find(s => s.id === id)?.label} ajouté` : 'Population maximale atteinte'
+  status.value = ok ? `${spawnable.find(s => s.id === id)?.label} ajouté${id === 'mite' ? 'e' : ''}` : 'Population maximale atteinte'
   if (!running.value) controller?.stepOnce()
   refreshStats()
 }

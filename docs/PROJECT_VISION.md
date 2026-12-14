@@ -25,7 +25,7 @@
 
 ## Living Portfolio
 
-Le site est habité par de petites entités autonomes : explorateurs, mites, bâtisseurs, drones de deux factions. Elles
+Le site est habité par de petites entités autonomes : explorateurs, bactéries, bâtisseurs, drones de deux factions. Elles
 explorent les marges, contournent le contenu, réagissent au curseur, collectent, construisent, s'affrontent et se
 reproduisent dans des limites strictes. Des comportements rares (spécimen doré, reine, couvre-feu nocturne) récompensent la
 curiosité. Le Lab permet d'observer et de manipuler l'écosystème.
