@@ -20,7 +20,7 @@ const species = [
   { name: 'Abeilles', text: 'Elles butinent en petit essaim, gardent leurs distances et essaiment quand les graines abondent.' },
   { name: 'Scarabées biscornus', text: 'Collectent les graines et font grandir de petits buissons fleuris jusqu’à pleine floraison.' },
   { name: 'Papillons & scarabées rouges', text: 'Vifs et colorés : ils traversent la clairière par saccades. De temps à autre, un papillon mauve apparaît.' },
-  { name: 'Hérisson', text: 'Discret et rapide : il trottine d’un buisson à l’autre sur l’accueil et peut être appelé dans le terrarium.' },
+  { name: 'Hérisson', text: 'Discret et rapide : il trottine d’un buisson à l’autre et peut être appelé dans le terrarium.' },
 ]
 </script>
 
@@ -32,7 +32,7 @@ const species = [
       :level="1"
     >
       Un moteur Canvas 2D générique, écrit pour ce site : des espèces du jardin composées de comportements réutilisables,
-      des touffes stables et des silhouettes vectorielles inspirées de Slidelish. En dehors du Lab, il reste discret dans les marges.
+      des touffes stables et des silhouettes vectorielles inspirées de Slidelish. En dehors du Lab, il anime la prairie derrière chaque page.
     </UiSectionHeading>
 
     <LabEcosystem v-if="mode !== 'off'" />
@@ -42,7 +42,7 @@ const species = [
         Activer l’écosystème
       </button>
     </div>
-    <nav aria-label="Autres laboratoires" class="mt-8 flex gap-6">
+    <nav aria-label="Autres laboratoires" class="ds-cartel mt-8 flex w-fit max-w-full flex-wrap gap-6 px-5 py-3">
       <UiArrowLink to="/game-lab">Game Lab</UiArrowLink>
       <UiArrowLink to="/product-lab">Product Lab</UiArrowLink>
     </nav>
@@ -118,7 +118,7 @@ const species = [
       class="mt-16"
       aria-labelledby="carnet-titre"
     >
-      <div class="mb-6 flex flex-wrap items-end justify-between gap-4">
+      <div class="ds-cartel mb-6 flex flex-wrap items-end justify-between gap-4 px-5 py-3">
         <h2
           id="carnet-titre"
           class="ds-heading text-2xl"

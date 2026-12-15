@@ -54,16 +54,32 @@ test.describe('écosystème', () => {
     await expect(page.getByRole('img', { name: /Terrarium/ })).toBeVisible()
   })
 
-  test('la scène jardin d’accueil réagit au clavier et respecte reduced-motion', async ({ browser }) => {
+  test('la prairie peint aussi la colonne centrale, pas seulement les marges', async ({ page }) => {
+    await page.goto('/')
+    await page.waitForTimeout(3500)
+    const painted = await page.evaluate(() => {
+      const c = document.querySelector<HTMLCanvasElement>('canvas.living-layer')!
+      const ctx = c.getContext('2d')!
+      const bands = [[0.3, 0.7], [0.1, 0.9]] as const
+      const band = c.width > 900 ? bands[0] : bands[1]
+      const x0 = Math.floor(c.width * band[0])
+      const data = ctx.getImageData(x0, 0, Math.floor(c.width * band[1]) - x0, c.height).data
+      for (let i = 3; i < data.length; i += 4) if (data[i]! > 0) return true
+      return false
+    })
+    expect(painted).toBe(true)
+  })
+
+  test('l’accueil n’a plus d’encart jardin et la prairie reste statique sous reduced-motion', async ({ browser }) => {
     const context = await browser.newContext({ reducedMotion: 'reduce' })
     const page = await context.newPage()
     await page.goto('/')
-    await expect(page.getByRole('img', { name: /Scène de jardin vu du dessus/ })).toBeVisible()
-    await expect(page.getByText('Image fixe')).toBeVisible()
+    await expect(page.locator('.garden-panel, .garden-stage, .garden-fallback')).toHaveCount(0)
+    await expect(page.getByRole('img', { name: /Scène de jardin/ })).toHaveCount(0)
+    await expect(page.locator('canvas.living-layer')).toBeHidden()
+    const background = await page.evaluate(() => getComputedStyle(document.documentElement).backgroundImage)
+    expect(background).toMatch(/gradient/)
     await expect(page.getByRole('link', { name: 'Voir le CV' })).toBeVisible()
-    await page.getByRole('button', { name: 'Papillon' }).focus()
-    await page.keyboard.press('Enter')
-    await expect(page.getByText('Le papillon change de cap.')).toBeAttached()
     await context.close()
   })
 

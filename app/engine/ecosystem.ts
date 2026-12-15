@@ -17,8 +17,8 @@ export interface EcosystemOptions {
   maxDpr?: number
   /** Agrandissement du rendu (le monde est réduit d'autant). */
   zoom?: number
-  /** Restreint le rendu aux marges hors des zones de contenu. */
-  marginsOnly?: boolean
+  /** Prairie plein écran (herbe, fleurs, buissons, rafales) derrière les cartels de contenu. */
+  meadow?: boolean
 }
 
 export interface EcosystemController {
@@ -62,7 +62,7 @@ export function createEcosystem(canvas: HTMLCanvasElement, options: EcosystemOpt
   let preset = createPreset(mode, width, height)
   let director = new Director(world, preset.director)
   const renderer = new Canvas2DRenderer(ctx, options.palette ?? FALLBACK_PALETTE, {
-    marginsOnly: options.marginsOnly,
+    meadow: options.meadow,
   })
 
   function buildWorld(seed: number): World {

@@ -3,7 +3,7 @@ const { identity } = useAppConfig()
 </script>
 
 <template>
-  <footer class="relative z-[1] mt-24 border-t border-line bg-paper">
+  <footer class="relative z-[1] mt-24 border-t border-line bg-paper ds-raised">
     <div class="mx-auto grid max-w-6xl gap-10 px-5 py-12 sm:px-8 md:grid-cols-[2fr_1fr_1fr]">
       <div>
         <p class="ds-heading text-xl">

@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test } from '@playwright/test'
 
-const PAGES = ['/', '/projets', '/projets/garageverse', '/engineering', '/lab', '/contact']
+const PAGES = ['/', '/projets', '/projets/garageverse', '/engineering', '/lab', '/contact', '/cv']
 
 for (const scheme of ['light', 'dark'] as const) {
   test.describe(`accessibilité (${scheme})`, () => {

@@ -4,7 +4,7 @@ import { trajectory } from '~/utils/timeline'
 
 <template>
   <ol
-    class="grid gap-px overflow-hidden rounded-[var(--ds-radius)] border border-line bg-line sm:grid-cols-2 lg:grid-cols-4"
+    class="grid gap-px overflow-hidden rounded-[var(--ds-radius)] border border-line bg-line p-0 sm:grid-cols-2 lg:grid-cols-4"
     data-living-obstacle
   >
     <li

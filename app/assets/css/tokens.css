@@ -4,7 +4,7 @@
   --ds-font-text: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
   --ds-font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", monospace;
 
-  /* Papier clair (jour) */
+  /* Papier clair (jour) : surface des cartels de lecture */
   --ds-paper: #faf8f2;
   --ds-paper-2: #f0ebe0;
   --ds-ink: #1d2720;
@@ -16,6 +16,17 @@
   --ds-signal: #b5472a;
   --ds-signal-soft: #f4dfd6;
   --ds-sage: #6e8f67;
+
+  /* Prairie (fond de page) : le texte n'y est jamais posé directement, il repose sur des cartels --ds-paper. */
+  --meadow-1: #a8cf76;
+  --meadow-2: #8fbd5f;
+  --meadow-3: #77a84c;
+  --meadow-4: #5e8f3d;
+  --meadow-clearing: #c4df98;
+  --meadow-shadow: #2f5a2b;
+  --ds-cartel-shadow:
+    0 1px 0 color-mix(in srgb, var(--meadow-shadow) 18%, transparent),
+    0 10px 24px -10px color-mix(in srgb, var(--meadow-shadow) 55%, transparent);
 
   /* Palette jardin (référence Slidelish, aplats francs) */
   --garden-soil: #e8dfca;
@@ -61,6 +72,14 @@
   --ds-signal: #ea9274;
   --ds-signal-soft: #3b241c;
   --ds-sage: #5c8265;
+
+  /* Prairie nocturne apaisée : verts profonds, sans néon. */
+  --meadow-1: #22402a;
+  --meadow-2: #1b3322;
+  --meadow-3: #15291b;
+  --meadow-4: #102015;
+  --meadow-clearing: #2a4930;
+  --meadow-shadow: #030704;
 
   /* Jardin nocturne apaisé */
   --garden-soil: #222b23;

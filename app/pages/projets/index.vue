@@ -125,7 +125,7 @@ function update(key: string, value: string) {
     </form>
 
     <p
-      class="mb-6 flex flex-wrap items-center gap-4 text-sm text-ink-2"
+      class="ds-cartel mb-6 flex w-fit max-w-full flex-wrap items-center gap-4 px-4 py-2 text-sm text-ink-2"
       aria-live="polite"
     >
       <span>{{ visible.length }} projet{{ visible.length > 1 ? 's' : '' }}</span>
@@ -155,7 +155,7 @@ function update(key: string, value: string) {
     </ul>
     <p
       v-else
-      class="text-ink-2"
+      class="ds-cartel w-fit max-w-full text-ink-2"
     >
       Aucun projet ne correspond à ces filtres.
     </p>

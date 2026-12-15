@@ -7,6 +7,10 @@ export interface Palette {
   factionB: string
   rare: string
   paper: string
+  /** Clairière de la prairie : traits de vent. */
+  meadowLight: string
+  /** Creux de la prairie : ombres des buissons. */
+  meadowDeep: string
   soil: string
   soil2: string
   bush1: string
@@ -39,6 +43,8 @@ export const FALLBACK_PALETTE: Palette = {
   factionB: '#b5472a',
   rare: '#8c6310',
   paper: '#faf8f2',
+  meadowLight: '#c4df98',
+  meadowDeep: '#5e8f3d',
   soil: '#e8dfca',
   soil2: '#d8cbb0',
   bush1: '#2e8d46',
@@ -75,6 +81,8 @@ export function readPalette(element: Element): Palette {
     factionB: read('--ds-faction-b', FALLBACK_PALETTE.factionB),
     rare: read('--ds-rare', FALLBACK_PALETTE.rare),
     paper: read('--ds-paper', FALLBACK_PALETTE.paper),
+    meadowLight: read('--meadow-clearing', FALLBACK_PALETTE.meadowLight),
+    meadowDeep: read('--meadow-4', FALLBACK_PALETTE.meadowDeep),
     soil: read('--garden-soil', FALLBACK_PALETTE.soil),
     soil2: read('--garden-soil-2', FALLBACK_PALETTE.soil2),
     bush1: read('--garden-bush-1', FALLBACK_PALETTE.bush1),

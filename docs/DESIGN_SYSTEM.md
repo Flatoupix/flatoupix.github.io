@@ -2,7 +2,10 @@
 
 ## Intention
 
-Le portrait occupe le premier plan sur l’accueil. Les reliefs, la grille en perspective et le soleil strié donnent une tonalité synthwave à la composition. Les pages de lecture reprennent la palette et les repères obliques. Les couleurs vives restent réservées aux détails et aux actions.
+Tout le site est une prairie vue du dessus, dans l’esprit de la référence Slidelish (`garden-assets/reference-slidelish.png`) :
+nuances de verts naturels, clairières plus claires, touffes d’herbe, buissons fleuris et rafales de vent.
+Le contenu repose sur des cartels de papier posés sur l’herbe. Aucun texte n’est posé directement sur la prairie.
+Le portrait occupe le premier plan de l’accueil, seul, dans son propre cadre.
 
 ## Tokens
 
@@ -11,23 +14,40 @@ via `@theme inline`, ils suivent donc automatiquement le thème.
 
 ### Couleurs
 
-| Token | Clair | Sombre | Usage |
+#### Prairie (fond de page)
+
+| Token | Clair | Nuit | Usage |
 | --- | --- | --- | --- |
-| `--ds-paper` | `#faf9fc` | `#101123` | Fond |
-| `--ds-paper-2` | `#efedf6` | `#1b1c33` | Fond secondaire, survol |
-| `--ds-ink` | `#17172f` | `#f8f5ff` | Texte principal |
-| `--ds-ink-2` | `#45445e` | `#cbc9df` | Texte courant |
-| `--ds-ink-3` | `#65637c` | `#a5a3c2` | Étiquettes, métadonnées |
-| `--ds-line` | `#dbd9e7` | `#363750` | Filets, bordures |
-| `--ds-accent` | `#08697b` | `#66e4ea` | Liens, statut, faction A |
-| `--ds-signal` | `#ae285e` | `#ff91bb` | IA, faction B |
-| `--ds-rare` | `#a26705` | `#ffc265` | Spécimen rare |
-| `--ds-flare` | `#ed487c` | `#ff6599` | Ponctuation décorative |
-| `--ds-horizon` | `#7353c6` | `#b49bff` | Grille et contours |
+| `--meadow-1` | `#a8cf76` | `#22402a` | Herbe claire, haut de page |
+| `--meadow-2` | `#8fbd5f` | `#1b3322` | Herbe de base (`background-color` de `html`) |
+| `--meadow-3` | `#77a84c` | `#15291b` | Herbe plus dense, bas de page |
+| `--meadow-4` | `#5e8f3d` | `#102015` | Creux, ombre des buissons dans le canvas |
+| `--meadow-clearing` | `#c4df98` | `#2a4930` | Clairières, traits de vent |
+| `--meadow-shadow` | `#2f5a2b` | `#030704` | Teinte de l’ombre portée des cartels |
 
-Le dégradé `--ds-sunset` est utilisé pour les trois bandes obliques et le bouton du CV. Ce bouton conserve un texte foncé dans les deux thèmes.
+La prairie est dessinée en CSS sur `html` (`main.css`) : dégradé linéaire de fond, clairières et creux en
+dégradés radiaux, semis de petites fleurs en motif répété. Elle reste donc visible quand l’écosystème est arrêté
+ou que le système demande moins d’animations. La nuit garde des verts profonds et désaturés, sans néon.
 
-Contrastes vérifiés par axe-core (WCAG 2.2 AA) dans les deux thèmes.
+#### Cartels et texte
+
+| Token | Clair | Nuit | Usage |
+| --- | --- | --- | --- |
+| `--ds-paper` | `#faf8f2` | `#131815` | Surface des cartels de lecture |
+| `--ds-paper-2` | `#f0ebe0` | `#1c231e` | Surface secondaire, survol |
+| `--ds-ink` | `#1d2720` | `#eef1e8` | Texte principal |
+| `--ds-ink-2` | `#424e45` | `#c3ccc0` | Texte courant |
+| `--ds-ink-3` | `#5c685d` | `#93a091` | Étiquettes, métadonnées |
+| `--ds-line` | `#dbd5c5` | `#2d3830` | Filets, bordures |
+| `--ds-accent` | `#256b41` | `#84c998` | Liens, statut, faction A |
+| `--ds-signal` | `#b5472a` | `#ea9274` | IA, faction B |
+| `--ds-rare` | `#8c6310` | `#e3bd66` | Spécimen rare |
+| `--ds-cartel-shadow` | ombre verte | ombre sombre | Ombre portée des cartels |
+
+Les couleurs de la flore et de la faune (`--garden-*`) reprennent la palette Slidelish, adoucie la nuit.
+
+Le texte est toujours posé sur `--ds-paper` (ou `--ds-paper-2`), jamais sur la prairie : les contrastes texte/surface
+restent ceux vérifiés par axe-core (WCAG 2.2 AA) dans les deux thèmes, y compris sur `/cv`.
 
 ### Typographie
 
@@ -43,8 +63,12 @@ Polices auto-hébergées (Fontsource), sous-ensembles latin et latin étendu.
 ### Formes
 
 - Rayon des cartes `--ds-radius: 12px`.
-- Surfaces : `.ds-surface` (fond opaque + filet). Elles garantissent la lisibilité devant l'écosystème.
-- Mesure de lecture : `.ds-prose`, 68 caractères.
+- Cartels : `.ds-cartel` et tout bloc `[data-living-obstacle]` reçoivent un papier opaque uni, le rayon `--ds-radius`,
+  l’ombre `--ds-cartel-shadow` et une marge intérieure (un utilitaire `p-*` l’emporte au besoin). L’en-tête, le pied de page,
+  `.ds-prose`, la feuille `.cv-sheet` et le fil d’Ariane des fiches projets sont aussi des cartels.
+- Surfaces : `.ds-surface` (fond opaque + filet) pour les cartes et les panneaux. Elles garantissent la lisibilité devant l'écosystème.
+- Mesure de lecture : `.ds-prose`, 68 caractères, sur son propre cartel.
+- À l’impression, `/cv` revient sur fond blanc, sans prairie ni ombre.
 
 ## Composants
 
@@ -59,8 +83,8 @@ Polices auto-hébergées (Fontsource), sous-ensembles latin et latin étendu.
 
 ## Codes visuels de contribution
 
-- **Turquoise (accent)** : travail de Pierre (code personnel, développement visuel, conception produit).
-- **Rose (signal)** : travail de l'IA (assisté, délégué à des agents).
+- **Vert (accent)** : travail de Pierre (code personnel, développement visuel, conception produit).
+- **Terre cuite (signal)** : travail de l'IA (assisté, délégué à des agents).
 - **Neutre** : contribution à préciser.
 
 ## Mouvement
@@ -68,6 +92,9 @@ Polices auto-hébergées (Fontsource), sous-ensembles latin et latin étendu.
 - Les transitions d'interface restent courtes et fonctionnelles.
 - Tout mouvement décoratif s'arrête avec `prefers-reduced-motion`.
 - L'écosystème est la seule animation continue ; il est désactivable depuis l'en-tête.
+- En mode vivant, le canvas `LivingLayer` peint la prairie plein écran derrière les cartels (moteur `app/engine/meadow.ts`,
+  semis déterministe) : touffes, fleurs, buissons fleuris, rafales de vent qui couchent l’herbe puis font ployer les buissons.
+  Arrêté ou sous `prefers-reduced-motion`, seule la prairie CSS statique reste.
 
 ## Contrôle de l'écosystème
 
@@ -76,7 +103,7 @@ Le Lab propose le même réglage sous forme de groupe de boutons radio.
 
 ## Illustration et médias
 
-Le portrait fourni par Pierre est servi en WebP sans métadonnées, en 800 × 1000. Le cadrage circulaire est réalisé en CSS dans `PortraitHorizon.vue`. Le décor SVG reste statique et masqué aux lecteurs d’écran. Le fichier original reste hors du dépôt.
+Le portrait fourni par Pierre est servi en WebP sans métadonnées, en 800 × 1000. Il est posé seul dans un cadre de papier par `PortraitHorizon.vue`, sans encart à côté ; sur mobile, le cadrage devient circulaire en CSS. Le fichier original reste hors du dépôt.
 
 La station en pixel art générée avec ImageGen se charge à la demande dans la section du Lab. Deux tailles WebP de 560 et 960 pixels sont disponibles. La station donne accès au Lab au clavier comme au toucher.
 

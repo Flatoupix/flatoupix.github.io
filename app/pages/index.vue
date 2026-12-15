@@ -45,7 +45,7 @@ const workshops = [
     </section>
 
     <section class="mx-auto max-w-6xl px-5 sm:px-8">
-      <div class="mb-7 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-10" data-living-obstacle>
+      <div class="mb-7 flex flex-wrap items-center justify-between gap-4" data-living-obstacle>
         <h2 class="ds-heading flex items-center gap-3 text-3xl sm:text-4xl">
           <span class="botanical-mark" aria-hidden="true" /> Projets choisis
         </h2>
@@ -61,19 +61,21 @@ const workshops = [
     </section>
 
     <section class="mx-auto mt-24 max-w-6xl px-5 sm:px-8">
-      <h2 class="ds-heading mb-8 text-3xl sm:text-4xl">
-        Trajectoire
-      </h2>
-      <TrajectoryStrip />
-      <p class="mt-5 max-w-2xl text-lg text-ink-2" data-living-obstacle>
-        J’ai commencé par le graphisme en 2009. Aujourd’hui, je travaille sur les composants et les outils
-        qui permettent aux équipes de construire des interfaces cohérentes.
-      </p>
-      <UiArrowLink class="mt-4" to="/parcours">Voir le parcours</UiArrowLink>
+      <div data-living-obstacle>
+        <h2 class="ds-heading mb-8 text-3xl sm:text-4xl">
+          Trajectoire
+        </h2>
+        <TrajectoryStrip />
+        <p class="mt-5 max-w-2xl text-lg text-ink-2">
+          J’ai commencé par le graphisme en 2009. Aujourd’hui, je travaille sur les composants et les outils
+          qui permettent aux équipes de construire des interfaces cohérentes.
+        </p>
+        <UiArrowLink class="mt-4" to="/parcours">Voir le parcours</UiArrowLink>
+      </div>
     </section>
 
     <section class="mx-auto mt-24 max-w-6xl px-5 sm:px-8">
-      <h2 class="ds-heading mb-8 text-3xl sm:text-4xl">
+      <h2 class="ds-heading mb-8 w-fit text-3xl sm:text-4xl" data-living-obstacle>
         Ateliers
       </h2>
       <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -98,9 +100,10 @@ const workshops = [
       <div class="lab grid items-center gap-6 overflow-hidden rounded-2xl border border-line bg-paper p-6 sm:grid-cols-[1.35fr_1fr] sm:p-10" data-living-obstacle>
         <div>
           <p class="ds-label mb-4 flex items-center gap-2.5"><span class="botanical-mark" aria-hidden="true" /> Note de terrain</p>
-          <h2 class="ds-heading text-3xl sm:text-4xl">Un petit jardin habite les marges.</h2>
+          <h2 class="ds-heading text-3xl sm:text-4xl">Tout le site est une prairie.</h2>
           <p class="mt-4 max-w-md text-ink-2">
-            Scarabées, papillons et touffes d’herbe vivent à l’écart du texte grâce au moteur Canvas 2D du site.
+            Herbes, buissons fleuris, scarabées et papillons habitent le fond de chaque page grâce au moteur Canvas 2D
+            du site ; le texte reste posé sur des cartels lisibles.
             Dans le Lab, vous pouvez observer la faune de plus près, suspendre la simulation ou avancer pas à pas.
           </p>
         </div>
@@ -113,10 +116,10 @@ const workshops = [
 <style scoped>
 .hero {
   padding-block: 4rem 3.5rem;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
 }
 h1 {
-  font-size: min(6.2vw, 4.9rem);
+  font-size: min(5.6vw, 4.6rem);
   letter-spacing: -0.021em;
   font-weight: 690;
 }

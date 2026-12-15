@@ -16,7 +16,7 @@ function onKey(event: KeyboardEvent) {
 
 <template>
   <header
-    class="sticky top-0 z-20 border-b border-line bg-paper/90 backdrop-blur supports-[backdrop-filter]:bg-paper/75"
+    class="sticky top-0 z-20 border-b border-line bg-paper ds-raised"
     @keydown="onKey"
   >
     <div class="mx-auto flex max-w-6xl items-center gap-2 px-5 py-4 sm:px-8">

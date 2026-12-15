@@ -64,7 +64,7 @@ async function boot() {
       palette: readPalette(document.documentElement),
       night: isNight(),
       maxFps: 30,
-      marginsOnly: true,
+      meadow: true,
     })
     controller.resize(window.innerWidth, window.innerHeight)
     collectObstacles()

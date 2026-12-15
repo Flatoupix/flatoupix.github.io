@@ -1,6 +1,7 @@
-import { createRng } from '../core/math'
+import { clamp, createRng } from '../core/math'
 import type { Entity, Particle, Resource, Structure } from '../core/types'
 import type { World } from '../core/world'
+import { generateMeadow, gustAt, gustFront, meadowGrid, type MeadowSpot } from '../meadow'
 import {
   drawBee,
   drawBeetleBlue,
@@ -17,35 +18,37 @@ import {
 import type { Palette } from './palette'
 
 export interface RendererOptions {
-  /** Mode marges discrètes : découpe les zones de texte et reste sur les bords. */
-  marginsOnly?: boolean
+  /**
+   * Prairie plein écran derrière le contenu : herbe, fleurs, buissons et rafales sur toute la surface.
+   * Les cartels de lecture, opaques et au-dessus du canvas, masquent le décor sous le texte.
+   */
+  meadow?: boolean
 }
 
-interface SeededMarginSpot {
-  side: 'left' | 'right'
+/** Graine fixe : la prairie garde la même disposition d'une visite à l'autre. */
+const MEADOW_SEED = 2026
+
+interface SeededTuft {
   nx: number
   ny: number
-  kind: 'tuft' | 'flower'
   variant: 0 | 1 | 2
   scale: number
   phase: number
 }
 
-function buildSeededMarginSpots(seed: number): SeededMarginSpot[] {
+function buildSeededTufts(seed: number): SeededTuft[] {
   const rng = createRng(seed)
-  const spots: SeededMarginSpot[] = []
+  const tufts: SeededTuft[] = []
   for (let i = 0; i < 14; i++) {
-    spots.push({
-      side: i % 2 === 0 ? 'left' : 'right',
+    tufts.push({
       nx: 0.16 + rng() * 0.62,
       ny: 0.10 + ((i + 0.5) / 14) * 0.82 + (rng() - 0.5) * 0.04,
-      kind: rng() < 0.62 ? 'tuft' : 'flower',
       variant: (Math.floor(rng() * 3) as 0 | 1 | 2),
       scale: 0.45 + rng() * 0.25,
       phase: rng() * Math.PI * 2,
     })
   }
-  return spots
+  return tufts
 }
 
 /**
@@ -53,16 +56,19 @@ function buildSeededMarginSpots(seed: number): SeededMarginSpot[] {
  * aplats vectoriels francs, silhouettes rondes, touffes stables et faune vivante.
  */
 export class Canvas2DRenderer {
-  private readonly marginSpots = buildSeededMarginSpots(2026)
-  private readonly labTufts = buildSeededMarginSpots(4099)
-  private readonly marginsOnly: boolean
+  private readonly labTufts = buildSeededTufts(4099)
+  private readonly meadow: boolean
+  private meadowSpots: MeadowSpot[] = []
+  private meadowGridKey = ''
+  private shadedFor: Palette | null = null
+  private shadedPalette: Palette | null = null
 
   constructor(
     private readonly ctx: CanvasRenderingContext2D,
     public palette: Palette,
     options: RendererOptions = {},
   ) {
-    this.marginsOnly = options.marginsOnly ?? false
+    this.meadow = options.meadow ?? false
   }
 
   render(world: World, dpr: number): void {
@@ -71,35 +77,8 @@ export class Canvas2DRenderer {
     ctx.clearRect(0, 0, world.width, world.height)
 
     ctx.save()
-    if (this.marginsOnly) {
-      const contentWidth = Math.min(world.width, 1152)
-      const gutter = (world.width - contentWidth) / 2
-      ctx.beginPath()
-      if (gutter >= 44) {
-        // Sur grand écran : restreint strictement aux deux gouttières latérales hors colonne de contenu.
-        ctx.rect(0, 72, gutter - 8, Math.max(0, world.height - 72))
-        ctx.rect(world.width - gutter + 8, 72, gutter - 8, Math.max(0, world.height - 72))
-      }
-      else {
-        // Sur petit écran : rien derrière le texte ; uniquement les bords extérieurs de 16 px.
-        ctx.rect(0, 72, 16, Math.max(0, world.height - 72))
-        ctx.rect(world.width - 16, 72, 16, Math.max(0, world.height - 72))
-      }
-      ctx.clip()
-
-      if (gutter >= 44 && world.obstacles.length > 0) {
-        ctx.beginPath()
-        ctx.rect(0, 0, world.width, world.height)
-        for (const r of world.obstacles) {
-          const pad = 10
-          ctx.rect(r.x - pad, r.y - pad, r.w + pad * 2, r.h + pad * 2)
-        }
-        ctx.clip('evenodd')
-      }
-    }
-
-    if (this.marginsOnly) {
-      this.drawMarginFlora(world)
+    if (this.meadow) {
+      this.drawMeadow(world)
     }
     else {
       this.drawTerrariumGround(world)
@@ -112,39 +91,80 @@ export class Canvas2DRenderer {
     ctx.restore()
   }
 
-  private drawMarginFlora(world: World): void {
-    // Repère la largeur utile de la colonne centrale pour ne placer la flore que dans les gouttières.
-    const contentWidth = Math.min(world.width, 1152)
-    const gutter = (world.width - contentWidth) / 2
-    const gustWave = Math.max(0, Math.sin(world.time * 0.45)) ** 4
-
-    if (gutter < 44) {
-      // Sur mobile : deux brins discrets tout au bord bas, hors de la zone de texte (padding 20 px).
-      const bend = Math.sin(world.time * 1.4) * 0.12 + gustWave * 0.45
-      drawGrassTuft(this.ctx, 0, 8, world.height - 8, 0.36, bend, this.palette)
-      drawGrassTuft(this.ctx, 2, world.width - 8, world.height - 8, 0.36, bend, this.palette)
-      return
+  /** Palette des buissons de prairie : leur ombre portée est un vert profond plutôt qu'un sol clair. */
+  private meadowPalette(): Palette {
+    if (this.shadedFor !== this.palette || !this.shadedPalette) {
+      this.shadedFor = this.palette
+      this.shadedPalette = { ...this.palette, soil2: this.palette.meadowDeep }
     }
+    return this.shadedPalette
+  }
 
-    for (const spot of this.marginSpots) {
-      const x = spot.side === 'left'
-        ? Math.max(14, gutter * spot.nx)
-        : Math.min(world.width - 14, world.width - gutter * spot.nx)
+  private drawMeadow(world: World): void {
+    const { ctx } = this
+    const { columns, rows } = meadowGrid(world.width, world.height)
+    const key = `${columns}x${rows}`
+    if (key !== this.meadowGridKey) {
+      this.meadowSpots = generateMeadow(MEADOW_SEED, columns, rows)
+      this.meadowGridKey = key
+    }
+    const p = this.palette
+    const shaded = this.meadowPalette()
+    // Plantes un peu plus petites sur mobile, pour garder de l'air entre les cartels.
+    const unit = clamp(world.width / 1100, 0.62, 1)
+    const t = world.time
+    const flowerColors = [
+      [p.flowerYellow, p.flowerCoral],
+      [p.flowerPink, p.flowerYellow],
+      [p.flowerCream, p.flowerCoral],
+      [p.flowerBlue, p.flowerYellow],
+    ] as const
+
+    for (const spot of this.meadowSpots) {
+      const x = spot.nx * world.width
       const y = spot.ny * world.height
+      const gust = gustAt(x, world.width, t)
       if (spot.kind === 'tuft') {
-        const bend = Math.sin(world.time * 1.4 + spot.phase) * 0.12 + gustWave * 0.55
-        drawGrassTuft(this.ctx, spot.variant, x, y, spot.scale, bend, this.palette)
+        const bend = Math.sin(t * 1.4 + spot.phase) * 0.1 + gust * 0.85
+        drawGrassTuft(ctx, spot.variant, x, y, spot.scale * unit * 0.9, bend, p)
+      }
+      else if (spot.kind === 'flower') {
+        const [petal, center] = flowerColors[Math.floor(spot.phase) % flowerColors.length]!
+        const r = (5 + spot.scale * 3) * unit
+        drawFlower(ctx, x + gust * 2.5, y, r, spot.variant === 0 ? 8 : 5, petal, center, spot.phase + gust * 0.5)
+        if (spot.variant === 2) drawFlower(ctx, x + 13 * unit + gust * 2.5, y + 9 * unit, r * 0.75, 5, petal, center, spot.phase)
       }
       else {
-        const color = spot.variant === 0
-          ? this.palette.flowerYellow
-          : spot.variant === 1
-            ? this.palette.flowerPink
-            : this.palette.flowerBlue
-        const center = spot.variant === 0 ? this.palette.flowerPinkSoft : this.palette.flowerYellow
-        drawFlower(this.ctx, x, y, 4.6 + spot.scale * 3.5, spot.variant === 0 ? 8 : 5, color, center, spot.phase)
+        // Le buisson ploie d'abord, la grappe de fleurs suit avec un léger retard.
+        const sway = Math.sin(t * 1.1 + spot.phase) * 0.8 + gust * 5
+        const scale = 0.42 * spot.scale * unit
+        drawBush(ctx, spot.bush, x, y, scale, sway, sway * 0.15, shaded)
+        if (spot.flowers) drawFlowerCluster(ctx, spot.flowers, x, y, scale, sway * 1.25, sway * 0.18, shaded)
       }
     }
+    this.drawWind(world)
+  }
+
+  /** Rafale visible : quelques traits clairs portés par le front de vent. */
+  private drawWind(world: World): void {
+    const { ctx } = this
+    const front = gustFront(world.width, world.time)
+    ctx.save()
+    ctx.strokeStyle = this.palette.meadowLight
+    ctx.lineCap = 'round'
+    ctx.lineWidth = 2
+    const lines = 7
+    for (let i = 0; i < lines; i++) {
+      const y = ((i + 0.5) / lines) * world.height + Math.sin(world.time * 0.8 + i * 1.7) * 18
+      const x = front - 40 + ((i * 53) % 120) - 60
+      const length = 70 + ((i * 37) % 60)
+      ctx.globalAlpha = 0.5
+      ctx.beginPath()
+      ctx.moveTo(x - length, y)
+      ctx.quadraticCurveTo(x - length * 0.4, y - 7, x, y - 2)
+      ctx.stroke()
+    }
+    ctx.restore()
   }
 
   private drawTerrariumGround(world: World): void {
@@ -163,7 +183,7 @@ export class Canvas2DRenderer {
   private structure(s: Structure, time: number): void {
     // Chaque structure est un petit buisson qui s'étoffe et fleurit du niveau 1 à 5.
     const kind = s.faction === 1 ? 'round' : s.faction === 2 ? 'spread' : 'star'
-    const baseScale = (this.marginsOnly ? 0.24 : 0.30) + s.level * 0.055
+    const baseScale = (this.meadow ? 0.27 : 0.30) + s.level * 0.055
     const sway = Math.sin(time * 1.4 + s.id) * 1.2
     drawBush(this.ctx, kind, s.pos.x, s.pos.y, baseScale, sway, Math.abs(sway) * 0.12, this.palette)
     if (s.level >= 2) {
@@ -174,7 +194,7 @@ export class Canvas2DRenderer {
 
   private resource(r: Resource): void {
     // Graine / petite fleur sauvage à butiner
-    const radius = (this.marginsOnly ? 3.2 : 3.8) + r.amount * 0.5
+    const radius = (this.meadow ? 3.5 : 3.8) + r.amount * 0.5
     drawFlower(
       this.ctx,
       r.pos.x,
@@ -190,12 +210,12 @@ export class Canvas2DRenderer {
   private entity(e: Entity): void {
     const { ctx } = this
     const angle = Math.atan2(e.vel.y, e.vel.x)
-    const unit = this.marginsOnly ? 0.56 : 0.78
+    const unit = this.meadow ? 0.7 : 0.78
     const speed = Math.hypot(e.vel.x, e.vel.y)
     const walkPhase = e.mode === 'sleep' ? 0 : e.age * (6 + speed * 0.18)
 
     ctx.save()
-    ctx.globalAlpha = e.mode === 'sleep' ? 0.5 : (this.marginsOnly ? 0.88 : 0.96)
+    ctx.globalAlpha = e.mode === 'sleep' ? 0.5 : 0.96
 
     switch (e.species.shape) {
       case 'scout': {

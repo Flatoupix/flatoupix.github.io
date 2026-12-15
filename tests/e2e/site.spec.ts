@@ -32,6 +32,25 @@ test.describe('navigation', () => {
     expect(response?.status()).toBe(404)
   })
 
+  for (const scheme of ['light', 'dark'] as const) {
+    test(`le fond est une prairie verte nuancée (${scheme})`, async ({ page }) => {
+      await page.emulateMedia({ colorScheme: scheme, reducedMotion: 'reduce' })
+      for (const route of ['/', '/projets/garageverse', '/cv']) {
+        await page.goto(route)
+        const { color, image } = await page.evaluate(() => {
+          const style = getComputedStyle(document.documentElement)
+          return { color: style.backgroundColor, image: style.backgroundImage }
+        })
+        const [r, g, b] = (color.match(/\d+(\.\d+)?/g) ?? []).map(Number) as [number, number, number]
+        // Le vert domine : ni papier blanc/crème, ni gris.
+        expect(g, `${route} ${color}`).toBeGreaterThan(r)
+        expect(g, `${route} ${color}`).toBeGreaterThan(b)
+        expect(g - Math.min(r, b), `${route} ${color}`).toBeGreaterThanOrEqual(20)
+        expect(image, route).toMatch(/gradient/)
+      }
+    })
+  }
+
   test('aucun débordement horizontal', async ({ page }) => {
     for (const route of [...ROUTES, '/projets/orchestrator', '/projets/super-potatoes-extractor', '/cv']) {
       await page.goto(route)

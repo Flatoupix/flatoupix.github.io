@@ -187,6 +187,15 @@ function print() {
 </template>
 
 <style>
+/* À l'écran, la feuille du CV est un cartel posé sur la prairie. */
+.cv-sheet {
+  width: calc(100% - 1.5rem);
+  margin-block: 1.5rem;
+  background: var(--ds-paper);
+  border-radius: var(--ds-radius);
+  box-shadow: var(--ds-cartel-shadow);
+}
+
 @media print {
   @page {
     size: A4;
@@ -208,8 +217,13 @@ function print() {
     display: none !important;
   }
   .cv-sheet {
+    width: auto;
     max-width: none;
+    margin: 0;
     padding: 0;
+    background: none;
+    border-radius: 0;
+    box-shadow: none;
   }
   .cv-sheet a {
     color: inherit;
