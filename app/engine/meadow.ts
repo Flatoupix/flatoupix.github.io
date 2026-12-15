@@ -106,7 +106,7 @@ export function glowFrame(seed: number, world: Pick<World, 'width' | 'height' | 
   const { width, height, obstacles } = world
   const t = reducedMotion ? 0 : world.time
   const rng = createRng(seed)
-  const count = clamp(Math.round(width * height / 30000), 12, 42)
+  const count = clamp(Math.round(width * height / 20000), 16, 64)
   for (let i = 0; i < count; i++) {
     const ground = i % 3 === 2
     const edge = i < 6
@@ -117,13 +117,13 @@ export function glowFrame(seed: number, world: Pick<World, 'width' | 'height' | 
       + (ground ? 0 : drift * (Math.sin(t * 0.46 + phase) + 0.3 * Math.cos(t + phase)))
     const y = (edge ? (0.22 + i * 0.14) * height : rng() * height)
       + (ground ? 0 : 11 * Math.cos(t * 0.63 + phase) + 4 * Math.sin(t * 1.1 + phase))
-    const radius = ground ? 8 : 13
+    const radius = ground ? 14 : 26
     let clearance = Math.min(x, width - x, y, height - y)
     for (const r of obstacles) {
       clearance = Math.min(clearance, Math.max(r.x - x, x - r.x - r.w, r.y - y, y - r.y - r.h))
     }
     if (clearance <= 3) continue
-    const pulse = ground ? 0.62 + 0.24 * Math.sin(beat) : (0.5 + 0.5 * Math.sin(beat)) ** 2
+    const pulse = ground ? 0.62 + 0.24 * Math.sin(beat) : 0.2 + 0.8 * (0.5 + 0.5 * Math.sin(beat)) ** 2
     lights.push({ x, y, ground, phase, radius, intensity: pulse * Math.min(1, (clearance - 3) / 6) })
   }
   return lights

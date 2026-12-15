@@ -9,7 +9,7 @@ describe('lueurs de la prairie', () => {
     const lights = glowFrame(2026, world, true)
     expect(lights.some(l => l.ground)).toBe(true)
     expect(lights.some(l => !l.ground)).toBe(true)
-    expect(glowFrame(2026, { ...world, width: 4000 }, true).length).toBeLessThanOrEqual(42)
+    expect(glowFrame(2026, { ...world, width: 4000 }, true).length).toBeLessThanOrEqual(64)
     expect(glowFrame(2026, world, false)).toEqual([])
   })
 

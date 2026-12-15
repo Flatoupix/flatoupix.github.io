@@ -146,19 +146,20 @@ export class Canvas2DRenderer {
     this.drawWind(world)
     if (p.dark) {
       ctx.save()
+      ctx.globalCompositeOperation = 'lighter'
       for (const light of glowFrame(MEADOW_SEED, world, p.dark, this.options.reducedMotion)) {
         const { x, y, radius, ground, intensity } = light
         const color = ground ? p.glowworm : p.firefly
         const halo = ctx.createRadialGradient(x, y, 0, x, y, radius)
         halo.addColorStop(0, color)
         halo.addColorStop(1, 'transparent')
-        ctx.globalAlpha = intensity * 0.32
+        ctx.globalAlpha = intensity * 0.6
         ctx.fillStyle = halo
         ctx.fillRect(x - radius, y - radius, radius * 2, radius * 2)
         ctx.globalAlpha = intensity
         ctx.fillStyle = color
         ctx.beginPath()
-        ctx.ellipse(x, y, 2, ground ? 1 : 2, 0, 0, Math.PI * 2)
+        ctx.ellipse(x, y, ground ? 2.5 : 3, ground ? 1.5 : 3, 0, 0, Math.PI * 2)
         ctx.fill()
       }
       ctx.restore()
