@@ -6,7 +6,7 @@ const label = computed(() => (theme.value === 'dark' ? 'Passer au thème clair' 
 <template>
   <button
     type="button"
-    class="grid size-9 place-items-center rounded text-ink-2 hover:bg-paper-2 hover:text-ink"
+    class="grid size-11 shrink-0 place-items-center rounded text-ink-2 hover:bg-paper-2 hover:text-ink"
     :aria-label="label"
     :title="label"
     @click="toggle"

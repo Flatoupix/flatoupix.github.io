@@ -1,5 +1,7 @@
 /* Les composants et le moteur Canvas du jardin partagent cette palette. */
 :root {
+  --garden-firefly: #e2f995;
+  --garden-glowworm: #b6efaf;
   --ds-font-display: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
   --ds-font-text: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
   --ds-font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", monospace;

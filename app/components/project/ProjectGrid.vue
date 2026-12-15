@@ -12,7 +12,7 @@ defineProps<{ projects: ProjectSummary[], heading?: string }>()
   >
     <h2
       v-if="heading"
-      class="ds-cartel ds-heading mb-6 w-fit max-w-full px-5 py-3 text-2xl"
+      class="ds-flag ds-heading mb-6 text-2xl"
     >
       {{ heading }}
     </h2>

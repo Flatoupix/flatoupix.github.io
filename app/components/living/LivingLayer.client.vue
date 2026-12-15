@@ -6,7 +6,7 @@ import type { EcosystemController } from '~/engine/ecosystem'
  * pour la souris. Le moteur est chargé à la demande, après l'affichage.
  */
 const canvas = ref<HTMLCanvasElement | null>(null)
-const { mode, init } = useLivingSettings()
+const { mode, reducedMotion, init } = useLivingSettings()
 const log = useObservationLog()
 const route = useRoute()
 const announcement = ref('')
@@ -63,6 +63,7 @@ async function boot() {
       mode: mode.value === 'calm' ? 'calm' : 'alive',
       palette: readPalette(document.documentElement),
       night: isNight(),
+      reducedMotion: reducedMotion.value,
       maxFps: 30,
       meadow: true,
     })
@@ -153,6 +154,12 @@ onMounted(() => {
   init()
   log.load()
   if (mode.value !== 'off') whenIdle(boot)
+})
+
+watch(reducedMotion, () => {
+  if (!controller) return
+  teardown()
+  if (mode.value !== 'off') boot()
 })
 
 watch(mode, (next) => {

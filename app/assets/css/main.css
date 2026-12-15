@@ -120,7 +120,42 @@
     padding: clamp(1rem, 3.2vw, 1.75rem);
   }
 
-  /* Bandeaux pleine largeur (en-tête, pied de page) : même ombre que les cartels. */
+  :where(h1, h2, h3, .ds-heading) {
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+  }
+
+  :where(p, .ds-tag-card span) {
+    text-wrap: pretty;
+  }
+
+  .ds-flag {
+    width: fit-content;
+    max-width: 100%;
+    padding: .35em 1.15em .35em .6em;
+    background: var(--ds-paper);
+    border-left: .18em solid var(--ds-accent);
+    clip-path: polygon(0 0, 100% 0, calc(100% - .45em) 50%, 100% 100%, 0 100%);
+    rotate: -.65deg;
+  }
+
+  .ds-tag-card {
+    rotate: -.65deg;
+    overflow-wrap: anywhere;
+  }
+  li:nth-child(3n + 2) > .ds-tag-card {
+    rotate: .75deg;
+    translate: 0 4px;
+  }
+  li:nth-child(3n) > .ds-tag-card {
+    rotate: -.25deg;
+    translate: 0 1px;
+  }
+
+  .ds-tilt { rotate: -.32deg; }
+  .ds-tilt-back { rotate: .36deg; }
+
+  /* En-tête pleine largeur. */
   .ds-raised {
     box-shadow: var(--ds-cartel-shadow);
   }

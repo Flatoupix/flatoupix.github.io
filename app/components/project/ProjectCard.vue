@@ -7,10 +7,10 @@ const humanModes = computed(() => props.project.contribution.filter(c => c !== '
 
 <template>
   <article
-    class="group relative flex h-full overflow-hidden flex-col ds-surface rounded-[var(--ds-radius)] p-5 transition-colors hover:border-ink-3"
+    class="group relative flex h-full overflow-hidden flex-col ds-tag-card border border-line p-5 motion-safe:transition-colors hover:border-ink-3"
     data-living-obstacle
   >
-    <div v-if="project.image" class="-mx-5 -mt-5 mb-5 aspect-video overflow-hidden bg-paper-2">
+    <div v-if="project.image" class="-mx-3 -mt-3 mb-5 aspect-video overflow-hidden rounded-[calc(var(--ds-radius)-0.5rem)] bg-paper-2">
       <img :src="project.image" alt="" loading="lazy" class="h-full w-full object-cover motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-105" :class="{ garage: project.path === '/projets/garageverse' }">
     </div>
     <div class="mb-4 flex flex-wrap items-start justify-between gap-3">

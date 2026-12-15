@@ -4,7 +4,7 @@
 
 Tout le site est une prairie vue du dessus, dans l’esprit de la référence Slidelish (`garden-assets/reference-slidelish.png`) :
 nuances de verts naturels, clairières plus claires, touffes d’herbe, buissons fleuris et rafales de vent.
-Le contenu repose sur des cartels de papier posés sur l’herbe. Aucun texte n’est posé directement sur la prairie.
+Le contenu repose sur des cartels de papier posés sur l’herbe. Les titres autonomes sont découpés en fanions de papier opaque pour préserver le contraste sur l’herbe.
 Le portrait occupe le premier plan de l’accueil, seul, dans son propre cadre.
 
 ## Tokens
@@ -62,6 +62,10 @@ Polices auto-hébergées (Fontsource), sous-ensembles latin et latin étendu.
 
 ### Formes
 
+- Les fanions `.ds-flag` portent les titres sans ombre. Sur l’accueil, Trajectoire partage le papier de ses étapes.
+- Les cartes et ateliers alternent des rotations de −0,65° à +0,75° et des décalages de 0 à 4 px. Leurs images à 8 px du bord ont un rayon intérieur de 4 px.
+- Sur mobile, une marge de 28 px laisse voir l’herbe. Le pied de page est un cartel centré limité à 68 rem.
+- Les boutons de l’en-tête offrent au moins 44 × 44 px. Les titres utilisent `text-wrap: balance`, les textes courts `text-wrap: pretty`.
 - Rayon des cartes `--ds-radius: 12px`.
 - Cartels : `.ds-cartel` et tout bloc `[data-living-obstacle]` reçoivent un papier opaque uni, le rayon `--ds-radius`,
   l’ombre `--ds-cartel-shadow` et une marge intérieure (un utilitaire `p-*` l’emporte au besoin). L’en-tête, le pied de page,
@@ -94,7 +98,8 @@ Polices auto-hébergées (Fontsource), sous-ensembles latin et latin étendu.
 - L'écosystème est la seule animation continue ; il est désactivable depuis l'en-tête.
 - En mode vivant, le canvas `LivingLayer` peint la prairie plein écran derrière les cartels (moteur `app/engine/meadow.ts`,
   semis déterministe) : touffes, fleurs, buissons fleuris, rafales de vent qui couchent l’herbe puis font ployer les buissons.
-  Arrêté ou sous `prefers-reduced-motion`, seule la prairie CSS statique reste.
+  En thème sombre, les lucioles jaune-vert (`--garden-firefly`) remplacent les papillons et abeilles. Leur vol lent et leurs pulsations sont déphasés. Les vers luisants vert pâle (`--garden-glowworm`) pulsent plus lentement au sol. Les halos radiaux s’estompent près des obstacles.
+  À l’arrêt, seule la prairie CSS reste visible. Sous `prefers-reduced-motion`, le vivant démarre arrêté et les lueurs restent figées en cas de réactivation.
 
 ## Contrôle de l'écosystème
 

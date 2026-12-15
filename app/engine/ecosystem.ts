@@ -13,6 +13,7 @@ export interface EcosystemOptions {
   maxFps?: number
   palette?: Palette
   night?: boolean
+  reducedMotion?: boolean
   /** Plafond du devicePixelRatio, pour limiter le coût GPU. */
   maxDpr?: number
   /** Agrandissement du rendu (le monde est réduit d'autant). */
@@ -63,6 +64,7 @@ export function createEcosystem(canvas: HTMLCanvasElement, options: EcosystemOpt
   let director = new Director(world, preset.director)
   const renderer = new Canvas2DRenderer(ctx, options.palette ?? FALLBACK_PALETTE, {
     meadow: options.meadow,
+    reducedMotion: options.reducedMotion,
   })
 
   function buildWorld(seed: number): World {
@@ -104,7 +106,9 @@ export function createEcosystem(canvas: HTMLCanvasElement, options: EcosystemOpt
     get running() {
       return loop.running
     },
-    start: () => loop.start(),
+    start() {
+      if (!options.reducedMotion) loop.start()
+    },
     stop: () => loop.stop(),
     destroy() {
       loop.stop()
@@ -119,7 +123,10 @@ export function createEcosystem(canvas: HTMLCanvasElement, options: EcosystemOpt
       applySize()
       renderer.render(world, dpr * zoom)
     },
-    setObstacles: rects => world.setObstacles(zoom === 1 ? rects : rects.map(r => ({ x: r.x / zoom, y: r.y / zoom, w: r.w / zoom, h: r.h / zoom }))),
+    setObstacles(rects) {
+      world.setObstacles(zoom === 1 ? rects : rects.map(r => ({ x: r.x / zoom, y: r.y / zoom, w: r.w / zoom, h: r.h / zoom })))
+      if (options.reducedMotion) renderer.render(world, dpr * zoom)
+    },
     pointer: (x, y, active) => world.setPointer(x / zoom, y / zoom, active),
     poke: (x, y) => world.poke({ x: x / zoom, y: y / zoom }).length,
     setMode(next) {

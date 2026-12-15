@@ -6,14 +6,14 @@ const { data: cv } = await useCv()
 <template>
   <SectionPage name="parcours">
     <template #before>
-      <div class="mb-14">
+      <div class="ds-tilt mb-14" data-living-obstacle>
         <TrajectoryStrip />
       </div>
     </template>
 
     <section
       v-if="cv"
-      class="mt-20"
+      class="mt-20 ml-1"
       aria-labelledby="experience"
       data-living-obstacle
     >
@@ -42,7 +42,7 @@ const { data: cv } = await useCv()
 
     <section
       v-if="cv"
-      class="mt-20 grid gap-10 md:grid-cols-2"
+      class="ds-tilt-back mt-20 grid gap-10 md:grid-cols-2"
       aria-labelledby="formation"
       data-living-obstacle
     >

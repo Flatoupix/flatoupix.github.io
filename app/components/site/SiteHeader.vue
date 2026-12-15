@@ -19,13 +19,13 @@ function onKey(event: KeyboardEvent) {
     class="sticky top-0 z-20 border-b border-line bg-paper ds-raised"
     @keydown="onKey"
   >
-    <div class="mx-auto flex max-w-6xl items-center gap-2 px-5 py-4 sm:px-8">
+    <div class="mx-auto flex max-w-6xl items-center gap-2 px-3 py-3 sm:px-5 sm:px-8">
       <NuxtLink
         to="/"
         class="flex items-center gap-2 no-underline"
       >
         <img src="/favicon.svg" width="36" height="36" alt="" class="rounded dark:bg-paper-2">
-        <span class="ds-heading text-xl font-bold tracking-tight">Flatoupix</span>
+        <span class="ds-heading max-[360px]:sr-only text-xl font-bold tracking-tight">Flatoupix</span>
       </NuxtLink>
 
       <nav
@@ -54,7 +54,7 @@ function onKey(event: KeyboardEvent) {
         <button
           ref="menu"
           type="button"
-          class="rounded px-2.5 py-1.5 text-sm lg:hidden"
+          class="min-h-11 min-w-11 rounded px-2 py-1.5 text-sm lg:hidden"
           :aria-expanded="open"
           aria-controls="mobile-nav"
           @click="open = !open"

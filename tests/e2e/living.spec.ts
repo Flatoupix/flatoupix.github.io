@@ -18,6 +18,21 @@ test.describe('écosystème', () => {
     await context.close()
   })
 
+  test('la nuit reste figée après réactivation en mouvement réduit', async ({ page }) => {
+    await page.emulateMedia({ colorScheme: 'dark', reducedMotion: 'reduce' })
+    await page.goto('/')
+    await page.getByRole('button', { name: /Écosystème : arrêté/ }).click()
+    const canvas = page.locator('canvas.living-layer')
+    await expect(canvas).toBeVisible()
+    await expect.poll(() => canvas.evaluate((el: HTMLCanvasElement) => el.width)).toBeGreaterThan(300)
+    await page.evaluate(() => document.fonts.ready.then(() => true))
+    await page.waitForTimeout(300)
+    const snapshot = () => canvas.evaluate((el: HTMLCanvasElement) => el.toDataURL())
+    const first = await snapshot()
+    await page.waitForTimeout(1000)
+    expect(await snapshot() === first).toBe(true)
+  })
+
   test('le réglage change de mode et persiste', async ({ page }) => {
     await page.goto('/')
     const toggle = page.getByRole('button', { name: /Écosystème :/ })
@@ -29,6 +44,31 @@ test.describe('écosystème', () => {
     await expect(page.locator('canvas.living-layer')).toBeHidden()
     await page.reload()
     await expect(page.getByRole('button', { name: /Écosystème :/ })).toHaveAccessibleName(/arrêté/)
+  })
+
+  test('les lueurs suivent le thème et pulsent derrière les cartels', async ({ page }) => {
+    await page.emulateMedia({ colorScheme: 'light', reducedMotion: 'no-preference' })
+    await page.goto('/')
+    const canvas = page.locator('canvas.living-layer')
+    await expect(canvas).toHaveCSS('z-index', '0')
+    const sample = () => canvas.evaluate((el: HTMLCanvasElement) => {
+      const pixels = el.getContext('2d')!.getImageData(0, 0, el.width, el.height).data
+      const points = []
+      for (let i = 0; i < pixels.length; i += 4) {
+        if (pixels[i + 3]! > 60 && Math.abs(pixels[i]! - 226) <= 2
+          && Math.abs(pixels[i + 1]! - 249) <= 2 && Math.abs(pixels[i + 2]! - 149) <= 2) {
+          points.push(i, pixels[i + 3])
+        }
+      }
+      return points
+    })
+    await page.getByRole('button', { name: 'Passer au thème sombre' }).click()
+    await expect.poll(sample).not.toEqual([])
+    const first = await sample()
+    await page.waitForTimeout(1000)
+    await expect.poll(sample).not.toEqual(first)
+    await page.getByRole('button', { name: 'Passer au thème clair' }).click()
+    await expect.poll(sample).toEqual([])
   })
 
   test('la simulation tourne et dessine', async ({ page }) => {

@@ -11,7 +11,7 @@ defineProps<{ to: string, external?: boolean }>()
     <slot />
     <span
       aria-hidden="true"
-      class="transition-transform group-hover:translate-x-0.5"
+      class="motion-safe:transition-transform motion-safe:group-hover:translate-x-0.5"
     >↗</span>
   </a>
   <NuxtLink
@@ -22,7 +22,7 @@ defineProps<{ to: string, external?: boolean }>()
     <slot />
     <span
       aria-hidden="true"
-      class="transition-transform group-hover:translate-x-0.5"
+      class="motion-safe:transition-transform motion-safe:group-hover:translate-x-0.5"
     >→</span>
   </NuxtLink>
 </template>

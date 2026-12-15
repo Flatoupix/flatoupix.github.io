@@ -4,13 +4,12 @@ import { trajectory } from '~/utils/timeline'
 
 <template>
   <ol
-    class="grid gap-px overflow-hidden rounded-[var(--ds-radius)] border border-line bg-line p-0 sm:grid-cols-2 lg:grid-cols-4"
-    data-living-obstacle
+    class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4"
   >
     <li
       v-for="(step, i) in trajectory"
       :key="step.title"
-      class="bg-paper p-5"
+      class="rounded-md border-t-2 border-sage bg-paper-2 p-4 even:border-signal"
     >
       <p class="ds-label">
         {{ String(i + 1).padStart(2, '0') }} · {{ step.period }}

@@ -43,7 +43,7 @@ function update(key: string, value: string) {
 </script>
 
 <template>
-  <div class="mx-auto max-w-6xl px-5 pt-16 sm:px-8 sm:pt-24">
+  <div class="mx-auto max-w-6xl px-7 pt-16 sm:px-8 sm:pt-24">
     <UiSectionHeading
       eyebrow="Catalogue"
       title="Projets"

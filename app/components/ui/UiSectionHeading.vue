@@ -21,7 +21,7 @@ withDefaults(defineProps<{ eyebrow?: string, title: string, level?: 1 | 2 }>(), 
     </component>
     <div
       v-if="$slots.default"
-      class="mt-4 text-lg text-ink-2"
+      class="mt-4 text-pretty text-lg text-ink-2"
     >
       <slot />
     </div>

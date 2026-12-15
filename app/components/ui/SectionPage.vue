@@ -6,7 +6,7 @@ const page = await useSectionPage(props.name)
 <template>
   <div
     v-if="page"
-    class="mx-auto max-w-6xl px-5 pt-16 sm:px-8 sm:pt-24"
+    class="mx-auto max-w-6xl px-7 pt-16 sm:px-8 sm:pt-24"
   >
     <header
       class="mb-14 max-w-4xl"

@@ -1,7 +1,7 @@
 import { clamp, createRng } from '../core/math'
 import type { Entity, Particle, Resource, Structure } from '../core/types'
 import type { World } from '../core/world'
-import { generateMeadow, gustAt, gustFront, meadowGrid, type MeadowSpot } from '../meadow'
+import { generateMeadow, glowFrame, gustAt, gustFront, meadowGrid, type MeadowSpot } from '../meadow'
 import {
   drawBee,
   drawBeetleBlue,
@@ -23,6 +23,7 @@ export interface RendererOptions {
    * Les cartels de lecture, opaques et au-dessus du canvas, masquent le décor sous le texte.
    */
   meadow?: boolean
+  reducedMotion?: boolean
 }
 
 /** Graine fixe : la prairie garde la même disposition d'une visite à l'autre. */
@@ -66,7 +67,7 @@ export class Canvas2DRenderer {
   constructor(
     private readonly ctx: CanvasRenderingContext2D,
     public palette: Palette,
-    options: RendererOptions = {},
+    private readonly options: RendererOptions = {},
   ) {
     this.meadow = options.meadow ?? false
   }
@@ -143,6 +144,25 @@ export class Canvas2DRenderer {
       }
     }
     this.drawWind(world)
+    if (p.dark) {
+      ctx.save()
+      for (const light of glowFrame(MEADOW_SEED, world, p.dark, this.options.reducedMotion)) {
+        const { x, y, radius, ground, intensity } = light
+        const color = ground ? p.glowworm : p.firefly
+        const halo = ctx.createRadialGradient(x, y, 0, x, y, radius)
+        halo.addColorStop(0, color)
+        halo.addColorStop(1, 'transparent')
+        ctx.globalAlpha = intensity * 0.32
+        ctx.fillStyle = halo
+        ctx.fillRect(x - radius, y - radius, radius * 2, radius * 2)
+        ctx.globalAlpha = intensity
+        ctx.fillStyle = color
+        ctx.beginPath()
+        ctx.ellipse(x, y, 2, ground ? 1 : 2, 0, 0, Math.PI * 2)
+        ctx.fill()
+      }
+      ctx.restore()
+    }
   }
 
   /** Rafale visible : quelques traits clairs portés par le front de vent. */
@@ -208,6 +228,7 @@ export class Canvas2DRenderer {
   }
 
   private entity(e: Entity): void {
+    if (this.meadow && this.palette.dark && (e.species.shape === 'mite' || (e.species.shape === 'drone' && e.faction === 1))) return
     const { ctx } = this
     const angle = Math.atan2(e.vel.y, e.vel.x)
     const unit = this.meadow ? 0.7 : 0.78

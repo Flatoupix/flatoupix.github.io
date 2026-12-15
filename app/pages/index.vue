@@ -36,7 +36,7 @@ const workshops = [
           Du design graphique à l’architecture front-end, je fais le lien entre UX, produit et développement.
           Chez Maisons du Monde, j’accompagne les équipes qui utilisent et font évoluer le design system.
         </p>
-        <p class="mt-5 flex items-center gap-3 font-mono text-sm font-medium">
+        <p class="mt-5 flex flex-wrap items-center gap-1.5 sm:gap-3 font-mono text-sm font-medium">
           Vue 3 <span aria-hidden="true" class="text-signal">/</span> Nuxt <span aria-hidden="true" class="text-signal">/</span> TypeScript
         </p>
         <ProfileLinks class="mt-8" />
@@ -44,12 +44,12 @@ const workshops = [
       <PortraitHorizon />
     </section>
 
-    <section class="mx-auto max-w-6xl px-5 sm:px-8">
-      <div class="mb-7 flex flex-wrap items-center justify-between gap-4" data-living-obstacle>
-        <h2 class="ds-heading flex items-center gap-3 text-3xl sm:text-4xl">
+    <section class="mx-auto max-w-6xl px-7 sm:px-8">
+      <div class="mb-7 flex flex-wrap items-center justify-between gap-4">
+        <h2 class="ds-flag ds-heading flex items-center gap-3 text-3xl sm:text-4xl">
           <span class="botanical-mark" aria-hidden="true" /> Projets choisis
         </h2>
-        <UiArrowLink to="/projets">
+        <UiArrowLink class="rounded-full bg-paper px-4 py-2" to="/projets">
           Tous les projets ({{ projects.length }})
         </UiArrowLink>
       </div>
@@ -60,8 +60,8 @@ const workshops = [
       </ul>
     </section>
 
-    <section class="mx-auto mt-24 max-w-6xl px-5 sm:px-8">
-      <div data-living-obstacle>
+    <section class="mx-auto mt-24 max-w-6xl px-7 sm:px-8">
+      <div class="ds-tilt" data-living-obstacle>
         <h2 class="ds-heading mb-8 text-3xl sm:text-4xl">
           Trajectoire
         </h2>
@@ -74,8 +74,8 @@ const workshops = [
       </div>
     </section>
 
-    <section class="mx-auto mt-24 max-w-6xl px-5 sm:px-8">
-      <h2 class="ds-heading mb-8 w-fit text-3xl sm:text-4xl" data-living-obstacle>
+    <section class="mx-auto mt-24 max-w-6xl px-7 sm:px-8">
+      <h2 class="ds-flag ds-heading mb-8 text-3xl sm:text-4xl">
         Ateliers
       </h2>
       <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -85,7 +85,7 @@ const workshops = [
         >
           <NuxtLink
             :to="w.to"
-            class="block h-full ds-surface rounded-[var(--ds-radius)] p-5 no-underline transition-colors hover:border-sage"
+            class="ds-tag-card block h-full border border-line p-5 no-underline motion-safe:transition-colors hover:border-sage"
             data-living-obstacle
           >
             <span class="ds-label">Atelier {{ w.n }}</span>
@@ -96,8 +96,8 @@ const workshops = [
       </ul>
     </section>
 
-    <section class="mx-auto mt-24 max-w-6xl px-5 sm:px-8">
-      <div class="lab grid items-center gap-6 overflow-hidden rounded-2xl border border-line bg-paper p-6 sm:grid-cols-[1.35fr_1fr] sm:p-10" data-living-obstacle>
+    <section class="mx-auto mt-24 max-w-6xl px-7 sm:px-8">
+      <div class="lab ds-tilt-back grid items-center gap-6 p-4 sm:grid-cols-[1.35fr_1fr] sm:p-10" data-living-obstacle>
         <div>
           <p class="ds-label mb-4 flex items-center gap-2.5"><span class="botanical-mark" aria-hidden="true" /> Note de terrain</p>
           <h2 class="ds-heading text-3xl sm:text-4xl">Tout le site est une prairie.</h2>

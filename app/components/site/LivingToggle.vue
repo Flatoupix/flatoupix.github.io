@@ -9,7 +9,7 @@ const label = computed(() => `Écosystème : ${livingModeLabels[mode.value].toLo
 <template>
   <button
     type="button"
-    class="flex h-9 items-center gap-2 rounded px-2.5 text-sm text-ink-2 hover:bg-paper-2 hover:text-ink"
+    class="flex h-11 min-w-11 shrink-0 justify-center items-center gap-2 rounded px-2.5 text-sm text-ink-2 hover:bg-paper-2 hover:text-ink"
     :aria-label="label"
     :title="label"
     @click="cycle"

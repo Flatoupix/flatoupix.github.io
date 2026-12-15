@@ -1,4 +1,7 @@
 export interface Palette {
+  dark: boolean
+  firefly: string
+  glowworm: string
   ink: string
   muted: string
   accent: string
@@ -35,6 +38,9 @@ export interface Palette {
 }
 
 export const FALLBACK_PALETTE: Palette = {
+  dark: false,
+  firefly: '#e2f995',
+  glowworm: '#b6efaf',
   ink: '#1d2720',
   muted: '#5c685d',
   accent: '#256b41',
@@ -73,6 +79,9 @@ export function readPalette(element: Element): Palette {
   const style = getComputedStyle(element)
   const read = (name: string, fallback: string) => style.getPropertyValue(name).trim() || fallback
   return {
+    dark: element.getAttribute('data-theme') === 'dark',
+    firefly: read('--garden-firefly', FALLBACK_PALETTE.firefly),
+    glowworm: read('--garden-glowworm', FALLBACK_PALETTE.glowworm),
     ink: read('--ds-ink', FALLBACK_PALETTE.ink),
     muted: read('--ds-ink-3', FALLBACK_PALETTE.muted),
     accent: read('--ds-accent', FALLBACK_PALETTE.accent),

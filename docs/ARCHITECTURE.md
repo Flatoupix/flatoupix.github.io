@@ -68,18 +68,9 @@ engine/
 
 ### Étendre
 
-Ajouter une espèce :
+Les lucioles et vers luisants sont un rendu de prairie dédié. `glowFrame` dans `meadow.ts` calcule le vol et les pulsations à partir d’une graine indépendante de la simulation, du temps du monde et des obstacles. `render/canvas2d.ts` dessine leurs halos quand `palette.dark` est actif. Le changement de palette conserve le monde. Le sommeil horaire (`features.night`) et le terrarium du Lab restent indépendants. En mouvement réduit, le calque réactivé manuellement redessine une scène fixe sans lancer la boucle.
 
-```ts
-// app/engine/species/index.ts
-export const firefly: SpeciesDef = {
-  id: 'firefly', label: 'Luciole', shape: 'mite', radius: 2,
-  maxSpeed: 30, maxForce: 50, metabolism: 0.002, curiosity: 0.5,
-  behaviors: [sleepAtNight(), wander(), pointerReaction(), avoidObstacles(), stayInBounds()],
-}
-```
-
-puis l'ajouter à un preset dans `presets.ts`. Un nouveau comportement implémente l'interface `Behavior` ; une nouvelle forme se dessine dans `render/canvas2d.ts`.
+Pour ajouter une espèce simulée, définir une `SpeciesDef` dans `app/engine/species/index.ts` et l’ajouter à un preset dans `presets.ts`. Un nouveau comportement implémente l'interface `Behavior` ; une nouvelle forme se dessine dans `render/canvas2d.ts`.
 
 ### Performance et sobriété
 
