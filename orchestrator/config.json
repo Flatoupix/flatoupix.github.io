@@ -74,11 +74,12 @@
   "models": {
     "implement": [
       {
-        "engine": "claude",
-        "model": "claude-opus-5-5"
+        "engine": "codex",
+        "model": "gpt-6.3-astra"
       },
       {
-        "engine": "codex"
+        "engine": "claude",
+        "model": "claude-opus-5-5"
       },
       {
         "engine": "claude",
