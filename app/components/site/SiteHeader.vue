@@ -19,7 +19,7 @@ function onKey(event: KeyboardEvent) {
     class="sticky top-0 z-20 border-b border-line bg-paper ds-raised"
     @keydown="onKey"
   >
-    <div class="mx-auto flex max-w-6xl items-center gap-2 px-3 py-3 sm:px-5 sm:px-8">
+    <div class="mx-auto flex max-w-6xl items-center gap-2 px-3 py-3 sm:px-8">
       <NuxtLink
         to="/"
         class="flex items-center gap-2 no-underline"
