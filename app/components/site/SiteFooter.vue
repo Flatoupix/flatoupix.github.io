@@ -32,11 +32,6 @@ const { identity } = useAppConfig()
           Ce site
         </p>
         <ul class="space-y-1.5 text-sm">
-          <li>
-            <NuxtLink to="/lab">
-              Lab — écosystème
-            </NuxtLink>
-          </li>
           <li><a :href="identity.repository">Code source</a></li>
           <li>
             <NuxtLink to="/games/crazy-popping-catz">

@@ -16,8 +16,6 @@ let loading: Promise<void> | null = null
 let disposers: Array<() => void> = []
 const pokeCounts = new Map<number, number>()
 
-// Le Lab a son propre terrarium : le calque ambiant s'y efface.
-const suspended = computed(() => route.path.replace(/\/$/, '') === '/lab')
 
 const isNight = () => {
   const h = new Date().getHours()
@@ -54,10 +52,10 @@ function isInteractive(target: EventTarget | null): boolean {
 }
 
 async function boot() {
-  if (controller || loading || !canvas.value || suspended.value || mode.value === 'off') return
+  if (controller || loading || !canvas.value || mode.value === 'off') return
   loading = (async () => {
     const { createEcosystem, readPalette } = await import('~/engine/ecosystem')
-    if (!canvas.value || suspended.value || mode.value === 'off') return
+    if (!canvas.value || mode.value === 'off') return
     const el = canvas.value
     controller = createEcosystem(el, {
       mode: mode.value === 'calm' ? 'calm' : 'alive',
@@ -99,12 +97,12 @@ async function boot() {
     listen('blur', () => controller?.pointer(0, 0, false))
     // Phase de capture : la cible est examinée avant qu'un re-rendu ne la détache du DOM.
     listen('click', (e) => {
-      if (!controller || suspended.value || isInteractive(e.target) || window.getSelection()?.toString()) return
+      if (!controller || isInteractive(e.target) || window.getSelection()?.toString()) return
       const touched = controller.poke(e.clientX, e.clientY)
       if (touched === 0 && controller.seedResource(e.clientX, e.clientY)) log.record('seeder')
     }, { capture: true })
 
-    const onVisibility = () => (document.hidden || suspended.value ? controller?.stop() : controller?.start())
+    const onVisibility = () => (document.hidden ? controller?.stop() : controller?.start())
     document.addEventListener('visibilitychange', onVisibility)
     disposers.push(() => document.removeEventListener('visibilitychange', onVisibility))
 
@@ -116,7 +114,7 @@ async function boot() {
     contentObserver.observe(document.body)
     disposers.push(() => contentObserver.disconnect())
 
-    if (!document.hidden && !suspended.value) controller.start()
+    if (!document.hidden) controller.start()
   })()
   await loading
   loading = null
@@ -171,12 +169,6 @@ watch(mode, (next) => {
 watch(() => route.path, () => {
   if (controller) scheduleObstacles()
 }, { flush: 'post' })
-watch(suspended, (off) => {
-  if (off) teardown()
-  else if (!controller) boot()
-  else if (controller && !document.hidden) controller.start()
-})
-
 onBeforeUnmount(teardown)
 </script>
 
@@ -185,7 +177,7 @@ onBeforeUnmount(teardown)
     <canvas
       ref="canvas"
       class="living-layer"
-      :class="{ 'is-off': mode === 'off' || suspended }"
+      :class="{ 'is-off': mode === 'off' }"
       aria-hidden="true"
     />
     <p

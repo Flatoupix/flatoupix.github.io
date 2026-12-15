@@ -45,7 +45,7 @@ export const OBSERVATIONS: Record<string, Observation> = {
 
 const STORAGE_KEY = 'flatoupix:observations'
 
-/** Carnet d'observations persistant, affiché dans le Lab. */
+/** Carnet d'observations persistant, alimenté par le décor ambiant. */
 export function useObservationLog() {
   const found = useState<string[]>('observations', () => [])
   const latest = useState<Observation | null>('observation-latest', () => null)

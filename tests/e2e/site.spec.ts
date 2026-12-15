@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
 
-const ROUTES = ['/', '/projets', '/engineering', '/agentic', '/game-lab', '/product-lab', '/parcours', '/lab', '/contact', '/projets/garageverse', '/games/crazy-popping-catz']
+const ROUTES = ['/', '/projets', '/engineering', '/agentic', '/game-lab', '/product-lab', '/parcours', '/contact', '/projets/garageverse', '/games/crazy-popping-catz']
 
 test.describe('navigation', () => {
   for (const route of ROUTES) {
@@ -137,14 +137,10 @@ test('les quatre sélecteurs restent dans le cadre des filtres', async ({ page }
   expect(contained).toBe(true)
 })
 
-test('le portrait se charge et la station ouvre le Lab', async ({ page }) => {
+test('le portrait se charge', async ({ page }) => {
   await page.goto('/')
   const portrait = page.getByRole('img', { name: 'Portrait de Pierre Nowak' })
   await expect(portrait).toBeVisible()
   await expect(portrait).toHaveJSProperty('naturalWidth', 800)
   await expect(page.getByText('Développeur front-end', { exact: true }).first()).toBeVisible()
-  await page.getByRole('link', { name: /Explorer le Lab/ }).click()
-  await expect(page.getByRole('heading', { name: 'Écosystème' })).toBeVisible()
-  await page.getByRole('button', { name: 'Abeille', exact: true }).click()
-  await expect(page.getByText('Abeille ajoutée')).toBeAttached()
 })

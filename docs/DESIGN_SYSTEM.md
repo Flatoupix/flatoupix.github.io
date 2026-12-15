@@ -104,13 +104,10 @@ Polices auto-hébergées (Fontsource), sous-ensembles latin et latin étendu.
 ## Contrôle de l'écosystème
 
 Bouton de l'en-tête : `Vivant` → `Calme` (pas d'affrontements ni de reproduction, population réduite) → `Arrêté`.
-Le Lab propose le même réglage sous forme de groupe de boutons radio.
 
 ## Illustration et médias
 
 Le portrait fourni par Pierre est servi en WebP sans métadonnées, en 800 × 1000. Il est posé seul dans un cadre de papier par `PortraitHorizon.vue`, sans encart à côté ; sur mobile, le cadrage devient circulaire en CSS. Le fichier original reste hors du dépôt.
-
-La station en pixel art générée avec ImageGen se charge à la demande dans la section du Lab. Deux tailles WebP de 560 et 960 pixels sont disponibles. La station donne accès au Lab au clavier comme au toucher.
 
 Les images des jeux proviennent des démonstrations publiques. L’image d’Orchestrator est un schéma explicatif dessiné pour le site. Les cartes utilisent une alternative vide, la fiche détaillée présente la légende accessible.
 

@@ -12,5 +12,5 @@
 
 1. **Attributions.** Recueillir, pour les fiches signalées, la responsabilité produit, le travail de développement personnel et les outils d’IA réellement employés. Conserver la mention d’incertitude jusqu’à confirmation.
 2. **Études de cas.** Documenter un changement de composant de sa maquette à sa migration, avec des exemples publiables et des limites observées. Ajouter des captures quand une nouvelle démo publique existe.
-3. **Suivi.** Comparer les mesures Lighthouse sur un profil mobile stable et tester le Lab sur appareils physiques. Refaire les captures et le contrôle de confidentialité après chaque évolution du CV.
-4. **Extensions.** Étudier la traduction anglaise et les scénarios reproductibles du Lab.
+3. **Suivi.** Comparer les mesures Lighthouse sur un profil mobile stable et tester le décor sur appareils physiques. Refaire les captures et le contrôle de confidentialité après chaque évolution du CV.
+4. **Extensions.** Étudier la traduction anglaise et des scénarios reproductibles du décor.

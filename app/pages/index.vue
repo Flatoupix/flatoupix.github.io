@@ -97,17 +97,15 @@ const workshops = [
     </section>
 
     <section class="mx-auto mt-24 max-w-6xl px-7 sm:px-8">
-      <div class="lab ds-tilt-back grid items-center gap-6 p-4 sm:grid-cols-[1.35fr_1fr] sm:p-10" data-living-obstacle>
+      <div class="lab ds-tilt-back mx-auto max-w-3xl p-4 sm:p-10" data-living-obstacle>
         <div>
           <p class="ds-label mb-4 flex items-center gap-2.5"><span class="botanical-mark" aria-hidden="true" /> Note de terrain</p>
           <h2 class="ds-heading text-3xl sm:text-4xl">Tout le site est une prairie.</h2>
           <p class="mt-4 max-w-md text-ink-2">
             Herbes, buissons fleuris, scarabées et papillons habitent le fond de chaque page grâce au moteur Canvas 2D
             du site ; le texte reste posé sur des cartels lisibles.
-            Dans le Lab, vous pouvez observer la faune de plus près, suspendre la simulation ou avancer pas à pas.
           </p>
         </div>
-        <FieldStation />
       </div>
     </section>
   </div>

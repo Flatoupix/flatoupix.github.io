@@ -100,7 +100,7 @@ Aucune licence n'est définie pour l'instant : le code est consultable, mais sa 
 - Pour une capture de démo publique, déposer le WebP dans `public/images/` et renseigner `image` et `imageAlt` dans la fiche. Actualiser [l’inventaire](docs/PROJECT_INVENTORY.md).
 - Après une modification de `content/cv/cv.yml`, lancer `npm run generate`, puis `npm run cv:pdf`. Relire le PDF, y compris ses coordonnées et ses liens. Le script de confidentialité contrôle les textes et les exports SQL compressés de Nuxt Content. Les médias demandent une vérification séparée.
 - Exécuter `npm run verify` avec la liste de confidentialité locale. Ouvrir une PR dédiée et attendre le résultat de la CI avant intégration.
-- Après déploiement, vérifier le domaine, le CV, le Lab, la page éditeur et le contenu de `/app-ads.txt`. En cas de régression, restaurer le dernier état validé dans une nouvelle PR, sans réécrire l’historique.
+- Après déploiement, vérifier le domaine, le CV, la page éditeur et le contenu de `/app-ads.txt`. En cas de régression, restaurer le dernier état validé dans une nouvelle PR, sans réécrire l’historique.
 
 ## Réalisation
 

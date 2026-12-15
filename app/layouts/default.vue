@@ -18,6 +18,5 @@ onMounted(sync)
       <slot />
     </main>
     <SiteFooter />
-    <ObservationToast />
   </div>
 </template>

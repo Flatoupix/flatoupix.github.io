@@ -52,7 +52,7 @@ export class FixedLoop {
     this.frameId = null
   }
 
-  /** Avance d'un pas unique (mode pas à pas du Lab). */
+  /** Avance d'un pas unique (mode pas à pas). */
   stepOnce(): void {
     this.update(this.step)
     this.render()

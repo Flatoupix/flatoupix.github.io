@@ -28,7 +28,7 @@ Les invariants éditoriaux (pas de lien vers un dépôt privé, contribution inc
 | `components/site` | En-tête, pied de page, réglages (thème, écosystème), trajectoire, notifications |
 | `components/ui` | Primitives du design system : statut, étiquette, titres de section, liens, page de section |
 | `components/project` | Cartels et grilles de projets |
-| `components/living` | Intégration du moteur : calque ambiant et terrarium du Lab |
+| `components/living` | Intégration du moteur : calque ambiant |
 
 Les composants sont nommés d'après leur fichier, sans préfixe de dossier (`components: [{ pathPrefix: false }]`).
 
@@ -68,7 +68,7 @@ engine/
 
 ### Étendre
 
-Les lucioles et vers luisants sont un rendu de prairie dédié. `glowFrame` dans `meadow.ts` calcule le vol et les pulsations à partir d’une graine indépendante de la simulation, du temps du monde et des obstacles. `render/canvas2d.ts` dessine leurs halos quand `palette.dark` est actif. Le changement de palette conserve le monde. Le sommeil horaire (`features.night`) et le terrarium du Lab restent indépendants. En mouvement réduit, le calque réactivé manuellement redessine une scène fixe sans lancer la boucle.
+Les lucioles et vers luisants sont un rendu de prairie dédié. `glowFrame` dans `meadow.ts` calcule le vol et les pulsations à partir d’une graine indépendante de la simulation, du temps du monde et des obstacles. `render/canvas2d.ts` dessine leurs halos quand `palette.dark` est actif. Le changement de palette conserve le monde. Le sommeil horaire (`features.night`) reste indépendant. En mouvement réduit, le calque réactivé manuellement redessine une scène fixe sans lancer la boucle.
 
 Pour ajouter une espèce simulée, définir une `SpeciesDef` dans `app/engine/species/index.ts` et l’ajouter à un preset dans `presets.ts`. Un nouveau comportement implémente l'interface `Behavior` ; une nouvelle forme se dessine dans `render/canvas2d.ts`.
 
@@ -79,7 +79,7 @@ Pour ajouter une espèce simulée, définir une `SpeciesDef` dans `app/engine/sp
 | Chargement différé | `import()` dynamique après `requestIdleCallback` |
 | Plafond d'images | 30 i/s pour le calque ambiant (`FixedLoop.maxFps`) |
 | Pas fixe | Simulation déterministe, rattrapage borné après une pause |
-| Pause hors écran | `visibilitychange` (calque), `IntersectionObserver` (Lab) ; calque détruit sur la page Lab |
+| Pause hors écran | `visibilitychange` (calque) |
 | Densité | Réduite sur petits écrans (`densityFor`) |
 | GPU | `devicePixelRatio` plafonné à 1,5 |
 | Voisinage | Hachage spatial, pas de recherche quadratique |
@@ -89,8 +89,7 @@ Pour ajouter une espèce simulée, définir une `SpeciesDef` dans `app/engine/sp
 
 - Canvas ambiant `aria-hidden`, `pointer-events: none`, derrière le contenu (`z-index`).
 - Les clics sur un lien, un bouton ou un bloc de contenu ne sont jamais interprétés par l'écosystème.
-- `prefers-reduced-motion: reduce` → écosystème arrêté par défaut ; Lab lancé uniquement sur demande.
-- Le terrarium du Lab est pilotable au clavier (Espace / Entrée) et par des boutons ; ses relevés sont lisibles.
+- `prefers-reduced-motion: reduce` → écosystème arrêté par défaut.
 - Aucun son.
 
 ## Qualité

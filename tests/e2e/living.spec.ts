@@ -83,17 +83,6 @@ test.describe('écosystème', () => {
     expect(painted).toBe(true)
   })
 
-  test('le Lab se contrôle au clavier', async ({ page }) => {
-    await page.goto('/lab')
-    const play = page.getByRole('button', { name: /^(Pause|Lancer)$/ })
-    await expect(play).toHaveText('Pause')
-    await play.focus()
-    await page.keyboard.press('Enter')
-    await expect(play).toHaveText('Lancer')
-    await page.getByRole('button', { name: 'Papillon' }).click()
-    await expect(page.getByRole('img', { name: /Terrarium/ })).toBeVisible()
-  })
-
   test('la prairie peint aussi la colonne centrale, pas seulement les marges', async ({ page }) => {
     await page.goto('/')
     await page.waitForTimeout(3500)
@@ -141,19 +130,18 @@ test.describe('écosystème', () => {
   })
 })
 
-test('le mode arrêté couvre le Lab, y compris après rechargement', async ({ page }) => {
-  await page.goto('/lab/')
+test('le mode arrêté masque le décor et persiste après rechargement', async ({ page }) => {
+  await page.goto('/')
   const toggle = page.getByRole('button', { name: /Écosystème :/ })
-  await expect(page.getByRole('button', { name: 'Pause', exact: true })).toBeVisible()
-  await expect(page.locator('canvas.living-layer')).toBeHidden()
+  await expect(page.locator('canvas.living-layer')).toBeVisible()
   await toggle.click()
   await toggle.click()
-  await expect(page.getByRole('button', { name: 'Activer l’écosystème' })).toBeVisible()
+  await expect(toggle).toHaveAccessibleName(/arrêté/)
+  await expect(page.locator('canvas:visible')).toHaveCount(0)
   await page.reload()
   await expect(toggle).toHaveAccessibleName(/arrêté/)
   await expect(page.locator('canvas:visible')).toHaveCount(0)
-  await page.getByRole('button', { name: 'Activer l’écosystème' }).click()
-  await expect(page.getByRole('img', { name: /Terrarium/ })).toBeVisible()
-  await page.emulateMedia({ reducedMotion: 'reduce' })
-  await expect(page.locator('canvas:visible')).toHaveCount(0)
+  await toggle.click()
+  await expect(toggle).toHaveAccessibleName(/vivant/i)
+  await expect(page.locator('canvas.living-layer')).toBeVisible()
 })

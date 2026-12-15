@@ -28,7 +28,7 @@
 Le site est habité par de petites entités autonomes : explorateurs, bactéries, bâtisseurs, drones de deux factions. Elles
 explorent les marges, contournent le contenu, réagissent au curseur, collectent, construisent, s'affrontent et se
 reproduisent dans des limites strictes. Des comportements rares (spécimen doré, reine, couvre-feu nocturne) récompensent la
-curiosité. Le Lab permet d'observer et de manipuler l'écosystème.
+curiosité.
 
 Contraintes non négociables : aucun son, contenu jamais masqué, `prefers-reduced-motion` respecté, désactivation complète,
 pause hors écran, chargement différé, limites d'entités et de particules, aucun impact notable sur la navigation.
