@@ -53,7 +53,7 @@
     ],
     "typecheck": "npm run typecheck",
     "context": [
-      "HANDOFF.md",
+      "docs/archive/HANDOFF-garden-v2.md",
       "AGENTS.md",
       "docs/DESIGN_SYSTEM.md",
       "docs/ARCHITECTURE.md"
