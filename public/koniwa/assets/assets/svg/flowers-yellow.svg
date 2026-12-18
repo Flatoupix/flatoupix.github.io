@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="160" height="160" fill="none">
+
+  <g id="flowers-yellow" transform="translate(0.00 0.00)">
+    <g><circle cx="59.4" cy="55.0" r="5.1" fill="#FFEB1C"/><circle cx="63.9" cy="58.1" r="5.1" fill="#FFEB1C"/><circle cx="65.0" cy="63.4" r="5.1" fill="#FFEB1C"/><circle cx="61.9" cy="67.9" r="5.1" fill="#FFEB1C"/><circle cx="56.6" cy="69.0" r="5.1" fill="#FFEB1C"/><circle cx="52.1" cy="65.9" r="5.1" fill="#FFEB1C"/><circle cx="51.0" cy="60.6" r="5.1" fill="#FFEB1C"/><circle cx="54.1" cy="56.1" r="5.1" fill="#FFEB1C"/><circle cx="58" cy="62" r="5.5" fill="#F691D1"/></g>
+    <g><circle cx="96.0" cy="54.4" r="4.6" fill="#FFEB1C"/><circle cx="101.3" cy="58.3" r="4.6" fill="#FFEB1C"/><circle cx="99.3" cy="64.5" r="4.6" fill="#FFEB1C"/><circle cx="92.7" cy="64.5" r="4.6" fill="#FFEB1C"/><circle cx="90.7" cy="58.3" r="4.6" fill="#FFEB1C"/><circle cx="96" cy="60" r="4.1" fill="#EF6D11"/></g>
+    <g><circle cx="83.2" cy="79.9" r="4.4" fill="#FFEB1C"/><circle cx="87.2" cy="82.6" r="4.4" fill="#FFEB1C"/><circle cx="88.1" cy="87.2" r="4.4" fill="#FFEB1C"/><circle cx="85.4" cy="91.2" r="4.4" fill="#FFEB1C"/><circle cx="80.8" cy="92.1" r="4.4" fill="#FFEB1C"/><circle cx="76.8" cy="89.4" r="4.4" fill="#FFEB1C"/><circle cx="75.9" cy="84.8" r="4.4" fill="#FFEB1C"/><circle cx="78.6" cy="80.8" r="4.4" fill="#FFEB1C"/><circle cx="82" cy="86" r="4.8" fill="#F691D1"/></g>
+    <g><circle cx="108.0" cy="85.0" r="4.1" fill="#FFEB1C"/><circle cx="112.7" cy="88.5" r="4.1" fill="#FFEB1C"/><circle cx="110.9" cy="94.0" r="4.1" fill="#FFEB1C"/><circle cx="105.1" cy="94.0" r="4.1" fill="#FFEB1C"/><circle cx="103.3" cy="88.5" r="4.1" fill="#FFEB1C"/><circle cx="108" cy="90" r="3.6" fill="#EF6D11"/></g>
+    <circle cx="48" cy="88" r="4.5" fill="#FFEB1C"/>
+    <circle cx="72" cy="48" r="3.5" fill="#FFEB1C"/>
+  </g>
+</svg>

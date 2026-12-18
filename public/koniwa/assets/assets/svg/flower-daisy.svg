@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+  <g transform="translate(24 24) rotate(9) scale(1)" fill="#FFFDF2">
+    <ellipse cy="-12" rx="5" ry="10" transform="rotate(0)"/>
+    <ellipse cy="-12" rx="5" ry="10" transform="rotate(45)"/>
+    <ellipse cy="-12" rx="5" ry="10" transform="rotate(90)"/>
+    <ellipse cy="-12" rx="5" ry="10" transform="rotate(135)"/>
+    <ellipse cy="-12" rx="5" ry="10" transform="rotate(180)"/>
+    <ellipse cy="-12" rx="5" ry="10" transform="rotate(225)"/>
+    <ellipse cy="-12" rx="5" ry="10" transform="rotate(270)"/>
+    <ellipse cy="-12" rx="5" ry="10" transform="rotate(315)"/>
+    <circle r="7" fill="#FFCD39"/>
+  </g>
+</svg>

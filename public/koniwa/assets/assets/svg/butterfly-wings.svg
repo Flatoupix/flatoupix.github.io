@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" fill="none">
+
+  <g id="butterfly-wings" transform="translate(0 64) scale(1 1.000) translate(0 -64)">
+    <!-- Upper wings (facing right) -->
+    <ellipse cx="76" cy="36" rx="21" ry="26" transform="rotate(14 76 36)" fill="#F358BA"/>
+    <ellipse cx="47" cy="44" rx="17" ry="16" transform="rotate(-14 47 44)" fill="#F358BA"/>
+    <circle cx="80" cy="27" r="5.5" fill="#FFEB1C"/>
+    <circle cx="67" cy="41" r="4" fill="#FFEB1C"/>
+    <circle cx="44" cy="43" r="4.5" fill="#FFEB1C"/>
+    <!-- Lower wings -->
+    <ellipse cx="76" cy="92" rx="21" ry="26" transform="rotate(-14 76 92)" fill="#F358BA"/>
+    <ellipse cx="47" cy="84" rx="17" ry="16" transform="rotate(14 47 84)" fill="#F358BA"/>
+    <circle cx="80" cy="101" r="5.5" fill="#FFEB1C"/>
+    <circle cx="67" cy="87" r="4" fill="#FFEB1C"/>
+    <circle cx="44" cy="85" r="4.5" fill="#FFEB1C"/>
+  </g>
+</svg>

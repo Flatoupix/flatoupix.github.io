@@ -1,0 +1,138 @@
+[
+ {
+  "id": "papaver-rhoeas",
+  "nom": "Coquelicot",
+  "latin": "Papaver rhoeas",
+  "famille": "Papavéracées",
+  "sprite": "flower-coquelicot",
+  "anecdote": "Ses graines peuvent dormir des dizaines d'années dans la terre et germer quand on la remue."
+ },
+ {
+  "id": "ranunculus-acris",
+  "nom": "Bouton-d'or",
+  "latin": "Ranunculus acris",
+  "famille": "Renonculacées",
+  "sprite": "flower-bouton-dor",
+  "anecdote": "Ses pétales vernissés brillent comme du métal au soleil."
+ },
+ {
+  "id": "lavandula-angustifolia",
+  "nom": "Lavande",
+  "latin": "Lavandula angustifolia",
+  "famille": "Lamiacées",
+  "sprite": "flower-lavande",
+  "anecdote": "Les abeilles et les bourdons en raffolent."
+ },
+ {
+  "id": "viola-odorata",
+  "nom": "Violette",
+  "latin": "Viola odorata",
+  "famille": "Violacées",
+  "sprite": "flower-violette",
+  "anecdote": "Ses graines portent un petit festin gras que les fourmis emportent, et la fleur est semée plus loin."
+ },
+ {
+  "id": "narcissus-jonquilla",
+  "nom": "Jonquille",
+  "latin": "Narcissus jonquilla",
+  "famille": "Amaryllidacées",
+  "sprite": "flower-jonquille",
+  "anecdote": "Elle fleurit à la fin de l'hiver, souvent avant que les arbres ne reprennent leurs feuilles."
+ },
+ {
+  "id": "veronica-spicata",
+  "nom": "Véronique vivace",
+  "latin": "Veronica spicata",
+  "famille": "Plantaginacées",
+  "sprite": "flower-veronique",
+  "anecdote": "Son épi s'ouvre de bas en haut, comme une petite fusée bleue."
+ },
+ {
+  "id": "cyclamen-hederifolium",
+  "nom": "Cyclamen",
+  "latin": "Cyclamen hederifolium",
+  "famille": "Primulacées",
+  "sprite": "flower-cyclamen",
+  "anecdote": "Après la floraison, sa tige s'enroule en spirale pour ramener les graines au ras du sol."
+ },
+ {
+  "id": "syringa-vulgaris",
+  "nom": "Lilas",
+  "latin": "Syringa vulgaris",
+  "famille": "Oléacées",
+  "sprite": "flower-lilas",
+  "anecdote": "Ses grappes parfumées attirent abeilles et papillons au printemps."
+ },
+ {
+  "id": "myosotis-sylvatica",
+  "nom": "Myosotis",
+  "latin": "Myosotis sylvatica",
+  "famille": "Boraginacées",
+  "sprite": "myosotis-a",
+  "anecdote": "Son nom grec signifie « oreille de souris », à cause de ses petites feuilles."
+ },
+ {
+  "id": "taraxacum-officinale",
+  "nom": "Pissenlit",
+  "latin": "Taraxacum officinale",
+  "famille": "Astéracées",
+  "sprite": "dandelion-flower",
+  "anecdote": "Chaque graine a son parachute : le vent la porte parfois très loin."
+ },
+ {
+  "id": "leucanthemum-vulgare",
+  "nom": "Marguerite",
+  "latin": "Leucanthemum vulgare",
+  "famille": "Astéracées",
+  "sprite": "flower-daisy",
+  "anecdote": "Ce que l'on prend pour une fleur est un assemblage de centaines de toutes petites fleurs."
+ },
+ {
+  "id": "geranium-robertianum",
+  "nom": "Géranium herbe-à-Robert",
+  "latin": "Geranium robertianum",
+  "famille": "Géraniacées",
+  "sprite": "flower-pink",
+  "anecdote": "Ses feuilles dégagent une odeur forte quand on les froisse."
+ },
+ {
+  "id": "linum-perenne",
+  "nom": "Lin vivace",
+  "latin": "Linum perenne",
+  "famille": "Linacées",
+  "sprite": "flower-blue",
+  "anecdote": "Chacune de ses fleurs bleues ne dure qu'un jour, mais d'autres s'ouvrent le lendemain."
+ },
+ {
+  "id": "potentilla-reptans",
+  "nom": "Potentille rampante",
+  "latin": "Potentilla reptans",
+  "famille": "Rosacées",
+  "sprite": "flower-yellow",
+  "anecdote": "Elle s'étale au ras du sol en lançant de longues tiges qui prennent racine."
+ },
+ {
+  "id": "anagallis-arvensis",
+  "nom": "Mouron rouge",
+  "latin": "Anagallis arvensis",
+  "famille": "Primulacées",
+  "sprite": "flower-coral",
+  "anecdote": "Ses fleurs se ferment quand le temps se couvre : on l'appelle le « baromètre du pauvre »."
+ },
+ {
+  "id": "trifolium-repens",
+  "nom": "Trèfle blanc",
+  "latin": "Trifolium repens",
+  "famille": "Fabacées",
+  "sprite": "grass-tuft-1",
+  "anecdote": "Les abeilles raffolent de ses fleurs, et il pousse partout où l'on marche."
+ },
+ {
+  "id": "trifolium-repens-quatre",
+  "nom": "Trèfle à quatre feuilles",
+  "latin": "Trifolium repens",
+  "famille": "Fabacées",
+  "sprite": "clover-four",
+  "anecdote": "Une variation rare du trèfle blanc : environ une tige sur dix mille a quatre feuilles."
+ }
+]
