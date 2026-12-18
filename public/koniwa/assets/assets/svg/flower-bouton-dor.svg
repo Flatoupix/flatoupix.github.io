@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+  <g transform="translate(24 24) rotate(-10)" fill="#FFD60A">
+    <circle cy="-9" r="8"/><circle cy="-9" r="8" transform="rotate(72)"/><circle cy="-9" r="8" transform="rotate(144)"/>
+    <circle cy="-9" r="8" transform="rotate(216)"/><circle cy="-9" r="8" transform="rotate(288)"/>
+    <circle r="8.5" fill="#FFE95C"/>
+    <circle r="3.2" fill="#F2A900"/>
+  </g>
+</svg>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" fill="none">
+
+  <g id="bee-body">
+    <path stroke="#362A25" stroke-width="3.2" stroke-linecap="round" d="M88 58 Q98 51 103 47"/>
+    <path stroke="#362A25" stroke-width="3.2" stroke-linecap="round" d="M88 70 Q98 77 103 81"/>
+    <path fill="#362A25" d="M27 64 L40 58 L40 70 Z"/>
+    <ellipse cx="62" cy="64" rx="24" ry="17" fill="#FFEB1C"/>
+    <rect x="46" y="49" width="8" height="30" rx="4" fill="#362A25"/>
+    <rect x="61" y="47" width="8" height="34" rx="4" fill="#362A25"/>
+    <circle cx="84" cy="64" r="12" fill="#362A25"/>
+    <circle cx="89" cy="59" r="2.6" fill="#FFF7DF"/>
+    <circle cx="89" cy="69" r="2.6" fill="#FFF7DF"/>
+  </g>
+  <g id="bee-wings">
+    <ellipse cx="61" cy="41" rx="17" ry="10.5" transform="rotate(-22 61 41)" fill="#DCF3FF"/>
+    <ellipse cx="61" cy="87" rx="17" ry="10.5" transform="rotate(22 61 87)" fill="#DCF3FF"/>
+  </g>
+</svg>

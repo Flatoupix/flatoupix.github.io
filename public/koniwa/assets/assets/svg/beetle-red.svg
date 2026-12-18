@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" fill="none">
+
+  <g id="legs" fill="#222B24">
+    <rect x="74" y="34" width="6.5" height="19" rx="3.2" transform="rotate(18 77 43)"/>
+    <rect x="58" y="32" width="6.5" height="20" rx="3.2"/>
+    <rect x="40" y="35" width="6.5" height="18" rx="3.2" transform="rotate(-18 43 44)"/>
+    <rect x="74" y="75" width="6.5" height="19" rx="3.2" transform="rotate(-18 77 84)"/>
+    <rect x="58" y="76" width="6.5" height="20" rx="3.2"/>
+    <rect x="40" y="75" width="6.5" height="18" rx="3.2" transform="rotate(18 43 84)"/>
+    <path stroke="#222B24" stroke-width="4" stroke-linecap="round" d="M96 58 Q112 42 103 25"/>
+    <path stroke="#222B24" stroke-width="4" stroke-linecap="round" d="M96 70 Q112 86 103 103"/>
+  </g>
+  <g id="body">
+    <rect x="24" y="48" width="58" height="32" rx="16" fill="#E9493C"/>
+    <rect x="72" y="50" width="16" height="28" rx="8" fill="#B32B23"/>
+    <circle cx="92" cy="64" r="9.5" fill="#222B24"/>
+    <rect x="26" y="62.5" width="48" height="3" rx="1.5" fill="#B32B23"/>
+    <rect x="38" y="54" width="14" height="5" rx="2.5" fill="#FFEB1C"/>
+    <rect x="38" y="69" width="14" height="5" rx="2.5" fill="#FFEB1C"/>
+  </g>
+</svg>
