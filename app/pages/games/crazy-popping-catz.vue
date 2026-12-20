@@ -28,15 +28,15 @@ useSeoMeta({
       >
         <a
           href="https://play.google.com/store/apps/details?id=com.game.dave"
-          class="rounded-full bg-ink px-5 py-2.5 font-medium text-paper no-underline hover:bg-accent"
+          class="rounded-full bg-ink inline-flex min-h-12 items-center px-5 text-paper no-underline hover:bg-accent"
         >Google Play</a>
         <a
           href="https://flatoupix.github.io/crazy-popping-catz-privacy/"
-          class="rounded-full border border-ink px-5 py-2.5 font-medium no-underline hover:border-accent hover:text-accent"
+          class="rounded-full border-2 border-ink inline-flex min-h-12 items-center px-5 no-underline hover:border-accent hover:text-accent"
         >Confidentialité</a>
         <a
           href="https://github.com/Flatoupix/crazy-popping-catz-privacy/issues"
-          class="rounded-full border border-ink px-5 py-2.5 font-medium no-underline hover:border-accent hover:text-accent"
+          class="rounded-full border-2 border-ink inline-flex min-h-12 items-center px-5 no-underline hover:border-accent hover:text-accent"
         >Assistance</a>
       </nav>
       <p class="mt-8 text-sm text-ink-3">

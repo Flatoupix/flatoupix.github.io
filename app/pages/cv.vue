@@ -35,7 +35,7 @@ function print() {
       >Télécharger le PDF</a>
       <button
         type="button"
-        class="rounded-full bg-ink px-4 py-1.5 font-medium text-paper hover:bg-accent"
+        class="rounded-full bg-ink inline-flex min-h-12 items-center px-5 text-paper hover:bg-accent"
         :class="{ 'ml-auto': !identity.cv }"
         @click="print"
       >

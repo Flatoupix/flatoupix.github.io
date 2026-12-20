@@ -4,7 +4,7 @@ withDefaults(defineProps<{ tone?: 'neutral' | 'accent' | 'signal' }>(), { tone: 
 
 <template>
   <span
-    class="inline-flex items-center rounded-full border px-2 py-0.5 text-xs leading-5"
+    class="inline-flex items-center rounded-full border-2 px-3 py-0.5 text-sm leading-5"
     :class="{
       'border-line text-ink-2': tone === 'neutral',
       'border-transparent bg-accent-soft text-ink': tone === 'accent',

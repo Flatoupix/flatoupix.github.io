@@ -29,14 +29,14 @@ const workshops = [
         <h1 class="ds-display">
           Pierre Nowak<span aria-hidden="true" class="text-signal">.</span>
         </h1>
-        <p class="ds-heading mt-4 text-accent text-[clamp(1.25rem,2.25vw,1.9rem)]">
+        <p class="ds-heading mt-4 text-accent text-[clamp(1.6rem,3vw,2.6rem)]">
           {{ identity.role }}
         </p>
         <p class="mt-6 max-w-[30rem] text-lg leading-relaxed text-ink-2">
           Du design graphique à l’architecture front-end, je fais le lien entre UX, produit et développement.
           Chez Maisons du Monde, j’accompagne les équipes qui utilisent et font évoluer le design system.
         </p>
-        <p class="mt-5 flex flex-wrap items-center gap-1.5 sm:gap-3 font-mono text-sm font-medium">
+        <p class="mt-5 flex flex-wrap items-center gap-1.5 sm:gap-3 text-base">
           Vue 3 <span aria-hidden="true" class="text-signal">/</span> Nuxt <span aria-hidden="true" class="text-signal">/</span> TypeScript
         </p>
         <ProfileLinks class="mt-8" />
@@ -49,7 +49,7 @@ const workshops = [
         <h2 class="ds-flag ds-heading flex items-center gap-3 text-3xl sm:text-4xl">
           <span class="botanical-mark" aria-hidden="true" /> Projets choisis
         </h2>
-        <UiArrowLink class="rounded-full bg-paper px-4 py-2" to="/projets">
+        <UiArrowLink class="inline-flex min-h-12 items-center rounded-full bg-paper px-5 shadow-[var(--ds-cartel-shadow)]" to="/projets">
           Tous les projets ({{ projects.length }})
         </UiArrowLink>
       </div>
@@ -117,9 +117,7 @@ const workshops = [
   grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
 }
 h1 {
-  font-size: min(5.6vw, 4.6rem);
-  letter-spacing: -0.021em;
-  font-weight: 690;
+  font-size: min(8vw, 6.4rem);
 }
 .botanical-mark {
   display: inline-block;
@@ -140,7 +138,7 @@ h1 {
     padding-block: 2rem 2.5rem;
   }
   h1 {
-    font-size: clamp(2.6rem, 11vw, 4.2rem);
+    font-size: clamp(3.6rem, 16vw, 5.6rem);
   }
 }
 </style>

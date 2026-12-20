@@ -62,7 +62,7 @@ function update(key: string, value: string) {
       <label class="grid min-w-0 gap-1 text-sm">
         <span class="ds-label">Domaine</span>
         <select
-          class="w-full min-w-0 truncate rounded border border-line bg-paper px-2 py-1.5"
+          class="w-full min-w-0 truncate ds-field"
           :value="filters.domain ?? ''"
           @change="update('domaine', ($event.target as HTMLSelectElement).value)"
         >
@@ -78,7 +78,7 @@ function update(key: string, value: string) {
       <label class="grid min-w-0 gap-1 text-sm">
         <span class="ds-label">Technologie</span>
         <select
-          class="w-full min-w-0 truncate rounded border border-line bg-paper px-2 py-1.5"
+          class="w-full min-w-0 truncate ds-field"
           :value="filters.tech ?? ''"
           @change="update('tech', ($event.target as HTMLSelectElement).value)"
         >
@@ -93,7 +93,7 @@ function update(key: string, value: string) {
       <label class="grid min-w-0 gap-1 text-sm">
         <span class="ds-label">Maturité</span>
         <select
-          class="w-full min-w-0 truncate rounded border border-line bg-paper px-2 py-1.5"
+          class="w-full min-w-0 truncate ds-field"
           :value="filters.status ?? ''"
           @change="update('statut', ($event.target as HTMLSelectElement).value)"
         >
@@ -109,7 +109,7 @@ function update(key: string, value: string) {
       <label class="grid min-w-0 gap-1 text-sm">
         <span class="ds-label">Contribution</span>
         <select
-          class="w-full min-w-0 truncate rounded border border-line bg-paper px-2 py-1.5"
+          class="w-full min-w-0 truncate ds-field"
           :value="filters.contribution ?? ''"
           @change="update('contribution', ($event.target as HTMLSelectElement).value)"
         >
