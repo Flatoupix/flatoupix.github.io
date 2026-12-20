@@ -2,14 +2,14 @@
 :root {
   --garden-firefly: #e2f995;
   --garden-glowworm: #b6efaf;
-  --ds-font-display: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
-  --ds-font-text: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --ds-font-display: "Caveat", "Segoe Print", "Comic Sans MS", cursive;
+  --ds-font-text: "Patrick Hand", "Segoe Print", ui-rounded, system-ui, sans-serif;
   --ds-font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", monospace;
 
   /* Papier clair (jour) : surface des cartels de lecture */
   --ds-paper: #faf8f2;
-  --ds-paper-2: #f0ebe0;
-  --ds-ink: #1d2720;
+  --ds-paper-2: #f1ede2;
+  --ds-ink: #222b24;
   --ds-ink-2: #424e45;
   --ds-ink-3: #5c685d;
   --ds-line: #dbd5c5;
@@ -20,15 +20,15 @@
   --ds-sage: #6e8f67;
 
   /* Prairie (fond de page) : le texte n'y est jamais posé directement, il repose sur des cartels --ds-paper. */
-  --meadow-1: #a8cf76;
-  --meadow-2: #8fbd5f;
-  --meadow-3: #77a84c;
-  --meadow-4: #5e8f3d;
-  --meadow-clearing: #c4df98;
-  --meadow-shadow: #2f5a2b;
+  --meadow-1: #c2e288;
+  --meadow-2: #aed676;
+  --meadow-3: #9aca68;
+  --meadow-4: #8cc262;
+  --meadow-clearing: #e3f4b8;
+  --meadow-shadow: #5d8a2c;
   --ds-cartel-shadow:
-    0 1px 0 color-mix(in srgb, var(--meadow-shadow) 18%, transparent),
-    0 10px 24px -10px color-mix(in srgb, var(--meadow-shadow) 55%, transparent);
+    0 2px 0 color-mix(in srgb, var(--meadow-shadow) 14%, transparent),
+    0 14px 30px -12px color-mix(in srgb, var(--meadow-shadow) 50%, transparent);
 
   /* Palette jardin (référence Slidelish, aplats francs) */
   --garden-soil: #e8dfca;
@@ -56,22 +56,25 @@
   --ds-faction-a: var(--ds-accent);
   --ds-faction-b: var(--ds-signal);
   --ds-rare: #8c6310;
-  --ds-radius: 12px;
+  --ds-radius: 28px;
+  --ds-radius-sm: 18px;
+  --ds-radius-pill: 999px;
+  --ds-tap: 3rem;
   --ds-measure: 68ch;
   color-scheme: light;
 }
 
 [data-theme="dark"] {
   /* Jardin de nuit sobre */
-  --ds-paper: #131815;
-  --ds-paper-2: #1c231e;
+  --ds-paper: #141916;
+  --ds-paper-2: #1d2520;
   --ds-ink: #eef1e8;
   --ds-ink-2: #c3ccc0;
   --ds-ink-3: #93a091;
   --ds-line: #2d3830;
-  --ds-accent: #84c998;
+  --ds-accent: #7ec492;
   --ds-accent-soft: #1e3526;
-  --ds-signal: #ea9274;
+  --ds-signal: #e88b6d;
   --ds-signal-soft: #3b241c;
   --ds-sage: #5c8265;
 
