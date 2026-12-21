@@ -8,19 +8,19 @@ const level = computed(() => steps.indexOf(props.status))
 </script>
 
 <template>
-  <span class="inline-flex items-center gap-2 text-xs">
+  <span class="inline-flex items-center gap-2 text-sm">
     <span
       v-if="status !== 'archived'"
-      class="flex gap-0.5"
+      class="flex gap-1"
       aria-hidden="true"
     >
       <span
         v-for="(s, i) in steps"
         :key="s"
-        class="h-2 w-1 rounded-[1px]"
+        class="size-2 rounded-full"
         :class="i <= level ? 'bg-accent' : 'bg-line'"
       />
     </span>
-    <span class="font-mono uppercase tracking-wider text-ink-2">{{ statusLabels[status] }}</span>
+    <span class="text-ink-2">{{ statusLabels[status] }}</span>
   </span>
 </template>

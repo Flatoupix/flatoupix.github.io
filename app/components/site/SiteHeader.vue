@@ -16,7 +16,7 @@ function onKey(event: KeyboardEvent) {
 
 <template>
   <header
-    class="sticky top-0 z-20 border-b border-line bg-paper ds-raised"
+    class="sticky top-0 z-20 bg-paper ds-raised"
     @keydown="onKey"
   >
     <div class="mx-auto flex max-w-6xl items-center gap-2 px-3 py-3 sm:px-8">
@@ -24,8 +24,8 @@ function onKey(event: KeyboardEvent) {
         to="/"
         class="flex items-center gap-2 no-underline"
       >
-        <img src="/favicon.svg" width="36" height="36" alt="" class="rounded dark:bg-paper-2">
-        <span class="ds-heading max-[360px]:sr-only text-xl font-bold tracking-tight">Flatoupix</span>
+        <img src="/favicon.svg" width="36" height="36" alt="" class="rounded-full dark:bg-paper-2">
+        <span class="ds-heading max-[360px]:sr-only whitespace-nowrap text-2xl">Flatoupix</span>
       </NuxtLink>
 
       <nav
@@ -39,7 +39,7 @@ function onKey(event: KeyboardEvent) {
           >
             <NuxtLink
               :to="item.to"
-              class="rounded px-2.5 py-1.5 text-sm font-medium text-ink-2 no-underline transition-colors hover:bg-paper-2 hover:text-ink aria-[current=page]:text-ink aria-[current=page]:underline aria-[current=page]:decoration-signal aria-[current=page]:decoration-2 aria-[current=page]:underline-offset-8"
+              class="inline-flex min-h-12 items-center rounded-full px-4 text-base text-ink-2 no-underline transition-colors hover:bg-paper-2 hover:text-ink aria-[current=page]:text-ink aria-[current=page]:underline aria-[current=page]:decoration-signal aria-[current=page]:decoration-2 aria-[current=page]:underline-offset-8"
             >
               {{ item.label }}
             </NuxtLink>
@@ -54,7 +54,7 @@ function onKey(event: KeyboardEvent) {
         <button
           ref="menu"
           type="button"
-          class="min-h-11 min-w-11 rounded px-2 py-1.5 text-sm lg:hidden"
+          class="min-h-12 min-w-12 rounded-full px-4 py-1.5 text-base hover:bg-paper-2 lg:hidden"
           :aria-expanded="open"
           aria-controls="mobile-nav"
           @click="open = !open"

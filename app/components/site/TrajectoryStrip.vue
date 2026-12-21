@@ -9,7 +9,7 @@ import { trajectory } from '~/utils/timeline'
     <li
       v-for="(step, i) in trajectory"
       :key="step.title"
-      class="rounded-md border-t-2 border-sage bg-paper-2 p-4 even:border-signal"
+      class="rounded-[var(--ds-radius-sm)] border-t-4 border-sage bg-paper-2 p-4 even:border-signal"
     >
       <p class="ds-label">
         {{ String(i + 1).padStart(2, '0') }} · {{ step.period }}

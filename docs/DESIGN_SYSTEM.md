@@ -2,7 +2,7 @@
 
 ## Intention
 
-Tout le site est une prairie vue du dessus, dans l’esprit de la référence Slidelish (`garden-assets/reference-slidelish.png`) :
+Tout le site est une prairie vue du dessus, dans l’esprit de la référence Slidelish (`garden-assets/reference-slidelish.png`) et du style de mon jeu Koniwa (formes rondes, aplats francs sans contours, coins très arrondis, écriture manuscrite) :
 nuances de verts naturels, clairières plus claires, touffes d’herbe, buissons fleuris et rafales de vent.
 Le contenu repose sur des cartels de papier posés sur l’herbe. Les titres autonomes sont découpés en fanions de papier opaque pour préserver le contraste sur l’herbe.
 Le portrait occupe le premier plan de l’accueil, seul, dans son propre cadre.
@@ -18,12 +18,12 @@ via `@theme inline`, ils suivent donc automatiquement le thème.
 
 | Token | Clair | Nuit | Usage |
 | --- | --- | --- | --- |
-| `--meadow-1` | `#a8cf76` | `#22402a` | Herbe claire, haut de page |
-| `--meadow-2` | `#8fbd5f` | `#1b3322` | Herbe de base (`background-color` de `html`) |
-| `--meadow-3` | `#77a84c` | `#15291b` | Herbe plus dense, bas de page |
-| `--meadow-4` | `#5e8f3d` | `#102015` | Creux, ombre des buissons dans le canvas |
-| `--meadow-clearing` | `#c4df98` | `#2a4930` | Clairières, traits de vent |
-| `--meadow-shadow` | `#2f5a2b` | `#030704` | Teinte de l’ombre portée des cartels |
+| `--meadow-1` | `#c2e288` | `#22402a` | Herbe claire, haut de page |
+| `--meadow-2` | `#aed676` | `#1b3322` | Herbe de base (`background-color` de `html`) |
+| `--meadow-3` | `#9aca68` | `#15291b` | Herbe plus dense, bas de page |
+| `--meadow-4` | `#8cc262` | `#102015` | Creux, ombre des buissons dans le canvas |
+| `--meadow-clearing` | `#e3f4b8` | `#2a4930` | Clairières, traits de vent |
+| `--meadow-shadow` | `#5d8a2c` | `#030704` | Teinte de l’ombre portée des cartels |
 
 La prairie est dessinée en CSS sur `html` (`main.css`) : dégradé linéaire de fond, clairières et creux en
 dégradés radiaux, semis de petites fleurs en motif répété. Elle reste donc visible quand l’écosystème est arrêté
@@ -33,14 +33,14 @@ ou que le système demande moins d’animations. La nuit garde des verts profond
 
 | Token | Clair | Nuit | Usage |
 | --- | --- | --- | --- |
-| `--ds-paper` | `#faf8f2` | `#131815` | Surface des cartels de lecture |
-| `--ds-paper-2` | `#f0ebe0` | `#1c231e` | Surface secondaire, survol |
-| `--ds-ink` | `#1d2720` | `#eef1e8` | Texte principal |
+| `--ds-paper` | `#faf8f2` | `#141916` | Surface des cartels de lecture |
+| `--ds-paper-2` | `#f1ede2` | `#1d2520` | Surface secondaire, survol |
+| `--ds-ink` | `#222b24` | `#eef1e8` | Texte principal |
 | `--ds-ink-2` | `#424e45` | `#c3ccc0` | Texte courant |
 | `--ds-ink-3` | `#5c685d` | `#93a091` | Étiquettes, métadonnées |
 | `--ds-line` | `#dbd5c5` | `#2d3830` | Filets, bordures |
-| `--ds-accent` | `#256b41` | `#84c998` | Liens, statut, faction A |
-| `--ds-signal` | `#b5472a` | `#ea9274` | IA, faction B |
+| `--ds-accent` | `#256b41` | `#7ec492` | Liens, statut, faction A |
+| `--ds-signal` | `#b5472a` | `#e88b6d` | IA, faction B |
 | `--ds-rare` | `#8c6310` | `#e3bd66` | Spécimen rare |
 | `--ds-cartel-shadow` | ombre verte | ombre sombre | Ombre portée des cartels |
 
@@ -53,20 +53,23 @@ restent ceux vérifiés par axe-core (WCAG 2.2 AA) dans les deux thèmes, y comp
 
 | Rôle | Police | Classe |
 | --- | --- | --- |
-| Titres d'affiche | Bricolage Grotesque (variable, axe optique) | `.ds-display` |
-| Titres | Bricolage Grotesque | `.ds-heading` |
-| Texte | IBM Plex Sans | (par défaut) |
-| Étiquettes de cartel, données | IBM Plex Mono, capitales espacées | `.ds-label` |
+| Titres d'affiche | Caveat 700 (manuscrit) | `.ds-display` |
+| Titres | Caveat 700 | `.ds-heading` |
+| Texte | Patrick Hand 400 | (par défaut) |
+| Étiquettes de cartel | Patrick Hand, sans capitales | `.ds-label` |
+| Code | IBM Plex Mono | `font-mono` |
 
-Polices auto-hébergées (Fontsource), sous-ensembles latin et latin étendu.
+Polices auto-hébergées (Fontsource : `@fontsource/caveat`, `@fontsource/patrick-hand`, licence SIL OFL 1.1), sous-ensembles latin et latin étendu.
+Patrick Hand n'a qu'une graisse : `font-synthesis-weight: none` évite le faux gras. La base typographique est relevée à 106,25 %
+et `font-size-adjust: 0.5` agrandit Caveat, dont l'œil est petit.
 
 ### Formes
 
-- Les fanions `.ds-flag` portent les titres sans ombre. Sur l’accueil, Trajectoire partage le papier de ses étapes.
-- Les cartes et ateliers alternent des rotations de −0,65° à +0,75° et des décalages de 0 à 4 px. Leurs images à 8 px du bord ont un rayon intérieur de 4 px.
+- Les galets `.ds-flag` (pilule de papier, ombre douce) portent les titres autonomes. Sur l’accueil, Trajectoire partage le papier de ses étapes.
+- Plus de rotations ni d'outlines : cartes et ateliers sont posés droit, en aplats, avec une ombre douce. Leurs images à 12 px du bord ont un rayon intérieur de `--ds-radius` − 12 px.
 - Sur mobile, une marge de 28 px laisse voir l’herbe. Le pied de page est un cartel centré limité à 68 rem.
-- Les boutons de l’en-tête offrent au moins 44 × 44 px. Les titres utilisent `text-wrap: balance`, les textes courts `text-wrap: pretty`.
-- Rayon des cartes `--ds-radius: 12px`.
+- Les boutons et liens d’action sont ronds (pilule) et font au moins 48 px de haut (`--ds-tap`) ; les champs de filtre utilisent `.ds-field`. Les titres utilisent `text-wrap: balance`, les textes courts `text-wrap: pretty`.
+- Rayons : cartels `--ds-radius: 28px`, éléments internes `--ds-radius-sm: 18px`, boutons et étiquettes `--ds-radius-pill`.
 - Cartels : `.ds-cartel` et tout bloc `[data-living-obstacle]` reçoivent un papier opaque uni, le rayon `--ds-radius`,
   l’ombre `--ds-cartel-shadow` et une marge intérieure (un utilitaire `p-*` l’emporte au besoin). L’en-tête, le pied de page,
   `.ds-prose`, la feuille `.cv-sheet` et le fil d’Ariane des fiches projets sont aussi des cartels.
