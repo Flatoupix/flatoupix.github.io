@@ -28,30 +28,30 @@
 
 @layer base {
   /*
-   * Prairie plein écran, portée par le CSS : elle reste visible quand l'écosystème
-   * est arrêté ou que le système demande moins d'animations (décor statique).
-   * De haut en bas : semis de fleurs, clairières plus claires, creux plus profonds, fond.
+   * Décor Koniwa porté par le CSS : il reste visible quand l'écosystème est arrêté ou que le système
+   * demande moins d'animations. Les lisières sont exportées du moteur (scripts/build-decor.mjs) et le
+   * dégradé reprend ses six arrêts, pour que le canvas se pose dessus sans rupture.
    */
   html {
-    background-color: var(--meadow-2);
+    background-color: var(--scene-sky-5);
     background-image:
-      radial-gradient(circle at 34px 42px, color-mix(in srgb, var(--garden-flower-yellow) 85%, transparent) 0 2.6px, transparent 3.2px),
-      radial-gradient(circle at 168px 128px, color-mix(in srgb, var(--garden-flower-cream) 80%, transparent) 0 2.4px, transparent 3px),
-      radial-gradient(circle at 96px 196px, color-mix(in srgb, var(--garden-flower-pink-soft) 80%, transparent) 0 2.2px, transparent 2.8px),
-      radial-gradient(ellipse 34% 26% at 16% 20%, var(--meadow-clearing), transparent 72%),
-      radial-gradient(ellipse 28% 22% at 84% 62%, var(--meadow-clearing), transparent 72%),
-      radial-gradient(ellipse 40% 30% at 58% 96%, var(--meadow-1), transparent 70%),
-      radial-gradient(ellipse 36% 30% at 92% 8%, var(--meadow-3), transparent 70%),
-      radial-gradient(ellipse 30% 34% at 4% 78%, var(--meadow-4), transparent 72%),
-      linear-gradient(168deg, var(--meadow-1), var(--meadow-2) 42%, var(--meadow-3));
-    background-size: 236px 214px, 236px 214px, 318px 262px, auto, auto, auto, auto, auto, auto;
+      var(--scene-edge-left),
+      var(--scene-edge-right),
+      linear-gradient(
+        var(--scene-sky-1),
+        var(--scene-sky-2) 26%,
+        var(--scene-sky-3) 38%,
+        var(--scene-sky-4) 55%,
+        var(--scene-sky-5) 78%,
+        var(--scene-sky-6)
+      );
+    background-position: left bottom, right bottom, 0 0;
+    background-size: auto 100vh, auto 100vh, auto;
+    background-repeat: no-repeat;
     background-attachment: fixed;
     color: var(--ds-ink);
     font-family: var(--ds-font-text);
     accent-color: var(--ds-accent);
-    /* Patrick Hand est petite à corps égal : on relève légèrement la base. */
-    font-size: 106.25%;
-    font-synthesis-weight: none;
     line-height: 1.5;
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
@@ -85,30 +85,28 @@
 }
 
 @layer components {
-  /* Étiquette de cartel : petite écriture à la main, sans capitales. */
+  /* Étiquette de cartel : petit corps, sans capitales. */
   .ds-label {
     font-family: var(--ds-font-text);
-    font-size: 0.95rem;
-    letter-spacing: 0.03em;
+    font-size: 0.875rem;
+    letter-spacing: 0.01em;
     color: var(--ds-ink-3);
   }
 
   .ds-display {
     overflow-wrap: anywhere;
     font-family: var(--ds-font-display);
-    font-weight: 700;
-    letter-spacing: 0;
+    font-weight: 650;
+    letter-spacing: -0.015em;
     line-height: 0.95;
-    /* Caveat a un petit oeil : on le grandit pour garder la présence des titres. */
-    font-size-adjust: 0.5;
+    font-variation-settings: "opsz" 96;
   }
 
   .ds-heading {
     font-family: var(--ds-font-display);
-    font-weight: 700;
-    letter-spacing: 0;
-    line-height: 1.05;
-    font-size-adjust: 0.5;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
   }
 
   /*
@@ -215,11 +213,11 @@
   }
   .ds-prose :where(h2) {
     font-family: var(--ds-font-display);
-    font-weight: 700;
-    letter-spacing: 0;
+    font-weight: 600;
+    letter-spacing: -0.02em;
     color: var(--ds-ink);
-    font-size: 2.1rem;
-    line-height: 1.05;
+    font-size: 1.6rem;
+    line-height: 1.15;
     margin: 2.5rem 0 0.75rem;
   }
   .ds-prose :where(h2:first-child) {
@@ -227,10 +225,9 @@
   }
   .ds-prose :where(h3) {
     font-family: var(--ds-font-display);
-    font-weight: 700;
+    font-weight: 600;
     color: var(--ds-ink);
-    font-size: 1.6rem;
-    line-height: 1.1;
+    font-size: 1.2rem;
     margin: 1.75rem 0 0.5rem;
   }
   .ds-prose :where(p, ul, ol) {
@@ -261,8 +258,7 @@
   }
   .ds-prose :where(strong) {
     color: var(--ds-ink);
-    font-weight: 400;
-    text-shadow: 0.4px 0 currentColor;
+    font-weight: 600;
   }
   .ds-prose :where(a) {
     color: var(--ds-accent);
@@ -299,9 +295,9 @@
   }
   .ds-prose :where(th) {
     font-family: var(--ds-font-text);
-    font-size: 0.95rem;
-    letter-spacing: 0.03em;
+    font-size: 0.875rem;
+    letter-spacing: 0.01em;
     color: var(--ds-ink-3);
-    font-weight: 400;
+    font-weight: 500;
   }
 }

@@ -2,10 +2,12 @@
 import type { EcosystemController } from '~/engine/ecosystem'
 
 /**
- * Calque ambiant : un canvas fixe, derrière le contenu, jamais interactif
- * pour la souris. Le moteur est chargé à la demande, après l'affichage.
+ * Calque ambiant : deux canvas fixes derrière le contenu (décor Koniwa immobile,
+ * puis insectes et herbe animés), jamais interactifs pour la souris. Le moteur est chargé à la demande, après l'affichage.
  */
 const canvas = ref<HTMLCanvasElement | null>(null)
+const backdrop = ref<HTMLCanvasElement | null>(null)
+const ready = ref(false)
 const { mode, reducedMotion, init } = useLivingSettings()
 const log = useObservationLog()
 const route = useRoute()
@@ -64,9 +66,11 @@ async function boot() {
       reducedMotion: reducedMotion.value,
       maxFps: 30,
       meadow: true,
+      backdrop: backdrop.value ?? undefined,
     })
     controller.resize(window.innerWidth, window.innerHeight)
     collectObstacles()
+    ready.value = true
     if (isNight()) log.record('night')
 
     disposers.push(controller.on((event) => {
@@ -128,6 +132,7 @@ function teardown() {
   pokeCounts.clear()
   controller?.destroy()
   controller = null
+  ready.value = false
 }
 
 function whenIdle(task: () => void) {
@@ -175,6 +180,12 @@ onBeforeUnmount(teardown)
 <template>
   <div>
     <canvas
+      ref="backdrop"
+      class="living-backdrop"
+      :class="{ 'is-off': mode === 'off', 'is-ready': ready }"
+      aria-hidden="true"
+    />
+    <canvas
       ref="canvas"
       class="living-layer"
       :class="{ 'is-off': mode === 'off' }"
@@ -190,6 +201,7 @@ onBeforeUnmount(teardown)
 </template>
 
 <style scoped>
+.living-backdrop,
 .living-layer {
   position: fixed;
   inset: 0;
@@ -197,6 +209,18 @@ onBeforeUnmount(teardown)
   height: 100vh;
   z-index: 0;
   pointer-events: none;
+}
+/* Le décor peint se fond dans le décor CSS au lieu de surgir. */
+.living-backdrop {
+  opacity: 0;
+}
+.living-backdrop.is-ready {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .living-backdrop {
+    transition: opacity 0.6s ease-out;
+  }
 }
 .is-off {
   display: none;

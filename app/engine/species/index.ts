@@ -17,10 +17,10 @@ import type { SpeciesDef } from '../core/types'
  * Les identifiants internes restent stables pour le moteur de simulation.
  */
 
-/** Scarabée bleu rond, curieux, se balade dans les marges. */
+/** Hoplie bleue ronde, curieuse, se balade dans les marges. */
 export const scout: SpeciesDef = {
   id: 'scout',
-  label: 'Scarabée bleu',
+  label: 'Hoplie bleue',
   shape: 'scout',
   radius: 5,
   maxSpeed: 30,
@@ -52,10 +52,10 @@ export const mite: SpeciesDef = {
   ],
 }
 
-/** Scarabée biscornu : collecte les graines et fait pousser les buissons fleuris. */
+/** Lucane cerf-volant : collecte les graines et fait pousser les buissons fleuris. */
 export const builder: SpeciesDef = {
   id: 'builder',
-  label: 'Scarabée biscornu',
+  label: 'Lucane cerf-volant',
   shape: 'builder',
   radius: 4.5,
   maxSpeed: 24,
@@ -65,7 +65,7 @@ export const builder: SpeciesDef = {
   behaviors: [sleepAtNight(), wander(0.7), forage(220), pointerReaction(120, 0.6), avoidObstacles(), stayInBounds()],
 }
 
-/** Papillons (faction 1) et scarabées rouges (faction 2) vifs et mobiles. */
+/** Papillons (faction 1) et coccinelles (faction 2) vifs et mobiles. */
 export const drone: SpeciesDef = {
   id: 'drone',
   label: 'Papillon',

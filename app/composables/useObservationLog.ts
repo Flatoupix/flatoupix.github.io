@@ -18,8 +18,8 @@ export const OBSERVATIONS: Record<string, Observation> = {
   },
   'rare': {
     id: 'rare',
-    title: 'Papillon mauve',
-    description: 'Un spécimen rare a été aperçu dans la clairière. Environ une apparition sur cinquante.',
+    title: 'Argus bleu',
+    description: 'Un papillon bleu, rare, a été aperçu dans la clairière. Environ une apparition sur cinquante.',
   },
   'queen': {
     id: 'queen',

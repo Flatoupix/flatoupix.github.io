@@ -1,0 +1,97 @@
+{
+  "hoplia-coerulea": {
+    "motion": "walk",
+    "wingsAbove": false,
+    "limbs": [
+      {"role": "leg", "tripod": 0, "width": 4.0, "color": "#25232B", "points": [[53.0, 61.0], [45.0, 38.0], [33.0, 30.0]], "tips": []},
+      {"role": "leg", "tripod": 1, "width": 4.0, "color": "#25232B", "points": [[64.0, 61.0], [64.0, 38.0], [61.0, 30.0]], "tips": []},
+      {"role": "leg", "tripod": 0, "width": 4.0, "color": "#25232B", "points": [[75.0, 61.0], [83.0, 38.0], [89.0, 30.0]], "tips": []},
+      {"role": "antenna", "tripod": 0, "width": 2.0, "color": "#25232B", "points": [[88.0, 60.0], [105.0, 48.0]], "tips": [[105.0, 48.0, 2.0, "#25232B"]]}
+    ]
+  },
+  "apis-mellifera": {
+    "motion": "buzz",
+    "wingsAbove": true,
+    "limbs": [
+      {"role": "leg", "tripod": 0, "width": 3.0, "color": "#25232B", "points": [[54.0, 61.0], [46.0, 44.0], [34.0, 36.0]], "tips": []},
+      {"role": "leg", "tripod": 1, "width": 3.0, "color": "#25232B", "points": [[65.0, 61.0], [65.0, 44.0], [62.0, 36.0]], "tips": []},
+      {"role": "leg", "tripod": 0, "width": 3.0, "color": "#25232B", "points": [[76.0, 61.0], [84.0, 44.0], [90.0, 36.0]], "tips": []},
+      {"role": "antenna", "tripod": 0, "width": 2.0, "color": "#25232B", "points": [[90.0, 60.0], [106.0, 47.0]], "tips": [[106.0, 47.0, 2.0, "#25232B"]]}
+    ]
+  },
+  "lucanus-cervus": {
+    "motion": "walk",
+    "wingsAbove": false,
+    "limbs": [
+      {"role": "leg", "tripod": 0, "width": 4.2, "color": "#2D2024", "points": [[37, 60], [25, 36], [10, 25], [5, 26]], "tips": []},
+      {"role": "leg", "tripod": 1, "width": 4.2, "color": "#2D2024", "points": [[47, 61], [46, 34], [36, 21]], "tips": []},
+      {"role": "leg", "tripod": 0, "width": 4.2, "color": "#2D2024", "points": [[58, 60], [68, 32], [80, 22], [86, 21]], "tips": []},
+      {"role": "antenna", "tripod": 0, "width": 2.6, "color": "#25232B", "points": [[76, 55], [86, 35], [98, 31], [101, 25], [98, 31], [102, 30], [105, 24], [102, 30], [107, 29], [110, 24]], "tips": []}
+    ]
+  },
+  "coccinella-septempunctata": {
+    "motion": "walk",
+    "wingsAbove": false,
+    "limbs": [
+      {"role": "leg", "tripod": 0, "width": 4.0, "color": "#25232B", "points": [[58.0, 61.0], [50.0, 31.0], [38.0, 23.0]], "tips": []},
+      {"role": "leg", "tripod": 1, "width": 4.0, "color": "#25232B", "points": [[69.0, 61.0], [69.0, 31.0], [66.0, 23.0]], "tips": []},
+      {"role": "leg", "tripod": 0, "width": 4.0, "color": "#25232B", "points": [[80.0, 61.0], [88.0, 31.0], [94.0, 23.0]], "tips": []},
+      {"role": "antenna", "tripod": 0, "width": 2.0, "color": "#25232B", "points": [[93.0, 60.0], [110.0, 48.0]], "tips": [[110.0, 48.0, 2.0, "#25232B"]]}
+    ]
+  },
+  "papilio-machaon": {
+    "motion": "fly",
+    "wingsAbove": false,
+    "limbs": [
+      {"role": "antenna", "tripod": 0, "width": 2.0, "color": "#25232B", "points": [[57.0, 61.0], [49.0, 56.0], [37.0, 48.0]], "tips": []},
+      {"role": "antenna", "tripod": 0, "width": 2.0, "color": "#25232B", "points": [[68.0, 61.0], [68.0, 56.0], [65.0, 48.0]], "tips": []},
+      {"role": "antenna", "tripod": 0, "width": 2.0, "color": "#25232B", "points": [[79.0, 61.0], [87.0, 56.0], [93.0, 48.0]], "tips": []},
+      {"role": "antenna", "tripod": 0, "width": 2.0, "color": "#25232B", "points": [[80.0, 60.0], [97.0, 48.0]], "tips": [[97.0, 48.0, 2.0, "#25232B"]]}
+    ]
+  },
+  "aglais-io": {
+    "motion": "fly",
+    "wingsAbove": false,
+    "limbs": [
+      {"role": "antenna", "tripod": 0, "width": 2.0, "color": "#25232B", "points": [[57.0, 61.0], [49.0, 56.0], [37.0, 48.0]], "tips": []},
+      {"role": "antenna", "tripod": 0, "width": 2.0, "color": "#25232B", "points": [[68.0, 61.0], [68.0, 56.0], [65.0, 48.0]], "tips": []},
+      {"role": "antenna", "tripod": 0, "width": 2.0, "color": "#25232B", "points": [[79.0, 61.0], [87.0, 56.0], [93.0, 48.0]], "tips": []},
+      {"role": "antenna", "tripod": 0, "width": 2.0, "color": "#25232B", "points": [[80.0, 60.0], [97.0, 48.0]], "tips": [[97.0, 48.0, 2.0, "#25232B"]]}
+    ]
+  },
+  "colias-crocea": {
+    "motion": "fly",
+    "wingsAbove": false,
+    "limbs": [
+      {"role": "antenna", "tripod": 0, "width": 2.0, "color": "#25232B", "points": [[57.0, 61.0], [49.0, 56.0], [37.0, 48.0]], "tips": []},
+      {"role": "antenna", "tripod": 0, "width": 2.0, "color": "#25232B", "points": [[68.0, 61.0], [68.0, 56.0], [65.0, 48.0]], "tips": []},
+      {"role": "antenna", "tripod": 0, "width": 2.0, "color": "#25232B", "points": [[79.0, 61.0], [87.0, 56.0], [93.0, 48.0]], "tips": []},
+      {"role": "antenna", "tripod": 0, "width": 2.0, "color": "#25232B", "points": [[80.0, 60.0], [97.0, 48.0]], "tips": [[97.0, 48.0, 2.0, "#25232B"]]}
+    ]
+  },
+  "polyommatus-icarus": {
+    "motion": "fly",
+    "wingsAbove": false,
+    "limbs": [
+      {"role": "antenna", "tripod": 0, "width": 2.0, "color": "#25232B", "points": [[57.0, 61.0], [49.0, 56.0], [37.0, 48.0]], "tips": []},
+      {"role": "antenna", "tripod": 0, "width": 2.0, "color": "#25232B", "points": [[68.0, 61.0], [68.0, 56.0], [65.0, 48.0]], "tips": []},
+      {"role": "antenna", "tripod": 0, "width": 2.0, "color": "#25232B", "points": [[79.0, 61.0], [87.0, 56.0], [93.0, 48.0]], "tips": []},
+      {"role": "antenna", "tripod": 0, "width": 2.0, "color": "#25232B", "points": [[80.0, 60.0], [97.0, 48.0]], "tips": [[97.0, 48.0, 2.0, "#25232B"]]}
+    ]
+  },
+  "deilephila-porcellus": {
+    "motion": "fly",
+    "wingsAbove": false,
+    "limbs": [
+      {"role": "antenna", "tripod": 0, "width": 2.0, "color": "#25232B", "points": [[57.0, 61.0], [49.0, 56.0], [37.0, 48.0]], "tips": []},
+      {"role": "antenna", "tripod": 0, "width": 2.0, "color": "#25232B", "points": [[68.0, 61.0], [68.0, 56.0], [65.0, 48.0]], "tips": []},
+      {"role": "antenna", "tripod": 0, "width": 2.0, "color": "#25232B", "points": [[79.0, 61.0], [87.0, 56.0], [93.0, 48.0]], "tips": []},
+      {"role": "antenna", "tripod": 0, "width": 2.0, "color": "#25232B", "points": [[80.0, 60.0], [97.0, 48.0]], "tips": [[97.0, 48.0, 2.0, "#25232B"]]}
+    ]
+  },
+  "erinaceus-europaeus": {
+    "motion": "walk",
+    "wingsAbove": false,
+    "limbs": []
+  }
+}
