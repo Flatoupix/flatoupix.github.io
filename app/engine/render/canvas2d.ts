@@ -1,7 +1,9 @@
 import { clamp, createRng } from '../core/math'
 import type { Entity, Particle, Resource, Structure } from '../core/types'
 import type { World } from '../core/world'
-import { generateMeadow, glowFrame, gustAt, gustFront, meadowGrid, type MeadowSpot } from '../meadow'
+import type { InsectId, InsectSprites } from '../koniwa/insects'
+import { buildScene, paintBackdrop, paintSceneLife, type KoniwaScene } from '../koniwa/scene'
+import { glowFrame, gustAt, gustFront } from '../meadow'
 import {
   drawBee,
   drawBeetleBlue,
@@ -19,15 +21,35 @@ import type { Palette } from './palette'
 
 export interface RendererOptions {
   /**
-   * Prairie plein écran derrière le contenu : herbe, fleurs, buissons et rafales sur toute la surface.
+   * Décor Koniwa plein écran derrière le contenu : herbe au vent, rayons, pollen et buisson curieux.
    * Les cartels de lecture, opaques et au-dessus du canvas, masquent le décor sous le texte.
    */
   meadow?: boolean
+  /** Canvas de fond recevant le décor fixe, repeint seulement au redimensionnement ou au changement de thème. */
+  backdrop?: CanvasRenderingContext2D
+  /** Insectes de Koniwa ; sans eux, les silhouettes vectorielles du terrarium sont utilisées. */
+  insects?: InsectSprites
   reducedMotion?: boolean
 }
 
-/** Graine fixe : la prairie garde la même disposition d'une visite à l'autre. */
-const MEADOW_SEED = 2026
+/** Graine fixe : les lueurs gardent la même disposition d'une visite à l'autre. */
+const GLOW_SEED = 2026
+
+const BUTTERFLIES = ['colias-crocea', 'aglais-io', 'papilio-machaon'] as const
+
+/** Côté du dessin (128 × 128) en pixels CSS : les insectes gardent entre eux les rapports du jeu, un peu resserrés. */
+const INSECT_SIZES: Record<InsectId, number> = {
+  'hoplia-coerulea': 46,
+  'apis-mellifera': 42,
+  'lucanus-cervus': 66,
+  'coccinella-septempunctata': 46,
+  'papilio-machaon': 62,
+  'aglais-io': 58,
+  'colias-crocea': 58,
+  'polyommatus-icarus': 50,
+  'deilephila-porcellus': 56,
+  'erinaceus-europaeus': 84,
+}
 
 interface SeededTuft {
   nx: number
@@ -59,10 +81,8 @@ function buildSeededTufts(seed: number): SeededTuft[] {
 export class Canvas2DRenderer {
   private readonly labTufts = buildSeededTufts(4099)
   private readonly meadow: boolean
-  private meadowSpots: MeadowSpot[] = []
-  private meadowGridKey = ''
-  private shadedFor: Palette | null = null
-  private shadedPalette: Palette | null = null
+  private scene: KoniwaScene | null = null
+  private backdropDpr = 1
 
   constructor(
     private readonly ctx: CanvasRenderingContext2D,
@@ -87,67 +107,49 @@ export class Canvas2DRenderer {
 
     for (const s of world.structures) this.structure(s, world.time)
     for (const r of world.resources) this.resource(r)
-    for (const e of world.entities) this.entity(e)
+    const { insects } = this.options
+    for (const e of world.entities) {
+      if (insects) this.insect(e, insects, world.width)
+      else this.entity(e)
+    }
     for (const p of world.particles) this.particle(p)
     ctx.restore()
   }
 
-  /** Palette des buissons de prairie : leur ombre portée est un vert profond plutôt qu'un sol clair. */
-  private meadowPalette(): Palette {
-    if (this.shadedFor !== this.palette || !this.shadedPalette) {
-      this.shadedFor = this.palette
-      this.shadedPalette = { ...this.palette, soil2: this.palette.meadowDeep }
-    }
-    return this.shadedPalette
+  /** Recompose le décor à la taille demandée et peint sa partie fixe sur le canvas de fond. */
+  layoutScene(width: number, height: number, dpr: number): void {
+    this.scene = buildScene(width, height)
+    const backdrop = this.options.backdrop
+    if (!backdrop) return
+    backdrop.canvas.width = Math.round(width * dpr)
+    backdrop.canvas.height = Math.round(height * dpr)
+    this.backdropDpr = dpr
+    this.paintBackdrop()
+  }
+
+  /** À rappeler après un changement de palette. */
+  paintBackdrop(): void {
+    const backdrop = this.options.backdrop
+    if (backdrop && this.scene) paintBackdrop(backdrop, this.scene, this.backdropDpr, this.palette.scene)
   }
 
   private drawMeadow(world: World): void {
     const { ctx } = this
-    const { columns, rows } = meadowGrid(world.width, world.height)
-    const key = `${columns}x${rows}`
-    if (key !== this.meadowGridKey) {
-      this.meadowSpots = generateMeadow(MEADOW_SEED, columns, rows)
-      this.meadowGridKey = key
-    }
     const p = this.palette
-    const shaded = this.meadowPalette()
-    // Plantes un peu plus petites sur mobile, pour garder de l'air entre les cartels.
-    const unit = clamp(world.width / 1100, 0.62, 1)
     const t = world.time
-    const flowerColors = [
-      [p.flowerYellow, p.flowerCoral],
-      [p.flowerPink, p.flowerYellow],
-      [p.flowerCream, p.flowerCoral],
-      [p.flowerBlue, p.flowerYellow],
-    ] as const
-
-    for (const spot of this.meadowSpots) {
-      const x = spot.nx * world.width
-      const y = spot.ny * world.height
-      const gust = gustAt(x, world.width, t)
-      if (spot.kind === 'tuft') {
-        const bend = Math.sin(t * 1.4 + spot.phase) * 0.1 + gust * 0.85
-        drawGrassTuft(ctx, spot.variant, x, y, spot.scale * unit * 0.9, bend, p)
-      }
-      else if (spot.kind === 'flower') {
-        const [petal, center] = flowerColors[Math.floor(spot.phase) % flowerColors.length]!
-        const r = (5 + spot.scale * 3) * unit
-        drawFlower(ctx, x + gust * 2.5, y, r, spot.variant === 0 ? 8 : 5, petal, center, spot.phase + gust * 0.5)
-        if (spot.variant === 2) drawFlower(ctx, x + 13 * unit + gust * 2.5, y + 9 * unit, r * 0.75, 5, petal, center, spot.phase)
-      }
-      else {
-        // Le buisson ploie d'abord, la grappe de fleurs suit avec un léger retard.
-        const sway = Math.sin(t * 1.1 + spot.phase) * 0.8 + gust * 5
-        const scale = 0.42 * spot.scale * unit
-        drawBush(ctx, spot.bush, x, y, scale, sway, sway * 0.15, shaded)
-        if (spot.flowers) drawFlowerCluster(ctx, spot.flowers, x, y, scale, sway * 1.25, sway * 0.18, shaded)
-      }
+    if (this.scene) {
+      paintSceneLife(ctx, this.scene, p.scene, {
+        time: t,
+        gust: x => gustAt(x, world.width, t),
+        lookAt: world.pointer.active ? world.pointer : null,
+        dark: p.dark,
+      })
     }
     this.drawWind(world)
     if (p.dark) {
       ctx.save()
       ctx.globalCompositeOperation = 'lighter'
-      for (const light of glowFrame(MEADOW_SEED, world, p.dark, this.options.reducedMotion)) {
+      for (const light of glowFrame(GLOW_SEED, world, p.dark, this.options.reducedMotion)) {
         const { x, y, radius, ground, intensity } = light
         const color = ground ? p.glowworm : p.firefly
         const halo = ctx.createRadialGradient(x, y, 0, x, y, radius)
@@ -228,11 +230,42 @@ export class Canvas2DRenderer {
     )
   }
 
+  /** Insecte de Koniwa correspondant à une entité ; `null` si l'espèce se cache la nuit. */
+  private insectFor(e: Entity): InsectId | null {
+    const { dark } = this.palette
+    switch (e.species.shape) {
+      case 'scout': return 'hoplia-coerulea'
+      case 'mite': return dark ? null : 'apis-mellifera'
+      case 'builder': return 'lucanus-cervus'
+      case 'queen': return 'erinaceus-europaeus'
+      case 'drone':
+        if (e.faction !== 1) return 'coccinella-septempunctata'
+        if (dark) return 'deilephila-porcellus'
+        return e.rare ? 'polyommatus-icarus' : BUTTERFLIES[e.id % BUTTERFLIES.length]!
+    }
+  }
+
+  private insect(e: Entity, insects: InsectSprites, worldWidth: number): void {
+    const id = this.insectFor(e)
+    if (!id) return
+    const { ctx } = this
+    const asleep = e.mode === 'sleep'
+    const speed = Math.hypot(e.vel.x, e.vel.y)
+    const beat = id === 'apis-mellifera' ? 44 : 9
+    ctx.save()
+    ctx.globalAlpha = asleep ? 0.6 : 1
+    insects.draw(ctx, id, e.pos.x, e.pos.y, Math.atan2(e.vel.y, e.vel.x), INSECT_SIZES[id] * clamp(worldWidth / 1200, 0.72, 1.1), {
+      walkPhase: asleep ? 0 : e.age * (5 + speed * 0.2),
+      flap: asleep ? 0.3 : 0.21 + 0.79 * Math.abs(Math.sin(e.age * beat * 0.6 + e.id)),
+      night: this.palette.dark,
+    })
+    ctx.restore()
+  }
+
   private entity(e: Entity): void {
-    if (this.meadow && this.palette.dark && (e.species.shape === 'mite' || (e.species.shape === 'drone' && e.faction === 1))) return
     const { ctx } = this
     const angle = Math.atan2(e.vel.y, e.vel.x)
-    const unit = this.meadow ? 0.7 : 0.78
+    const unit = 0.78
     const speed = Math.hypot(e.vel.x, e.vel.y)
     const walkPhase = e.mode === 'sleep' ? 0 : e.age * (6 + speed * 0.18)
 

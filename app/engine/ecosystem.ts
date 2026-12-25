@@ -2,6 +2,7 @@ import { Director } from './core/director'
 import { FixedLoop } from './core/loop'
 import type { Rect, WorldEvent, WorldFeatures } from './core/types'
 import { World } from './core/world'
+import { InsectSprites } from './koniwa/insects'
 import { createPreset, type EcosystemMode } from './presets'
 import { Canvas2DRenderer } from './render/canvas2d'
 import { FALLBACK_PALETTE, type Palette } from './render/palette'
@@ -18,8 +19,10 @@ export interface EcosystemOptions {
   maxDpr?: number
   /** Agrandissement du rendu (le monde est réduit d'autant). */
   zoom?: number
-  /** Prairie plein écran (herbe, fleurs, buissons, rafales) derrière les cartels de contenu. */
+  /** Décor Koniwa plein écran, avec ses insectes, derrière les cartels de contenu. */
   meadow?: boolean
+  /** Canvas placé sous le premier, pour la partie fixe du décor. */
+  backdrop?: HTMLCanvasElement
 }
 
 export interface EcosystemController {
@@ -56,14 +59,18 @@ export function createEcosystem(canvas: HTMLCanvasElement, options: EcosystemOpt
   let width = (canvas.clientWidth || 1) / zoom
   let height = (canvas.clientHeight || 1) / zoom
   let dpr = 1
+  let destroyed = false
   const listeners = new Set<(event: WorldEvent) => void>()
   let unbindWorld: () => void = () => {}
 
   let world = buildWorld(options.seed ?? Date.now())
   let preset = createPreset(mode, width, height)
   let director = new Director(world, preset.director)
+  const insects = options.meadow ? new InsectSprites() : undefined
   const renderer = new Canvas2DRenderer(ctx, options.palette ?? FALLBACK_PALETTE, {
     meadow: options.meadow,
+    backdrop: options.backdrop?.getContext('2d') ?? undefined,
+    insects,
     reducedMotion: options.reducedMotion,
   })
 
@@ -94,10 +101,15 @@ export function createEcosystem(canvas: HTMLCanvasElement, options: EcosystemOpt
     dpr = Math.min(window.devicePixelRatio || 1, options.maxDpr ?? 1.5)
     canvas.width = Math.round(width * zoom * dpr)
     canvas.height = Math.round(height * zoom * dpr)
+    if (options.meadow) renderer.layoutScene(width, height, dpr * zoom)
   }
 
   applySize()
   director.populate()
+  // Boucle à l'arrêt (mouvement réduit) : une image de plus dès que les insectes sont prêts.
+  insects?.load().then(() => {
+    if (!destroyed && !loop.running) renderer.render(world, dpr * zoom)
+  })
 
   const controller: EcosystemController = {
     get world() {
@@ -111,6 +123,7 @@ export function createEcosystem(canvas: HTMLCanvasElement, options: EcosystemOpt
     },
     stop: () => loop.stop(),
     destroy() {
+      destroyed = true
       loop.stop()
       unbindWorld()
       listeners.clear()
@@ -139,6 +152,7 @@ export function createEcosystem(canvas: HTMLCanvasElement, options: EcosystemOpt
     setFeatures: features => Object.assign(world.features, features),
     setPalette(palette) {
       renderer.palette = palette
+      renderer.paintBackdrop()
       if (!loop.running) renderer.render(world, dpr * zoom)
     },
     setSpeed(speed) {

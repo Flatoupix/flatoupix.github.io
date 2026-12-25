@@ -29,7 +29,7 @@ const workshops = [
         <h1 class="ds-display">
           Pierre Nowak<span aria-hidden="true" class="text-signal">.</span>
         </h1>
-        <p class="ds-heading mt-4 text-accent text-[clamp(1.6rem,3vw,2.6rem)]">
+        <p class="ds-heading mt-4 text-accent text-[clamp(1.25rem,2.25vw,1.9rem)]">
           {{ identity.role }}
         </p>
         <p class="mt-6 max-w-[30rem] text-lg leading-relaxed text-ink-2">
@@ -117,7 +117,7 @@ const workshops = [
   grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
 }
 h1 {
-  font-size: min(8vw, 6.4rem);
+  font-size: min(5.6vw, 4.6rem);
 }
 .botanical-mark {
   display: inline-block;
@@ -138,7 +138,7 @@ h1 {
     padding-block: 2rem 2.5rem;
   }
   h1 {
-    font-size: clamp(3.6rem, 16vw, 5.6rem);
+    font-size: clamp(2.6rem, 11vw, 4.2rem);
   }
 }
 </style>

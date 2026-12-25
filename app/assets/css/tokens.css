@@ -2,8 +2,8 @@
 :root {
   --garden-firefly: #e2f995;
   --garden-glowworm: #b6efaf;
-  --ds-font-display: "Caveat", "Segoe Print", "Comic Sans MS", cursive;
-  --ds-font-text: "Patrick Hand", "Segoe Print", ui-rounded, system-ui, sans-serif;
+  --ds-font-display: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
+  --ds-font-text: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
   --ds-font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", monospace;
 
   /* Papier clair (jour) : surface des cartels de lecture */
@@ -19,32 +19,58 @@
   --ds-signal-soft: #f4dfd6;
   --ds-sage: #6e8f67;
 
-  /* Prairie (fond de page) : le texte n'y est jamais posé directement, il repose sur des cartels --ds-paper. */
-  --meadow-1: #c2e288;
-  --meadow-2: #aed676;
-  --meadow-3: #9aca68;
-  --meadow-4: #8cc262;
-  --meadow-clearing: #e3f4b8;
+  /*
+   * Décor Koniwa (fond de page) : vallon, sentier de sable et lisières de buissons fleuris.
+   * Le texte n'y est jamais posé directement, il repose sur des cartels --ds-paper.
+   */
+  --scene-sky-1: #d4ec88;
+  --scene-sky-2: #fff9da;
+  --scene-sky-3: #f5f6b6;
+  --scene-sky-4: #b6e678;
+  --scene-sky-5: #83d365;
+  --scene-sky-6: #51b85c;
+  --scene-path-1: #ffecaa;
+  --scene-path-2: #edc486;
+  --scene-bush: #198349;
+  --scene-bush-deep: #0b4935;
+  --scene-foliage-1: #83c73c;
+  --scene-foliage-2: #70c74f;
+  --scene-foliage-3: #55b957;
+  --scene-fleck: #afe264;
+  --scene-shade: #378f4430;
+  --scene-ground-light: #fffec875;
+  --scene-ground-dark: #499e4026;
+  --scene-tuft: #419b4180;
+  --scene-petal-cream: #fff9e4;
+  --scene-petal-gold: #ffe451;
+  --scene-petal-coral: #f65340;
+  --scene-ray: #fffde930;
+  --scene-pollen: #fffef199;
+  --scene-eye: #fff9e4;
+  --scene-pupil: #103d30;
+  --scene-edge-left: url("/decor/lisiere-gauche-jour.svg");
+  --scene-edge-right: url("/decor/lisiere-droite-jour.svg");
+  --meadow-wind: #fffbd6;
   --meadow-shadow: #5d8a2c;
   --ds-cartel-shadow:
     0 2px 0 color-mix(in srgb, var(--meadow-shadow) 14%, transparent),
     0 14px 30px -12px color-mix(in srgb, var(--meadow-shadow) 50%, transparent);
 
-  /* Palette jardin (référence Slidelish, aplats francs) */
+  /* Palette jardin (flore et faune animées, aplats francs) */
   --garden-soil: #e8dfca;
   --garden-soil-2: #d8cbb0;
-  --garden-bush-1: #2e8d46;
-  --garden-bush-2: #3ca354;
-  --garden-bush-3: #237238;
+  --garden-bush-1: #198349;
+  --garden-bush-2: #55b957;
+  --garden-bush-3: #0b4935;
   --garden-grass: #849e18;
   --garden-grass-2: #6c8613;
-  --garden-flower-yellow: #ffeb1c;
+  --garden-flower-yellow: #ffe451;
   --garden-flower-pink: #f558cb;
   --garden-flower-pink-soft: #f691d1;
-  --garden-flower-coral: #f05b42;
+  --garden-flower-coral: #f65340;
   --garden-flower-blue: #2a90f6;
   --garden-flower-mauve: #b987f5;
-  --garden-flower-cream: #fff7df;
+  --garden-flower-cream: #fff9e4;
   --garden-beetle-blue: #2a85eb;
   --garden-beetle-red: #e9493c;
   --garden-beetle-gnarled: #8a5d36;
@@ -78,20 +104,43 @@
   --ds-signal-soft: #3b241c;
   --ds-sage: #5c8265;
 
-  /* Prairie nocturne apaisée : verts profonds, sans néon. */
-  --meadow-1: #22402a;
-  --meadow-2: #1b3322;
-  --meadow-3: #15291b;
-  --meadow-4: #102015;
-  --meadow-clearing: #2a4930;
+  /* Décor Koniwa de nuit : mêmes formes, verts profonds et fleurs éteintes, sans néon. */
+  --scene-sky-1: #12291f;
+  --scene-sky-2: #1f4034;
+  --scene-sky-3: #1d3c2f;
+  --scene-sky-4: #193528;
+  --scene-sky-5: #142c20;
+  --scene-sky-6: #0f2318;
+  --scene-path-1: #3c4a36;
+  --scene-path-2: #4a5139;
+  --scene-bush: #14482f;
+  --scene-bush-deep: #0a2a20;
+  --scene-foliage-1: #2c5a2e;
+  --scene-foliage-2: #255232;
+  --scene-foliage-3: #1f4a31;
+  --scene-fleck: #3f7040;
+  --scene-shade: #04100a4d;
+  --scene-ground-light: #a9cf8a1f;
+  --scene-ground-dark: #06140d40;
+  --scene-tuft: #4d865680;
+  --scene-petal-cream: #b9bda6;
+  --scene-petal-gold: #b39d45;
+  --scene-petal-coral: #a34a40;
+  --scene-ray: #fffde900;
+  --scene-pollen: #fffef100;
+  --scene-eye: #dfe3c8;
+  --scene-pupil: #0c2119;
+  --scene-edge-left: url("/decor/lisiere-gauche-nuit.svg");
+  --scene-edge-right: url("/decor/lisiere-droite-nuit.svg");
+  --meadow-wind: #3c6a4d;
   --meadow-shadow: #030704;
 
   /* Jardin nocturne apaisé */
   --garden-soil: #222b23;
   --garden-soil-2: #2b362c;
-  --garden-bush-1: #266b3b;
-  --garden-bush-2: #317e47;
-  --garden-bush-3: #1c532d;
+  --garden-bush-1: #14482f;
+  --garden-bush-2: #255232;
+  --garden-bush-3: #0a2a20;
   --garden-grass: #6a8227;
   --garden-grass-2: #546a1e;
   --garden-flower-yellow: #dfc94a;
