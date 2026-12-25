@@ -16,6 +16,8 @@ demo: https://flatoupix.github.io/GarageVerse/
 featured: true
 order: 2
 specimen: "Bible de conception"
+play: /GarageVerse/
+controls: "Souris ou doigt"
 ---
 
 ## Concept

@@ -5,12 +5,15 @@ year: 2026
 status: playable
 domains: [game]
 tech: [Node.js, Express, Socket.IO, Canvas]
-contribution: [unknown]
+contribution: [agent-delegated, unknown]
 humanRole: "La contribution de Pierre à la conception et à l’implémentation reste à préciser."
-aiRole: "Non documenté à ce jour."
+aiRole: "L’historique du dépôt montre une implémentation menée avec Claude, puis avec Orchestrator."
 contributionToConfirm: true
 visibility: private
 order: 10
+image: /images/neon-carnage.webp
+imageAlt: "Une partie contre des bots, vue du dessus"
+playNote: "Il faut lancer un serveur sur le réseau local. Pas de version en ligne."
 ---
 
 ## Concept

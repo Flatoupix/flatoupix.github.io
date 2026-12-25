@@ -22,6 +22,21 @@ export interface ProjectSummary {
   visibility: 'public' | 'private'
   specimen?: string
   image?: string
+  demo?: string
+  play?: string
+  controls?: string
+  playNote?: string
+}
+
+/** Page de jeu d'un projet : /projets/x → /jouer/x. */
+export const playRoute = (projectPath: string) => projectPath.replace(/^\/projets\//, '/jouer/')
+
+/** Sépare les jeux jouables ici de ceux qui demandent autre chose, en gardant l'ordre reçu. */
+export function splitPlayable<T extends ProjectSummary>(projects: readonly T[]) {
+  return {
+    playable: projects.filter(p => p.play),
+    elsewhere: projects.filter(p => !p.play && p.playNote),
+  }
 }
 
 export const statusLabels: Record<ProjectStatus, string> = {

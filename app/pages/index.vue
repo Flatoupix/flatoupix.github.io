@@ -2,20 +2,21 @@
 const { identity } = useAppConfig()
 const { data: projects } = await useProjects()
 const featured = computed(() => projects.value.filter(p => p.featured))
+const koniwa = computed(() => projects.value.find(p => p.path === '/projets/koniwa'))
 
 useSeoMeta({
   title: identity.role,
   titleTemplate: 'Pierre Nowak — %s',
-  description: 'Pierre Nowak, développeur front-end spécialisé en Vue.js, Nuxt et TypeScript. Du design graphique et de l’UX aux design systems et à l’architecture front-end.',
+  description: 'Pierre Nowak, creative technologist. Développeur front-end Vue et TypeScript venu du design graphique, il conçoit des design systems, des outils et des jeux à essayer en ligne.',
   ogTitle: `${identity.name} — ${identity.role}`,
-  ogDescription: 'Vue 3, Nuxt, TypeScript, design systems et Developer Experience. Du design graphique à l\'architecture front-end.',
+  ogDescription: 'Design graphique, UX, développement front-end et jeux jouables en un clic.',
 })
 
 const workshops = [
-  { to: '/engineering', n: '01', title: 'Engineering', text: 'Architecture front-end, design systems, DX, accessibilité, qualité.' },
-  { to: '/agentic', n: '02', title: 'Agentic', text: 'Faire produire du logiciel par des agents, et le vérifier sur preuves.' },
-  { to: '/game-lab', n: '03', title: 'Game Lab', text: 'Jeux, prototypes et mécaniques — Construct 3, Godot, web.' },
-  { to: '/product-lab', n: '04', title: 'Product Lab', text: 'Usages, gamification et aide à la décision.' },
+  { to: '/engineering', n: '01', title: 'Engineering', text: 'Design systems, architecture Vue et outils pour les équipes. Mon métier au quotidien.' },
+  { to: '/agentic', n: '02', title: 'Agentic', text: 'Confier du code à des agents, puis vérifier ce qu’ils rendent.' },
+  { to: '/game-lab', n: '03', title: 'Game Lab', text: 'Un geste, une règle, une partie : ce que j’apprends en fabriquant des jeux.' },
+  { to: '/product-lab', n: '04', title: 'Product Lab', text: 'Des applications qui partent d’un usage réel, pour bouger, choisir ou apprendre.' },
 ]
 </script>
 
@@ -32,12 +33,13 @@ const workshops = [
         <p class="ds-heading mt-4 text-accent text-[clamp(1.25rem,2.25vw,1.9rem)]">
           {{ identity.role }}
         </p>
-        <p class="mt-6 max-w-[30rem] text-lg leading-relaxed text-ink-2">
-          Du design graphique à l’architecture front-end, je fais le lien entre UX, produit et développement.
-          Chez Maisons du Monde, j’accompagne les équipes qui utilisent et font évoluer le design system.
+        <p class="job mt-2 text-lg font-medium">
+          {{ identity.job }}
         </p>
-        <p class="mt-5 flex flex-wrap items-center gap-1.5 sm:gap-3 text-base">
-          Vue 3 <span aria-hidden="true" class="text-signal">/</span> Nuxt <span aria-hidden="true" class="text-signal">/</span> TypeScript
+        <p class="mt-6 max-w-[30rem] text-lg leading-relaxed text-ink-2">
+          Je dessine, je code et je fabrique des prototypes pour voir si une idée tient debout.
+          Au travail, un design system en Vue et TypeScript. À côté, des jeux et des outils
+          que vous pouvez essayer ici.
         </p>
         <ProfileLinks class="mt-8" />
       </div>
@@ -53,7 +55,7 @@ const workshops = [
           Tous les projets ({{ projects.length }})
         </UiArrowLink>
       </div>
-      <ul class="grid gap-5 md:grid-cols-3">
+      <ul class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         <li v-for="(project, i) in featured" :key="project.path">
           <ProjectCard :project="project" :index="i" />
         </li>
@@ -67,10 +69,10 @@ const workshops = [
         </h2>
         <TrajectoryStrip />
         <p class="mt-5 max-w-2xl text-lg text-ink-2">
-          J’ai commencé par le graphisme en 2009. Aujourd’hui, je travaille sur les composants et les outils
-          qui permettent aux équipes de construire des interfaces cohérentes.
+          J’ai commencé par le graphisme, j’y ai ajouté l’UX, puis le code. Je me sers des trois quand
+          je construis un composant ou un jeu.
         </p>
-        <UiArrowLink class="mt-4" to="/parcours">Voir le parcours</UiArrowLink>
+        <UiArrowLink class="mt-4" to="/parcours">Voir le profil complet</UiArrowLink>
       </div>
     </section>
 
@@ -99,12 +101,13 @@ const workshops = [
     <section class="mx-auto mt-24 max-w-6xl px-7 sm:px-8">
       <div class="lab ds-tilt-back mx-auto max-w-3xl p-4 sm:p-10" data-living-obstacle>
         <div>
-          <p class="ds-label mb-4 flex items-center gap-2.5"><span class="botanical-mark" aria-hidden="true" /> Note de terrain</p>
-          <h2 class="ds-heading text-3xl sm:text-4xl">Tout le site est une prairie.</h2>
+          <p class="ds-label mb-4 flex items-center gap-2.5"><span class="botanical-mark" aria-hidden="true" /> Le décor</p>
+          <h2 class="ds-heading text-3xl sm:text-4xl">Ce jardin est un jeu.</h2>
           <p class="mt-4 max-w-md text-ink-2">
-            Herbes, buissons fleuris, scarabées et papillons habitent le fond de chaque page grâce au moteur Canvas 2D
-            du site ; le texte reste posé sur des cartels lisibles.
+            Les buissons et les insectes qui bougent derrière ces pages viennent de Koniwa, mon jeu de détente.
+            Dans le jeu, on peut les toucher et remplir un carnet.
           </p>
+          <PlayButton v-if="koniwa?.play" class="mt-6" :path="koniwa.path" :title="koniwa.title" />
         </div>
       </div>
     </section>

@@ -11,6 +11,9 @@ aiRole: "Non documenté à ce jour."
 contributionToConfirm: true
 visibility: private
 order: 14
+image: /images/slidelish.webp
+imageAlt: "L’écran d’accueil du jeu, reconstitué à partir de ses images"
+playNote: "Prototype Construct 3, pas encore publié en ligne."
 ---
 
 ## Concept
