@@ -12,6 +12,9 @@ contributionToConfirm: true
 visibility: public
 repo: https://github.com/Flatoupix/explorium
 order: 13
+image: /images/explorium.webp
+imageAlt: "L’accueil, le plateau de dinosaures et la liste des questions"
+playNote: "Application Android. Le code est public, il n’y a pas de version web."
 ---
 
 ## Concept

@@ -49,8 +49,8 @@ function update(key: string, value: string) {
       title="Projets"
       :level="1"
     >
-      Jeux, outils et expérimentations produit. Chaque fiche indique son état d'avancement et qui a fait quoi :
-      code personnel, assistance de l'IA, implémentation déléguée à des agents, ou contribution encore à préciser.
+      Des jeux, des outils et des applications, du prototype au jeu publié. Chaque fiche dit où en est le projet
+      et ce qui revient à Pierre ou à l'IA.
     </UiSectionHeading>
 
     <form

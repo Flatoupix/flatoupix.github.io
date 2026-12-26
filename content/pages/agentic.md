@@ -16,6 +16,7 @@ Sur ce site, chaque projet indique **précisément** qui a fait quoi : code écr
 | --- | --- | --- |
 | [Chromavore](/projets/chromavore) | Antigravity, Gemini Flash, Nano Banana | Première expérience importante : décrire, jouer, commenter, faire itérer — sans écrire de code |
 | [GarageVerse](/projets/garageverse) | Claude | Piloter un produit complet par la conception, les tickets et la revue, l'implémentation étant entièrement déléguée |
+| [Koniwa](/projets/koniwa) | Orchestrator, Claude, Codex | Tenir une direction artistique précise sur des dizaines de petites tâches |
 | [Orchestrator](/projets/orchestrator) | Claude Code, Codex, Antigravity CLI | Séparer planification, implémentation et contrôle qualité entre agents distincts |
 | [Local Model Hub](/projets/local-llm-hub) | llama.cpp, Continue | Rendre les modèles locaux simples à installer et à brancher |
 | [Crazy Popping Catz](/projets/crazy-popping-catz) | Vibe coding | Terminer avec l'IA un jeu commencé à la main |

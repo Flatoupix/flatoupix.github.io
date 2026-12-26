@@ -15,6 +15,8 @@ visibility: public
 repo: https://github.com/Flatoupix/word-fighter
 demo: https://flatoupix.github.io/word-fighter/
 order: 16
+play: /word-fighter/
+controls: "Clavier"
 ---
 
 ## Concept

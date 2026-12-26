@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
 
-const ROUTES = ['/', '/projets', '/engineering', '/agentic', '/game-lab', '/product-lab', '/parcours', '/contact', '/projets/garageverse', '/games/crazy-popping-catz']
+const ROUTES = ['/', '/projets', '/jouer', '/engineering', '/agentic', '/game-lab', '/product-lab', '/parcours', '/contact', '/projets/garageverse', '/games/crazy-popping-catz']
 
 test.describe('navigation', () => {
   for (const route of ROUTES) {
@@ -101,6 +101,38 @@ test.describe('projets', () => {
   })
 })
 
+test.describe('jeux', () => {
+  test('un clic depuis l\'accueil lance un jeu', async ({ page }) => {
+    await page.goto('/')
+    await page.getByRole('link', { name: 'Jouer à Koniwa' }).first().click()
+    await expect(page).toHaveURL(/\/jouer\/koniwa$/)
+    await expect(page.locator('h1')).toHaveText('Koniwa')
+    // Flutter ajoute son hôte de rendu une fois le jeu démarré.
+    await expect(page.frameLocator('iframe').locator('flutter-view, flt-glass-pane').first()).toBeAttached({ timeout: 25_000 })
+    await page.getByRole('link', { name: /Quitter/ }).click()
+    await expect(page).toHaveURL(/\/projets\/koniwa$/)
+  })
+
+  test('chaque jeu proposé a sa page, sans débordement', async ({ page }) => {
+    await page.goto('/jouer')
+    const links = await page.getByRole('link', { name: /^Jouer à / }).evaluateAll(a => a.map(l => l.getAttribute('href')!))
+    expect(links.length).toBeGreaterThanOrEqual(6)
+    // Les jeux servis par d'autres dépôts n'existent pas en local : seule la page est vérifiée.
+    await page.route(url => !/^\/(jouer|projets|_nuxt|images|decor|favicon)/.test(url.pathname), route => route.fulfill({ contentType: 'text/html', body: '<p>jeu</p>' }))
+    for (const href of links) {
+      await page.goto(href)
+      await expect(page.locator('iframe')).toBeVisible()
+      expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth), href).toBeLessThanOrEqual(1)
+    }
+  })
+
+  test('un jeu absent du web l\'explique au lieu de proposer un bouton', async ({ page }) => {
+    await page.goto('/projets/neon-carnage')
+    await expect(page.getByText('Pas de version en ligne')).toBeVisible()
+    await expect(page.getByRole('link', { name: /^Jouer/ }).filter({ hasText: 'Néon' })).toHaveCount(0)
+  })
+})
+
 test.describe('CV', () => {
   test('la page CV n\'expose ni e-mail ni ville', async ({ page }) => {
     await page.goto('/cv')
@@ -119,7 +151,7 @@ test.describe('CV', () => {
   test('le parcours affiche la chronologie', async ({ page }) => {
     await page.goto('/parcours')
     await expect(page.getByRole('heading', { name: 'Développeur front-end', exact: true }).first()).toBeVisible()
-    await expect(page.getByText('AMD Technic')).toBeVisible()
+    await expect(page.getByText('AMD Technic', { exact: true })).toBeVisible()
   })
 })
 
@@ -142,5 +174,6 @@ test('le portrait se charge', async ({ page }) => {
   const portrait = page.getByRole('img', { name: 'Portrait de Pierre Nowak' })
   await expect(portrait).toBeVisible()
   await expect(portrait).toHaveJSProperty('naturalWidth', 800)
-  await expect(page.getByText('Développeur front-end', { exact: true }).first()).toBeVisible()
+  await expect(page.getByText('Creative technologist', { exact: true }).first()).toBeVisible()
+  await expect(page.getByText('Développeur front-end chez Maisons du Monde', { exact: true })).toBeVisible()
 })

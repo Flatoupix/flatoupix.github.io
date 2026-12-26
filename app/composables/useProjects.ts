@@ -20,6 +20,10 @@ export function toSummary(item: ProjectsCollectionItem): ProjectSummary {
     visibility: item.visibility,
     specimen: item.specimen,
     image: item.image,
+    demo: item.demo,
+    play: item.play,
+    controls: item.controls,
+    playNote: item.playNote,
   }
 }
 

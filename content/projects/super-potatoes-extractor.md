@@ -12,6 +12,11 @@ contributionToConfirm: true
 visibility: public
 repo: https://github.com/Flatoupix/super-potatoes-extractor
 order: 19
+image: /images/super-potatoes-extractor.webp
+imageAlt: "Deux moments d’une partie, le champ d’extraction posé sur les patates"
+play: /jeux/super-potatoes-extractor/
+demo: https://flatoupix.github.io/jeux/super-potatoes-extractor/
+controls: "Maintenir et glisser · textes en anglais"
 ---
 
 ## État

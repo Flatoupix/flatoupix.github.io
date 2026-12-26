@@ -25,7 +25,7 @@ function print() {
       aria-label="Actions"
     >
       <NuxtLink to="/parcours">
-        ← Parcours
+        ← Profil
       </NuxtLink>
       <a
         v-if="identity.cv"
@@ -103,6 +103,19 @@ function print() {
       />
     </section>
 
+    <section
+      class="cv-section mt-10"
+      aria-labelledby="cv-competences"
+    >
+      <h2
+        id="cv-competences"
+        class="ds-label mb-6"
+      >
+        Savoir-faire
+      </h2>
+      <CvExpertise :expertise="cv.expertise" />
+    </section>
+
     <div class="cv-columns mt-10 grid gap-10 sm:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
       <section aria-labelledby="cv-formation">
         <h2
@@ -133,17 +146,6 @@ function print() {
         </ul>
       </section>
       <div class="grid content-start gap-8">
-        <section aria-labelledby="cv-competences">
-          <h2
-            id="cv-competences"
-            class="ds-label mb-3"
-          >
-            Compétences clés
-          </h2>
-          <p class="text-ink-2">
-            {{ cv.skills.join(' · ') }}
-          </p>
-        </section>
         <section aria-labelledby="cv-langues">
           <h2
             id="cv-langues"
@@ -238,12 +240,40 @@ function print() {
   .cv-job {
     grid-template-columns: 9rem minmax(0, 1fr);
   }
+  /* Toute la largeur du papier sert : le CV tient sur trois pages. */
+  .cv-section p,
+  .cv-experience * {
+    max-width: none;
+  }
+  .cv-experience,
+  .cv-experience ol {
+    gap: 1rem;
+  }
+  .cv-highlights {
+    margin-top: 0.4rem;
+    gap: 0.2rem;
+  }
+  .cv-section,
+  .cv-columns {
+    margin-top: 1.25rem;
+  }
+  .cv-section > h2 {
+    margin-bottom: 0.75rem;
+  }
   /* Un poste reste entier ; une entreprise peut s'étaler sur deux pages. */
   .cv-role {
     break-inside: avoid;
   }
   .cv-sheet h2 {
     break-after: avoid;
+  }
+  .cv-expertise {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.7rem 1.5rem;
+  }
+  /* Le PDF garde les outils et les lieux ; les phrases restent à l'écran. */
+  .cv-expertise .cv-summary {
+    display: none;
   }
   .cv-columns {
     grid-template-columns: 1.4fr 1fr;

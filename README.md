@@ -1,6 +1,6 @@
 # Flatoupix — Living Portfolio
 
-Portfolio de **Pierre Nowak**, développeur front-end (Vue 3, Nuxt, TypeScript) venu du design graphique et de l'UX.
+Portfolio de **Pierre Nowak**, creative technologist et développeur front-end (Vue 3, Nuxt, TypeScript) venu du design graphique et de l'UX.
 Le site est habité par un petit écosystème simulé qui vit dans ses marges sans jamais masquer le contenu.
 
 [Voir le portfolio](https://flatoupix.github.io) · [Inventaire éditorial](docs/PROJECT_INVENTORY.md)
@@ -74,7 +74,9 @@ Détails : [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) · [docs/DESIGN_SYSTEM.m
    - `contribution` : `personal-code`, `visual-design`, `ai-assisted`, `agent-delegated`, `product-design`, `open-source`, `unknown` ;
    - `humanRole` et `aiRole` : ce que Pierre et l'IA ont fait, sans approximation ;
    - `repo` **uniquement** si le dépôt est public (et listé dans `scripts/public-repos.json`).
-3. `npm test` vérifie les invariants : un dépôt privé n'a pas de lien, une contribution inconnue est signalée, une implémentation déléguée n'est jamais présentée comme du code personnel.
+3. Ajouter une image dans `public/images/` (`image`, `imageAlt`) : elle est obligatoire.
+4. Pour un jeu, renseigner `play` (chemin d'une version web servie par le domaine, ouverte dans `/jouer/<slug>`) et `demo` (la même en URL complète), ou bien `playNote`, qui dit comment y jouer ailleurs.
+5. `npm test` vérifie les invariants : un dépôt privé n'a pas de lien, une contribution inconnue est signalée, une implémentation déléguée n'est jamais présentée comme du code personnel.
 
 ## Confidentialité
 
@@ -86,6 +88,9 @@ Détails : [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) · [docs/DESIGN_SYSTEM.m
 
 Chaque pull request passe par la vérification complète. Un push sur `main` vérifie puis déploie sur GitHub Pages
 (source de Pages : **GitHub Actions**).
+
+Les versions web de Koniwa (`public/koniwa/`) et de Super Potatoes Extractor (`public/jeux/super-potatoes-extractor/`) sont des builds copiés ici.
+Le second vient d'un export Web de Godot 4.7.2, sans threads, du commit public `afbd85e`.
 
 Le domaine racine sert aussi `app-ads.txt` (vérification AdMob de Crazy Popping Catz) et la page éditeur
 `/games/crazy-popping-catz`. Les démos `/GarageVerse/`, `/chromavore/`, `/helios-bloom/`, `/word-fighter/` sont publiées
