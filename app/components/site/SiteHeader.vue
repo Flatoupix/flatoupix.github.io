@@ -39,7 +39,7 @@ function onKey(event: KeyboardEvent) {
           >
             <NuxtLink
               :to="item.to"
-              class="inline-flex min-h-12 items-center rounded-full px-4 text-base text-ink-2 no-underline transition-colors hover:bg-paper-2 hover:text-ink aria-[current=page]:text-ink aria-[current=page]:underline aria-[current=page]:decoration-signal aria-[current=page]:decoration-2 aria-[current=page]:underline-offset-8"
+              class="inline-flex min-h-12 items-center rounded-full px-2.5 xl:px-4 text-base text-ink-2 no-underline transition-colors hover:bg-paper-2 hover:text-ink aria-[current=page]:text-ink aria-[current=page]:underline aria-[current=page]:decoration-signal aria-[current=page]:decoration-2 aria-[current=page]:underline-offset-8"
             >
               {{ item.label }}
             </NuxtLink>
