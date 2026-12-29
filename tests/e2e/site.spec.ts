@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
 
-const ROUTES = ['/', '/projets', '/jouer', '/engineering', '/agentic', '/game-lab', '/product-lab', '/parcours', '/contact', '/projets/garageverse', '/games/crazy-popping-catz']
+const ROUTES = ['/', '/projets', '/jouer', '/engineering', '/agentic', '/game-lab', '/product-lab', '/parcours', '/contact', '/projets/garageverse', '/projets/dogaan', '/games/crazy-popping-catz']
 
 test.describe('navigation', () => {
   for (const route of ROUTES) {
@@ -70,6 +70,7 @@ test.describe('publication', () => {
   test('le sitemap liste les fiches projets', async ({ request }) => {
     const text = await (await request.get('/sitemap.xml')).text()
     expect(text).toContain('https://flatoupix.github.io/projets/garageverse')
+    expect(text).toContain('https://flatoupix.github.io/projets/dogaan')
   })
 })
 

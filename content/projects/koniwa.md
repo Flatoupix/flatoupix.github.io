@@ -35,4 +35,4 @@ L'idée vient de ce portfolio, qui avait déjà un jardin en fond de page. Il a 
 
 ## État
 
-La version 0.1.2 se joue dans le navigateur. Sur Android, l'application se [télécharge ici](https://github.com/Flatoupix/koniwa-releases/releases). Le code source reste privé.
+Le jeu se joue dans le navigateur. Sur Android, l'application se [télécharge ici](https://github.com/Flatoupix/koniwa-releases/releases). Le code source reste privé.

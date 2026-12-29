@@ -15,6 +15,7 @@ Sur ce site, chaque projet indique **précisément** qui a fait quoi : code écr
 | Projet | Outils | Ce que j'y teste |
 | --- | --- | --- |
 | [Chromavore](/projets/chromavore) | Antigravity, Gemini Flash, Nano Banana | Première expérience importante : décrire, jouer, commenter, faire itérer — sans écrire de code |
+| [Dogaan](/projets/dogaan) | Claude Code, ChatGPT | Itérer à partir de playtests tactiles, clarifier les retours et vérifier les corrections en conditions réelles |
 | [GarageVerse](/projets/garageverse) | Claude | Piloter un produit complet par la conception, les tickets et la revue, l'implémentation étant entièrement déléguée |
 | [Koniwa](/projets/koniwa) | Orchestrator, Claude, Codex | Tenir une direction artistique précise sur des dizaines de petites tâches |
 | [Orchestrator](/projets/orchestrator) | Claude Code, Codex, Antigravity CLI | Séparer planification, implémentation et contrôle qualité entre agents distincts |

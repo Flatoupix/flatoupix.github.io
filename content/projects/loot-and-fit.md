@@ -14,7 +14,6 @@ order: 6
 image: /images/loot-and-fit.webp
 imageAlt: "L’écran d’accueil et le début d’un combat contre un slime"
 playNote: "Conçu pour un téléphone Android et ses capteurs. Pas encore publié."
-featured: true
 ---
 
 ## Intention
