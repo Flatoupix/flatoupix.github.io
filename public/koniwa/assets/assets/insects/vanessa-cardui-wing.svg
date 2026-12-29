@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+<path fill="#38282A" d="M65 61 Q53 63.5 42 61 Q36 63 31 60 Q25 61 23 56 Q17 56 17 51 Q11 49 13 44 Q9 40 13 35 Q10 31 16 26 C30 17 52 28 62 44Z"/>
+<path fill="#E27538" d="M60 59 Q46 62 31 56 Q25 55 21 51 Q15 46 16 38 Q13 32 19 28 Q37 22 49 37Z"/>
+<path fill="#FFAA59" d="M56 57 Q45 57 34 53 L29 49 L23 43 L18 35 Q25 27 33 30 L45 39Z"/>
+<path fill="#A64929" d="M57 55 L41 53 L52 51 L38 44 L46 45 L28 35 L40 37Z M35 55 L38 58 L31 56 L26 52Z"/>
+<path fill="#FFE1A8" d="M15 36 L19 41 L16 40Z M18 46 L23 50 L20 50Z M25 53 L30 55 L28 56Z M34 58 L42 59 L38 60Z"/>
+<ellipse fill="#38262B" cx="21" cy="34" rx="3" ry="3"/>
+<ellipse fill="#38262B" cx="23.5" cy="41" rx="3.2" ry="3.2"/>
+<ellipse fill="#38262B" cx="28.5" cy="47" rx="3.4" ry="3.4"/>
+<ellipse fill="#38262B" cx="35" cy="52" rx="3.1" ry="3.1"/>
+<ellipse fill="#38262B" cx="43" cy="55" rx="2.4" ry="2.4"/>
+<ellipse fill="#8FB4B2" cx="28.5" cy="47" rx="1.3" ry="1.3"/>
+<ellipse fill="#8FB4B2" cx="35" cy="52" rx="1.1" ry="1.1"/>
+<path fill="#27232B" d="M60 61 Q43 48 40 30 Q37 25 42 21 Q41 16 49 15 Q54 8 69 8 Q87 3 98 4 Q106 4 104 13 L100 22 Q97 38 70 62Z"/>
+<path fill="#FA8041" d="M60 58 Q48 50 44 31 Q42 25 48 20 L55 18 L57 24 L64 21 L71 30 L84 35 L92 31 Q88 42 68 60Z"/>
+<path fill="#FFAB63" d="M64 55 L60 43 L71 41 L77 46 L70 54Z M46 33 L51 25 L58 29 L55 38Z M57 19 L63 15 L69 22 L64 24Z"/>
+<path fill="#30262A" d="M46 35 L53 38 L57 34 L61 42 L55 44 L52 42 L48 43Z M58 27 L64 24 L69 30 L65 34 L61 33Z M67 42 L70 37 L80 39 L78 44 L73 41Z M59 56 L52 46 L58 48Z M80 49 L81 41 L86 39Z"/>
+<path fill="#FFFBEE" d="M71 26 L75 15 L83 13 L83 20 L79 28Z M86 11 L92 8 L96 10 L94 15 L87 16Z M94 20 L100 16 L98 23 L93 25Z M85 28 L91 24 L90 30 L85 32Z M50 17 L54 14 L56 17 L52 20Z"/>
+<ellipse fill="#FFF6DC" cx="99" cy="8" rx="2.2" ry="1.3" transform="rotate(-25 99 8)"/>
+<ellipse fill="#FFDDA6" cx="61" cy="12" rx="2.5" ry="1.4" transform="rotate(-12 61 12)"/>
+<ellipse fill="#FFBF79" cx="47" cy="25" rx="2" ry="2.7" transform="rotate(30 47 25)"/>
+<path fill="#BA522E" d="M65 57 L62 46 L70 55 L79 47 L70 59Z"/>
+</svg>
