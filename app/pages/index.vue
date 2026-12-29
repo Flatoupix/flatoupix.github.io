@@ -53,7 +53,7 @@ const workshops = [
           Tous les projets ({{ projects.length }})
         </UiArrowLink>
       </div>
-      <ul class="grid gap-5 md:grid-cols-3">
+      <ul class="grid gap-5" :class="featured.length === 4 ? 'md:grid-cols-2' : 'md:grid-cols-3'">
         <li v-for="(project, i) in featured" :key="project.path">
           <ProjectCard :project="project" :index="i" />
         </li>
