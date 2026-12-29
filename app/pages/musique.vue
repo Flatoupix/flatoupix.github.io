@@ -72,17 +72,32 @@ const albums = [
     "links": []
   },
   {
-    "title": "GraduX",
+    "title": "EP-GraduX",
     "status": "Sélection de morceaux · Publiée",
     "genre": "Acoustique · Électronique",
     "picture": "gradux",
     "alt": "Instrument à cordes ornementé posé près de chandeliers",
     "caption": "Visuel du morceau Baroque balad",
-    "description": "Une sélection de compositions qui traversent plusieurs univers, de l’acoustique aux sonorités électroniques. Elle comprend notamment Au travers du temps, un projet musical distinct autour du temps.",
+    "description": "Une sélection de morceaux publiés qui traverse plusieurs univers, de l’acoustique aux sonorités électroniques.",
     "links": [
       {
         "label": "Découvrir la sélection",
         "to": "https://suno.com/playlist/5aed878d-9cea-456b-b59e-b5d3b687abc3"
+      }
+    ]
+  },
+  {
+    "title": "Au travers du temps",
+    "status": "Projet musical distinct · Morceau publié",
+    "genre": "Synthwave",
+    "picture": "au-travers-du-temps",
+    "alt": "Une silhouette face à un écran étoilé où se dessine une horloge",
+    "caption": "Visuel du morceau Au travers du temps",
+    "description": "Un univers musical à part, autour du temps et de son passage. Les sonorités électroniques et la voix féminine en composent la signature.",
+    "links": [
+      {
+        "label": "Écouter Au travers du temps",
+        "to": "https://suno.com/song/50b7bf4e-8cba-4a88-8a7f-bc554eb5f99d"
       }
     ]
   }
@@ -96,8 +111,8 @@ const albums = [
       <h1 class="ds-display text-[clamp(2.8rem,7vw,5rem)]">Musique<span aria-hidden="true" class="text-signal">.</span></h1>
       <p class="mt-5 max-w-2xl text-lg leading-relaxed text-ink-2">
         J’aime construire des univers où les sons, les images et les récits se répondent.
-        Ces projets mêlent mes idées musicales, mes compositions, l’écriture des concepts
-        et des arrangements réalisés avec l’assistance de Suno.
+        Ces projets mêlent direction artistique, écriture de concepts musicaux et expérimentations sonores,
+        réalisés avec l’assistance de Suno.
       </p>
     </header>
 
@@ -133,11 +148,11 @@ const albums = [
 
     <section class="mt-16" aria-labelledby="experiences">
       <h2 id="experiences" class="ds-flag ds-heading mb-6 text-3xl sm:text-4xl">Versions et explorations</h2>
-      <ul class="grid gap-6 sm:grid-cols-2">
+      <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         <li v-for="album in albums.slice(4)" :key="album.title" class="ds-tag-card flex min-w-0 flex-col overflow-hidden border border-line" data-living-obstacle>
-          <article class="grid h-full gap-0 sm:gap-0 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)]">
+          <article class="flex h-full flex-col">
             <figure>
-              <img :src="`/music/${album.picture}.webp`" :alt="album.alt" width="720" height="720" class="aspect-square w-full object-cover" loading="lazy">
+              <img :src="`/music/${album.picture}.webp`" :alt="album.alt" :width="album.picture === 'au-travers-du-temps' ? 480 : 720" height="720" class="aspect-square w-full object-cover" loading="lazy">
               <figcaption class="px-5 pt-3 text-xs text-ink-2">{{ album.caption }}</figcaption>
             </figure>
             <div class="flex flex-col p-5 pt-3">

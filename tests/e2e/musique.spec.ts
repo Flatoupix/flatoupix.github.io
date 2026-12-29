@@ -10,10 +10,10 @@ test('les projets musicaux sont accessibles depuis l’accueil', async ({ page }
   await expect(page.getByRole('heading', { name: 'NOVA', exact: true })).toBeVisible()
   await expect(page.getByRole('heading', { name: 'PARALLAX MIND', exact: true })).toBeVisible()
   await expect(page.getByRole('link', { name: 'Apple Music' })).toHaveAttribute('href', /^https:\/\/music\.apple\.com\//)
-  await expect(page.locator('main article')).toHaveCount(6)
+  await expect(page.locator('main article')).toHaveCount(7)
   for (const img of await page.locator('main article img').all()) {
     await img.scrollIntoViewIfNeeded()
-    await expect(img).toHaveJSProperty('naturalWidth', 720)
+    await expect.poll(() => img.evaluate(el => (el as HTMLImageElement).naturalWidth)).toBeGreaterThan(0)
   }
   expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(1)
   await expect(page.locator('main audio')).toHaveCount(0)
