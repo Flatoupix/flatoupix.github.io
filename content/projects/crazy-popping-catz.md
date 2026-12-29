@@ -10,8 +10,12 @@ humanRole: "Environ 80 % du développement initial, réalisé personnellement so
 aiRole: "La fin du projet est menée principalement en vibe coding."
 visibility: private
 demo: https://play.google.com/store/apps/details?id=com.game.dave
-order: 4
+order: 5
 specimen: "De l'artisanat au vibe coding"
+image: /images/crazy-popping-catz.webp
+imageAlt: "Le logo, les deux modes de jeu et quatre des chats, assemblés à partir des images du jeu"
+playNote: "À installer depuis Google Play, sur Android."
+featured: true
 ---
 
 ## Concept

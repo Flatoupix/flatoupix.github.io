@@ -86,6 +86,7 @@ Polices auto-hébergées (Fontsource, licence SIL OFL 1.1).
 | `UiSectionHeading` | Surtitre + titre + chapeau |
 | `UiArrowLink` | Lien d'action, interne (→) ou externe (↗) |
 | `ProjectCard` | Cartel de projet : numéro de figure, statut, domaines, contribution |
+| `PlayButton` | Lance un jeu dans `/jouer/<slug>`. Réservé aux projets qui ont une version web |
 | `SectionPage` | Gabarit éditorial des sections |
 
 ## Codes visuels de contribution
@@ -113,6 +114,6 @@ Bouton de l'en-tête : `Vivant` → `Calme` (pas d'affrontements ni de reproduct
 
 Le portrait fourni par Pierre est servi en WebP sans métadonnées, en 800 × 1000. Il est posé seul dans un cadre de papier par `PortraitHorizon.vue`, sans encart à côté ; sur mobile, le cadrage devient circulaire en CSS. Le fichier original reste hors du dépôt.
 
-Les images des jeux proviennent des démonstrations publiques. L’image d’Orchestrator est un schéma explicatif dessiné pour le site. Les cartes utilisent une alternative vide, la fiche détaillée présente la légende accessible.
+Chaque projet a une image. La plupart sont des captures du projet lancé pour l’occasion. Celles de Crazy Popping Catz et de Slidelish sont assemblées à partir des images du jeu, l’image d’Orchestrator est un schéma dessiné pour le site et celle de Local Model Hub reprend la sortie de la commande. Les cartes utilisent une alternative vide, la fiche détaillée présente la légende accessible.
 
-L’aperçu Open Graph reprend le portrait en thème sombre à 1200 × 630, animations coupées. Pour le mettre à jour, lancer `npm run generate` puis `node scripts/build-share-image.mjs`, contrôler `public/og.png` et incrémenter la version de son URL dans `nuxt.config.ts` avant la vérification finale.
+L’aperçu Open Graph reprend le portrait en thème sombre à 1200 × 630, animations coupées. Pour le mettre à jour, lancer `npm run generate` puis `node scripts/build-share-image.mjs` (`CHROMIUM_PATH` désigne un autre Chromium au besoin), contrôler `public/og.png` et incrémenter la version de son URL dans `nuxt.config.ts` avant la vérification finale.

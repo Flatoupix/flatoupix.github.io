@@ -11,6 +11,8 @@ aiRole: "Non documenté à ce jour."
 contributionToConfirm: true
 visibility: private
 order: 17
+image: /images/juste-mobile.webp
+imageAlt: "L’accueil, le rapport d’usage et le conseil obtenu avec les données de démonstration"
 ---
 
 ## Intention

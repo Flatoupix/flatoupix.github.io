@@ -28,6 +28,7 @@ Les invariants éditoriaux (pas de lien vers un dépôt privé, contribution inc
 | `components/site` | En-tête, pied de page, réglages (thème, écosystème), trajectoire, notifications |
 | `components/ui` | Primitives du design system : statut, étiquette, titres de section, liens, page de section |
 | `components/project` | Cartels et grilles de projets |
+| `layouts/play`, `pages/jouer` | Page de jeu : le jeu dans un cadre plein écran, sans écosystème derrière |
 | `components/living` | Intégration du moteur : calque ambiant |
 
 Les composants sont nommés d'après leur fichier, sans préfixe de dossier (`components: [{ pathPrefix: false }]`).

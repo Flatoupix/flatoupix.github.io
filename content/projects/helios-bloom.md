@@ -15,6 +15,8 @@ visibility: public
 repo: https://github.com/Flatoupix/helios-bloom
 demo: https://flatoupix.github.io/helios-bloom/
 order: 18
+play: /helios-bloom/
+controls: "Souris ou doigt · R réserve · E Rayon d’Or · Z annuler"
 ---
 
 ## Concept

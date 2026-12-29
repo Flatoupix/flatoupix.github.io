@@ -51,9 +51,14 @@ useSeoMeta({
       <p class="mt-6 max-w-2xl text-xl leading-relaxed text-ink-2">
         {{ project.tagline }}
       </p>
-      <div class="mt-8 flex flex-wrap gap-5">
+      <div class="mt-8 flex flex-wrap items-center gap-5">
+        <PlayButton
+          v-if="project.play"
+          :path="`/projets/${slug}`"
+          :title="project.title"
+        />
         <UiArrowLink
-          v-if="project.demo"
+          v-else-if="project.demo"
           :to="project.demo"
           external
         >
@@ -71,6 +76,12 @@ useSeoMeta({
           class="text-sm text-ink-3"
         >Dépôt privé</span>
       </div>
+      <p
+        v-if="project.playNote"
+        class="mt-4 text-sm text-ink-2"
+      >
+        {{ project.playNote }}
+      </p>
     </header>
 
     <div class="grid gap-12 lg:grid-cols-[minmax(0,1fr)_20rem]">

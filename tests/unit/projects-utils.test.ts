@@ -4,7 +4,9 @@ import {
   figureNumber,
   filterProjects,
   parseFilter,
+  playRoute,
   sortProjects,
+  splitPlayable,
   statusOrder,
   type ProjectSummary,
 } from '~/utils/projects'
@@ -39,6 +41,18 @@ describe('filterProjects', () => {
   })
   it('filtre par technologie', () => {
     expect(filterProjects(projects, { tech: 'Flutter' }).map(p => p.title)).toEqual(['C'])
+  })
+})
+
+describe('jeux jouables', () => {
+  it('sépare les jeux lancés ici des autres, sans lister les outils', () => {
+    const [a, b, c] = projects as [ProjectSummary, ProjectSummary, ProjectSummary]
+    const { playable, elsewhere } = splitPlayable([{ ...a, play: '/a/' }, { ...b, playNote: 'Android' }, c])
+    expect(playable.map(p => p.title)).toEqual(['A'])
+    expect(elsewhere.map(p => p.title)).toEqual(['B'])
+  })
+  it('déduit la page de jeu de la fiche', () => {
+    expect(playRoute('/projets/koniwa')).toBe('/jouer/koniwa')
   })
 })
 

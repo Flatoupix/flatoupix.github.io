@@ -10,7 +10,7 @@ const { identity } = useAppConfig()
           Pierre Nowak
         </p>
         <p class="mt-2 max-w-sm text-sm text-ink-2">
-          {{ identity.role }} · Vue.js, Nuxt et TypeScript
+          {{ identity.role }}. {{ identity.job }}.
         </p>
       </div>
       <div>

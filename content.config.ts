@@ -47,6 +47,12 @@ export default defineContentConfig({
         /** Lien GitHub : uniquement pour un repository public. */
         repo: z.string().url().optional(),
         demo: z.string().url().optional(),
+        /** Chemin d'une version jouable servie par ce domaine : ouvre /jouer/<slug>. */
+        play: z.string().regex(/^\/[\w/-]+\/$/).optional(),
+        /** Commandes, affichées au-dessus du jeu. */
+        controls: z.string().optional(),
+        /** Pour un jeu sans version web : comment y jouer, ou pourquoi ce n'est pas possible. */
+        playNote: z.string().optional(),
         visibility: z.enum(['public', 'private']),
         featured: z.boolean().default(false),
         order: z.number().default(100),
@@ -65,6 +71,13 @@ export default defineContentConfig({
         summary: z.string(),
         focus: z.array(z.string()),
         skills: z.array(z.string()),
+        /** Savoir-faire groupés, avec leurs outils et l'endroit où ils ont servi. */
+        expertise: z.array(z.object({
+          name: z.string(),
+          summary: z.string(),
+          tools: z.array(z.string()).default([]),
+          where: z.string(),
+        })),
         experience: z.array(z.object({
           company: z.string(),
           location: z.string().optional(),

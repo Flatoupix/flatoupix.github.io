@@ -14,8 +14,10 @@ visibility: public
 repo: https://github.com/Flatoupix/chromavore
 demo: https://flatoupix.github.io/chromavore/
 featured: true
-order: 3
+order: 4
 specimen: "Première expérience agentique"
+play: /chromavore/
+controls: "ZQSD ou flèches"
 ---
 
 ## Concept

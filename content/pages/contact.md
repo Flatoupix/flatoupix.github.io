@@ -1,7 +1,7 @@
 ---
 title: "Contact"
 eyebrow: "Travailler ensemble"
-lead: "Envie d’échanger sur le développement front-end, les design systems ou un projet ?"
+lead: "Un design system à faire vivre, un prototype à fabriquer, une idée de jeu : parlons-en."
 ---
 
 Le plus simple est de m'écrire sur LinkedIn. Mon code et mes expérimentations publiques sont sur GitHub.

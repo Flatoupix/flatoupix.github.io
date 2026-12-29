@@ -12,6 +12,8 @@ contributionToConfirm: true
 visibility: public
 repo: https://github.com/Flatoupix/local-llm-hub
 order: 15
+image: /images/local-llm-hub.webp
+imageAlt: "La liste des modèles et des profils affichée par la commande modelhub"
 ---
 
 ## Intention

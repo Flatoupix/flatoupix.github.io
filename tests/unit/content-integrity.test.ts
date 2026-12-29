@@ -1,4 +1,4 @@
-import { readFileSync, readdirSync } from 'node:fs'
+import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
 import { parse } from 'yaml'
 import { describe, expect, it } from 'vitest'
@@ -46,6 +46,17 @@ describe('fiches projets', () => {
           expect(contribution).not.toContain('personal-code')
           expect(String(data.aiRole)).not.toMatch(/non documenté/i)
         }
+      })
+
+      it('a une image présente dans le site et décrite', () => {
+        expect(existsSync(join(process.cwd(), 'public', String(data.image)))).toBe(true)
+        expect(String(data.imageAlt ?? '').length).toBeGreaterThan(10)
+      })
+
+      it('un jeu se lance ici, ou la fiche dit pourquoi', () => {
+        if (!(data.domains as string[]).includes('game')) return
+        expect(Boolean(data.play) !== Boolean(data.playNote)).toBe(true)
+        if (data.play) expect(data.demo).toBe(`https://flatoupix.github.io${data.play}`)
       })
 
       it('décrit le rôle humain et le rôle de l\'IA', () => {

@@ -11,6 +11,9 @@ aiRole: "Non documenté à ce jour."
 contributionToConfirm: true
 visibility: private
 order: 11
+image: /images/fractal-swarm.webp
+imageAlt: "Le cœur germinal, trois cellules et le kyste pathogène"
+playNote: "Prototype Godot, pas encore publié en ligne."
 ---
 
 ## Concept

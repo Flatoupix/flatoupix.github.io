@@ -28,6 +28,10 @@ const humanModes = computed(() => props.project.contribution.filter(c => c !== '
     <p class="mt-2 text-ink-2">
       {{ project.tagline }}
     </p>
+    <!-- Au-dessus du lien qui couvre la carte : un clic lance le jeu, le reste ouvre la fiche. -->
+    <div v-if="project.play" class="relative z-10 mt-5 w-fit">
+      <PlayButton :path="project.path" :title="project.title" />
+    </div>
     <div class="mt-auto pt-6">
       <p class="ds-label mb-2">
         {{ project.domains.map(d => domainLabels[d]).join(' · ') }}

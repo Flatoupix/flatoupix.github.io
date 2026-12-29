@@ -13,7 +13,22 @@ const { data: cv } = await useCv()
 
     <section
       v-if="cv"
-      class="mt-20 ml-1"
+      class="mt-20"
+      aria-labelledby="savoir-faire"
+      data-living-obstacle
+    >
+      <h2
+        id="savoir-faire"
+        class="ds-heading mb-8 text-3xl"
+      >
+        Savoir-faire
+      </h2>
+      <CvExpertise :expertise="cv.expertise" />
+    </section>
+
+    <section
+      v-if="cv"
+      class="mt-20"
       aria-labelledby="experience"
       data-living-obstacle
     >
@@ -91,6 +106,17 @@ const { data: cv } = await useCv()
             </dd>
           </template>
         </dl>
+        <h2 class="ds-heading mt-10 mb-6 text-3xl">
+          Certifications
+        </h2>
+        <ul class="grid gap-2 text-ink-2">
+          <li
+            v-for="c in cv.certifications"
+            :key="c"
+          >
+            {{ c }}
+          </li>
+        </ul>
       </div>
     </section>
   </SectionPage>

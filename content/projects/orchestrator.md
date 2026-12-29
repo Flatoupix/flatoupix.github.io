@@ -7,13 +7,13 @@ year: 2026
 status: in-development
 domains: [agentic, tooling]
 tech: [TypeScript, Node.js, Playwright, Git, Claude Code, Codex, Antigravity CLI]
-contribution: [unknown]
+contribution: [ai-assisted, unknown]
 humanRole: "La contribution de Pierre à la conception et à l’implémentation reste à préciser."
-aiRole: "Non documenté à ce jour."
+aiRole: "Une partie des commits est cosignée par Claude. La répartition exacte reste à préciser."
 contributionToConfirm: true
 visibility: private
 featured: true
-order: 1
+order: 3
 specimen: "Cycle d'agents"
 ---
 

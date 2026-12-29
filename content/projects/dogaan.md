@@ -12,6 +12,8 @@ humanRole: "Concept, game design, direction artistique, choix narratifs, playtes
 aiRole: "Implémentation principalement réalisée avec Claude Code ; ChatGPT a contribué aux corrections ciblées, à la transcription des retours en tickets et aux illustrations narratives."
 visibility: private
 demo: https://flatoupix.github.io/dogaan-game/
+play: /dogaan-game/
+controls: "Flèches ou Q/D, Espace pour le turbo ; au doigt sur mobile"
 featured: true
 order: 0
 specimen: "Course arcade et récit interactif"

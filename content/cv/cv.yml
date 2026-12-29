@@ -1,6 +1,6 @@
 # CV de Pierre Nowak — source : export LinkedIn du 2026-12-08, remis en forme.
 # Informations volontairement omises du site public : e-mail, ville, liens personnels hors LinkedIn et GitHub.
-headline: "Développeur front-end"
+headline: "Développeur front-end et creative technologist"
 subheadline: "Vue.js / TypeScript · Collaboration UX, Produit et Développement · AI-Accelerated Engineering"
 region: "Île-de-France"
 summary: "Après plusieurs années à l'interface entre design et développement, je conçois des produits numériques performants, cohérents et durables. Mon rôle consiste à aligner les enjeux utilisateurs, métier et techniques pour concevoir des solutions qui fluidifient le travail des équipes tout en améliorant l'expérience finale."
@@ -9,6 +9,38 @@ focus:
   - "Accompagner les équipes dans l'implémentation technique (Vue.js, TypeScript, Tailwind) en veillant à la qualité, l'accessibilité et la performance."
   - "Faciliter la collaboration entre UX/UI, produit et développement pour réduire les frictions et accélérer les cycles de production."
   - "Identifier les axes d'amélioration à fort impact, avec une approche orientée priorisation et efficacité."
+expertise:
+  - name: "Développement front-end"
+    summary: "Applications et composants pour l'e-commerce et le logiciel métier."
+    tools: ["Vue.js", "Nuxt", "TypeScript", "JavaScript", "HTML/CSS", "Tailwind CSS", "Vuetify", "Webpack"]
+    where: "Maisons du Monde, Eudonet, AdVideum"
+  - name: "Design systems"
+    summary: "Composants, tokens, documentation et gouvernance, côté maquette puis côté code."
+    tools: ["Design Tokens", "Storybook", "Figma", "Atomic Design"]
+    where: "Maisons du Monde, Eudonet"
+  - name: "UX et UI"
+    summary: "Recherche, personas, questionnaires, benchmarks, maquettes et prototypes."
+    tools: ["Figma", "Adobe XD", "Axure"]
+    where: "AdVideum, Eudonet, OpenClassrooms"
+  - name: "Design graphique"
+    summary: "Visuels, sites, supports imprimés, animation et ergonomie de logiciel."
+    tools: ["Photoshop", "Illustrator", "Flash", "Dreamweaver"]
+    where: "AMD Technic, indépendant, Eudonet"
+  - name: "Game design et prototypage"
+    summary: "Mécaniques, sensations et interactions, essayées dans des jeux que l'on peut lancer."
+    tools: ["Construct 3", "Godot 4", "Flutter", "Canvas"]
+    where: "Crazy Popping Catz (publié sur Google Play), Koniwa, GarageVerse"
+  - name: "Développement avec des agents"
+    summary: "Écrire l'intention, découper les tâches, contrôler le résultat sur preuves."
+    tools: ["Claude Code", "Codex", "Antigravity"]
+    where: "Orchestrator, Koniwa, GarageVerse, Chromavore"
+  - name: "Qualité et outillage"
+    summary: "Standards front-end, revues de code, automatisation, accessibilité et performance."
+    tools: ["GitLab CI/CD", "npm", "Git"]
+    where: "Maisons du Monde, Eudonet"
+  - name: "Transmission"
+    summary: "Former des équipes à un nouvel environnement, accompagner l'usage des composants, relier métier, design et développement."
+    where: "Maisons du Monde, Eudonet"
 skills:
   - "Design System"
   - "Collaboration entre équipes"

@@ -6,7 +6,10 @@ export default defineAppConfig({
   identity: {
     name: 'Pierre Nowak',
     handle: 'Flatoupix',
-    role: 'Développeur front-end',
+    /** Positionnement, affiché en premier. */
+    role: 'Creative technologist',
+    /** Métier exercé aujourd'hui (content/cv/cv.yml). */
+    job: 'Développeur front-end chez Maisons du Monde',
     linkedin: 'https://www.linkedin.com/in/pierrenowak',
     github: 'https://github.com/Flatoupix',
     /** CV PDF généré depuis /cv par scripts/build-cv-pdf.mjs. */

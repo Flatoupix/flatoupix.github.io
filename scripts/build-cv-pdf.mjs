@@ -18,7 +18,7 @@ await new Promise((resolve, reject) => {
 })
 
 try {
-  const browser = await chromium.launch()
+  const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH })
   const page = await browser.newPage()
   await page.emulateMedia({ media: 'print', colorScheme: 'light', reducedMotion: 'reduce' })
   await page.goto(`http://127.0.0.1:${port}/cv`, { waitUntil: 'networkidle' })
