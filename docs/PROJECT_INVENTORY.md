@@ -4,6 +4,7 @@ Seules les fiches du portfolio figurent ici. Les liens ouvrent les sources Markd
 
 | Fiche | État | Contribution de Pierre | Illustration |
 | --- | --- | --- | --- |
+| [Dogaan](../content/projects/dogaan.md) | Jouable | Concept, game design, direction artistique, choix narratifs et playtests. | Capture du jeu |
 | [Orchestrator](../content/projects/orchestrator.md) | En développement | À préciser | Schéma |
 | [GarageVerse](../content/projects/garageverse.md) | En développement | Vision produit, game design, direction UX et pilotage des itérations. | Capture de démo |
 | [Chromavore](../content/projects/chromavore.md) | Jouable | Conception, idées de game design et itérations produit. | Capture de démo |

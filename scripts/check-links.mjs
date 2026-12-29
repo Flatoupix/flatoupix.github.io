@@ -11,7 +11,7 @@ import { join, relative, resolve } from 'node:path'
 const root = resolve(process.argv[2] ?? '.output/public')
 const REQUIRED = ['og.png', 'cv/pierre-nowak-cv.pdf', 'app-ads.txt', '404.html', '.nojekyll', 'robots.txt', 'sitemap.xml']
 /** Sites de projets servis par d'autres repositories sous le même domaine. */
-const PROJECT_SITES = ['/GarageVerse/', '/chromavore/', '/helios-bloom/', '/word-fighter/', '/crazy-popping-catz-privacy/']
+const PROJECT_SITES = ['/GarageVerse/', '/chromavore/', '/helios-bloom/', '/word-fighter/', '/crazy-popping-catz-privacy/', '/dogaan-game/']
 
 async function htmlFiles(dir) {
   const out = []
