@@ -99,6 +99,18 @@ const workshops = [
     </section>
 
     <section class="mx-auto mt-24 max-w-6xl px-7 sm:px-8">
+      <div class="ds-tag-card grid items-center gap-6 border border-line p-5 sm:grid-cols-[9rem_minmax(0,1fr)]" data-living-obstacle>
+        <img src="/music/kaelis.webp" width="720" height="720" alt="Pochette de K.A.E.L.I.S." class="aspect-square w-full max-w-40 rounded object-cover" loading="lazy">
+        <div>
+          <p class="ds-label">GraduX · Création musicale</p>
+          <h2 class="ds-heading mt-2 text-3xl sm:text-4xl">Musique</h2>
+          <p class="mt-3 max-w-xl text-ink-2">Albums conceptuels, compositions et univers sonores. De la science-fiction de K.A.E.L.I.S. aux explorations synthwave et metal.</p>
+          <UiArrowLink class="mt-4" to="/musique">Découvrir les projets musicaux</UiArrowLink>
+        </div>
+      </div>
+    </section>
+
+    <section class="mx-auto mt-24 max-w-6xl px-7 sm:px-8">
       <div class="lab ds-tilt-back mx-auto max-w-3xl p-4 sm:p-10" data-living-obstacle>
         <div>
           <p class="ds-label mb-4 flex items-center gap-2.5"><span class="botanical-mark" aria-hidden="true" /> Le décor</p>

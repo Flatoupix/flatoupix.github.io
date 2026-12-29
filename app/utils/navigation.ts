@@ -8,6 +8,7 @@ export const primaryNav: NavItem[] = [
   { to: '/jouer', label: 'Jouer' },
   { to: '/engineering', label: 'Engineering' },
   { to: '/agentic', label: 'Agentic' },
+  { to: '/musique', label: 'Musique' },
   { to: '/parcours', label: 'Profil' },
   { to: '/contact', label: 'Contact' },
 ]
