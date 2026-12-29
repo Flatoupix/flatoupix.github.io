@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-64 -64 128 128" width="128" height="128" fill="#171c19">
+<defs><g id="capsule">
+<circle r="15.6" fill="#87c7b9"/>
+<circle r="13.4" fill="#deefd3"/>
+<circle r="10.6" fill="#b3dfcf"/>
+<circle r="6.3"/>
+</g></defs>
+<g id="oeuf-1" data-pivot="-22,-34"><use xlink:href="#capsule" transform="translate(-22 -34) rotate(-32)"/></g>
+<g id="oeuf-2" data-pivot="4,-39"><use xlink:href="#capsule" transform="translate(4 -39) rotate(28)"/></g>
+<g id="oeuf-3" data-pivot="29,-28"><use xlink:href="#capsule" transform="translate(29 -28) rotate(-14)"/></g>
+<g id="oeuf-4" data-pivot="-41,-12"><use xlink:href="#capsule" transform="translate(-41 -12) rotate(32)"/></g>
+<g id="oeuf-5" data-pivot="-14,-9"><use xlink:href="#capsule" transform="translate(-14 -9) rotate(10)"/></g>
+<g id="oeuf-6" data-pivot="12,-14"><use xlink:href="#capsule" transform="translate(12 -14) rotate(-44)"/></g>
+<g id="oeuf-7" data-pivot="40,-2"><use xlink:href="#capsule" transform="translate(40 -2) rotate(18)"/></g>
+<g id="oeuf-8" data-pivot="-33,15"><use xlink:href="#capsule" transform="translate(-33 15) rotate(-18)"/></g>
+<g id="oeuf-9" data-pivot="-6,16"><use xlink:href="#capsule" transform="translate(-6 16) rotate(42)"/></g>
+<g id="oeuf-10" data-pivot="21,10"><use xlink:href="#capsule" transform="translate(21 10) rotate(5)"/></g>
+<g id="oeuf-11" data-pivot="-12,41"><use xlink:href="#capsule" transform="translate(-12 41) rotate(-38)"/></g>
+<g id="oeuf-12" data-pivot="14,37"><use xlink:href="#capsule" transform="translate(14 37) rotate(35)"/></g>
+</svg>

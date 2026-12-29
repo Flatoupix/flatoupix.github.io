@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-64 -64 128 128" width="128" height="128" stroke-linecap="round" stroke-linejoin="round" fill="#195638">
+<g id="corps">
+<path fill="#66c839" d="M18 0Q18-14 26-16Q36-10 36 0Q36 10 26 16Q18 14 18 0"/>
+<g transform="translate(27 -14) rotate(24)">
+<ellipse rx="8" ry="6" fill="#192d24"/>
+<ellipse rx="5.6" ry="3.9" fill="#fff19a"/>
+<ellipse rx="4.3" ry="2.1" fill="#192d24"/>
+</g>
+<g transform="scale(1 -1)"><g transform="translate(27 -14) rotate(24)">
+<ellipse rx="8" ry="6" fill="#192d24"/>
+<ellipse rx="5.6" ry="3.9" fill="#fff19a"/>
+<ellipse rx="4.3" ry="2.1" fill="#192d24"/>
+</g></g>
+</g></svg>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-64 -64 128 128" width="128" height="128" stroke-linecap="round" stroke-linejoin="round" fill="#403d27">
+<defs><g id="patte-ar">
+<path fill="none" stroke="#403d27" stroke-width="6.5" d="M12-9L12-25Q-2-26-8-17Q-14-19-18-25"/>
+<path fill="#858740" d="M-8-17Q-5-25 8-28L7-22Q-1-22-8-17Z"/><path d="M4-9C3-14 8-30 15-29Q23-28 15-12Z"/><path fill="#858740" d="M6-20Q9-29 15-27Q19-26 17-21Q13-24 6-20"/>
+<path stroke="#403d27" stroke-width="2.8" d="M-12-19Q-18-26-18-32Q-20-27-25-34Q-22-27-30-30Q-22-24-29-24Q-22-25-15-19Z"/>
+</g></defs>
+<g id="patte-ar-h" data-pivot="12,-9"><use xlink:href="#patte-ar"/></g>
+<g id="patte-ar-b" data-pivot="12,9"><use xlink:href="#patte-ar" transform="scale(1 -1)"/></g>
+<g id="corps" data-pivot="30,0"><g transform="translate(-5 0) scale(1.13 1.15)">
+<path d="M0 0C8-11 17-19 33-19C46-19 55-11 55 0S46 19 33 19C17 19 8 11 0 0"/>
+<path fill="#858740" d="M-4 0C12-2 17-12 30-11C49-10 49 10 30 11C17 12 12 2-4 0"/>
+<g fill="#191c18" stroke="#f6da83" stroke-width="1.8">
+<ellipse cx="42" cy="-12" rx="4" ry="3.3"/>
+<ellipse cx="42" cy="12" rx="4" ry="3.3"/>
+</g></g></g>
+</svg>
