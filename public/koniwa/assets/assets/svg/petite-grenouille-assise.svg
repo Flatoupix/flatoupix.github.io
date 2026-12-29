@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-64 -64 128 128" width="128" height="128" stroke-linecap="round" stroke-linejoin="round" fill="#195638">
+<defs>
+<g id="patte-ar">
+<path stroke="#195638" stroke-width="3.4" d="M-29-21Q-31-33-23-44Q-25-34-14-48Q-18-36-6-42Q-19-32-12-34Q-24-30-21-18Z"/>
+<path fill="none" stroke="#258b46" stroke-width="10" d="M-6-27Q-29-29-30-11"/>
+<path d="M-17 1Q-34-13-14-29C3-42 9-28-1-17L-12-3Z"/>
+<path fill="#66c839" d="M-23-16Q-15-18-9-9L-16-3Q-24-8-23-16M-14-29Q-7-35-2-33Q3-29 1-20L-4-14Q-5-25-14-29"/>
+</g>
+<g id="patte-av" fill="none" stroke="#195638">
+<path stroke-width="8" d="M12-12L10-29"/>
+<path stroke="#258b46" stroke-width="7" d="M10-29Q16-34 23-34"/>
+<path stroke-width="3.4" d="M26-42L23-34L32-39M34-33L23-34L30-28"/>
+</g></defs>
+<g id="queue-1" data-pivot="-19,0">
+<path d="M-15-7C-33-5-34 5-48 3Q-39 13-15 6Z"/>
+<path fill="#258b46" d="M-16-4Q-34 5-45 5Q-33 10-16 3Z"/>
+</g>
+<g id="patte-ar-h" data-pivot="-15,-8"><use xlink:href="#patte-ar"/></g>
+<g id="patte-ar-b" data-pivot="-15,8"><use xlink:href="#patte-ar" transform="scale(1 -1)"/></g>
+<g id="patte-av-h" data-pivot="12,-12"><use xlink:href="#patte-av"/></g>
+<g id="patte-av-b" data-pivot="12,12"><use xlink:href="#patte-av" transform="scale(1 -1)"/></g>
+<g id="corps" data-pivot="5,0">
+<path d="M-23 0C-22-11-10-22 4-21Q15-20 23-22L23 22Q15 20 4 21C-10 22-22 11-23 0"/>
+<path fill="#66c839" d="M-22 0Q-12-17 3-16Q14-15 23-21C44-15 44 15 23 21Q14 15 3 16Q-12 17-22 0"/>
+<path fill="#fff19a" d="M-22 0Q-2-6 34 0Q-2 6-22 0"/>
+<g id="flanc">
+<path d="M-15-6C-5-19 7-10 19-15C10-4 0-12-15-6"/>
+<g transform="translate(22 -18) rotate(23)">
+<ellipse rx="8.7" ry="6.7" fill="#192d24"/>
+<ellipse rx="6" ry="4.3" fill="#fff19a"/>
+<ellipse rx="4.6" ry="2.3" fill="#192d24"/>
+</g></g>
+<use xlink:href="#flanc" transform="scale(1 -1)"/>
+</g>
+</svg>

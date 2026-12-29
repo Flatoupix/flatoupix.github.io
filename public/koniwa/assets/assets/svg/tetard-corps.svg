@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-64 -64 128 128" width="128" height="128" stroke-linecap="round" stroke-linejoin="round" fill="#403d27">
+<g id="corps" data-pivot="30,0">
+<path d="M0 0C8-11 17-19 33-19C46-19 55-11 55 0S46 19 33 19C17 19 8 11 0 0"/>
+<path fill="#858740" d="M-4 0C12-2 17-12 30-11C49-10 49 10 30 11C17 12 12 2-4 0"/>
+<g fill="#191c18" stroke="#f6da83" stroke-width="1.8">
+<ellipse cx="42" cy="-12" rx="4" ry="3.3"/>
+<ellipse cx="42" cy="12" rx="4" ry="3.3"/>
+</g></g>
+</svg>
